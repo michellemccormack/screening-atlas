@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1226/',
+  in: 'https://iga.in.gov/ic/2026/Title_32/Article_31/Chapter_3.pdf',
+};
+const updated = '2026-12-04';
+const title = 'Roommates and One Security Deposit: Who Gets the Refund?';
+const description = 'Two or more tenants on one lease, one deposit. California\'s 2026 rule (one check payable to all adult tenants unless everyone agrees in writing), Virginia\'s one-check rule, when the refund clock starts if one roommate leaves early, and Indiana\'s forwarding-address rule. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">One roommate paid half the deposit, the other covered the rest, and now one of them is moving out. Who does the landlord pay, and when? Most deposit statutes speak of "the tenant" in the singular. California and Virginia are two that spell out what happens when several tenants share one lease.</p>
+
+  <div class="note"><strong>The short version.</strong> In California, when several adult tenants live in the unit, the remaining deposit goes back as one check payable to all adult tenants on the lease, unless the landlord and every adult tenant agree otherwise in writing <Src href={S.ca} label="Cal. Civ. 1950.5(h)(1)(C)" />. Virginia also requires one check payable to all tenants, sent to a forwarding address one of them provides, unless each tenant agrees otherwise in writing <Src href={S.va} label="Va. 55.1-1226(B)" />.</div>
+
+  <h2>The rules side by side</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>How the refund is paid</th><th>Changing the default</th><th>Itemized statement</th></tr></thead>
+    <tbody>
+      <tr><td>California</td><td>One check payable to all adult tenants on the lease when the tenancy ends <Src href={S.ca} label="1950.5(h)(1)(C)(i)" /></td><td>A written agreement between the landlord and all adult tenants, made at any time, can direct the refund to one tenant or split it by percentage, by check or electronic deposit <Src href={S.ca} label="1950.5(h)(1)(C)(ii)" /></td><td>To any one adult tenant the landlord chooses, by personal delivery or first-class mail, unless the written agreement says otherwise <Src href={S.ca} label="1950.5(h)(1)(C)(i),(ii)" /></td></tr>
+      <tr><td>Virginia</td><td>One check payable to all tenants, sent to a forwarding address provided by one of them <Src href={S.va} label="55.1-1226(B)" /></td><td>Written agreement by each of the tenants <Src href={S.va} label="55.1-1226(B)" /></td><td>Itemized written notice within 45 days <Src href={S.va} label="55.1-1226(A)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>California's 2026 rule in detail</h2>
+  <ul>
+    <li><strong>Default.</strong> One check, payable to all adult tenants on the rental agreement at the time the tenancy ends <Src href={S.ca} label="1950.5(h)(1)(C)(i)" />.</li>
+    <li><strong>Written agreement.</strong> The landlord and all adult tenants can agree, at the start of the tenancy or any time after, how the remaining deposit is returned (to one tenant or divided, with percentages) and how each tenant gets the itemized statement <Src href={S.ca} label="1950.5(h)(1)(C)(ii)" />.</li>
+    <li><strong>Exception.</strong> If a tenant ended the lease under Civil Code section 1946.7, there's no written agreement, and that tenant asks for another method, the landlord may pay other than by a check to all adult tenants <Src href={S.ca} label="1950.5(h)(1)(C)(iii)" />.</li>
+    <li><strong>Deadline.</strong> The statement and refund are due within 21 days after the tenant has vacated <Src href={S.ca} label="1950.5(h)(1)" />.</li>
+  </ul>
+  <p>This version of the section took effect January 1, 2026 <Src href={S.ca} label="Stats. 2025, Ch. 340 (AB 414)" />.</p>
+
+  <h2>Virginia: no forwarding address, no refund yet</h2>
+  <p>The landlord must make the disposition within the 45-day period, but if no forwarding address is provided, the landlord may keep holding the deposit in escrow. One year after the 45-day period ends, the landlord may send it to the State Treasurer as unclaimed property, listing each tenant on the rental agreement <Src href={S.va} label="55.1-1226(B)" />. If a tenant has an assignee or sublessee, the landlord may hold a deposit from only one party <Src href={S.va} label="55.1-1226(H)" />.</p>
+
+  <h2>One roommate leaves early: is part of the deposit due?</h2>
+  <p>None of the statutes reviewed here requires a landlord to refund part of a shared deposit to one co-tenant who moves out while the others stay. Each ties the refund to the end of the tenancy or the return of the unit:</p>
+  <ul>
+    <li><strong>Virginia</strong> starts the 45 days at the termination of the tenancy or the date the tenant vacates, "whichever occurs last" <Src href={S.va} label="55.1-1226(A)" />.</li>
+    <li><strong>California</strong> requires the itemized statement and refund within 21 days after the tenant has vacated <Src href={S.ca} label="1950.5(h)(1)" />, and the default check goes to all adult tenants on the lease when the tenancy ends <Src href={S.ca} label="1950.5(h)(1)(C)(i)" />.</li>
+    <li><strong>Indiana</strong> requires return of the deposit, minus itemized deductions, within 45 days after termination of the rental agreement and delivery of possession, and the landlord isn't liable until the tenant supplies a mailing address in writing <Src href={S.in} label="IC 32-31-3-12(a)" />.</li>
+  </ul>
+  <p>Roommates who settle up between themselves (one pays the other for their share) don't change what the landlord owes under these statutes. If everyone wants a different arrangement, put it in a written agreement signed by the landlord and all tenants, which both California and Virginia recognize <Src href={S.ca} label="1950.5(h)(1)(C)(ii)" /> <Src href={S.va} label="55.1-1226(B)" />.</p>
+
+  <h2>Screening a replacement roommate</h2>
+  <p>If you screen a replacement roommate, these pages cover the fee, criteria and notice rules for applicants: <a href="/application-fee-caps-by-state/">application fee caps</a>, <a href="/written-tenant-screening-criteria-by-state/">written screening criteria</a> and <a href="/adverse-action-notice-tenant-screening/">adverse action notices</a>.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Deposit return deadlines by state</a></li>
+    <li><a href="/screening-guarantors-and-co-signers/">Screening guarantors and co-signers</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

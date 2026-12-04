@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5',
+  caDre: 'https://www.dre.ca.gov/publications/ResourceGuidebook/2026_Landlord_Tenant_Guide.pdf',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280',
+  sea: 'https://www.seattle.gov/rentinginseattle/renters/moving-out/return-of-your-security-deposit',
+  ga: 'https://consumered.georgia.gov/ask-ed/2012-09-07/landlord-charging-normal-wear-and-tear',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+  irs: 'https://www.irs.gov/publications/p527',
+};
+const updated = '2026-12-04';
+const title = 'Charging a Tenant for Old Carpet, Paint or Appliances: Depreciation and Useful Life';
+const description = 'When a tenant damages a carpet that was already 8 years old, can you charge the full replacement cost? What California\'s official landlord-tenant guide, Washington\'s deposit statute, Seattle and the Georgia Attorney General say about prorating by age, plus the IRS recovery periods landlords often cite and why they aren\'t deposit law.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">"The old carpet was installed in 2018. You can't charge a tenant full price for a new one." That's the argument at a lot of move-outs. Deposit statutes rarely use the word "depreciation," but they limit deductions to a reasonable cost of restoring the unit to its move-in condition, and official guides in California, Seattle and Georgia explain that the age of the item counts.</p>
+
+  <div class="note"><strong>The short version.</strong> California's Department of Real Estate guide describes prorating so "the tenant pays only for the remaining useful life" of a damaged item, with a worked carpet example <Src href={S.caDre} label="CA DRE 2026 guide, p. 84" />. California's statute limits charges to a reasonable amount to restore the move-in condition <Src href={S.ca} label="Cal. Civ. 1950.5(e)(2)(B)" />. Seattle says landlords "should consider depreciated value" <Src href={S.sea} label="Seattle" />, and Georgia's consumer protection division says the charge for a damaged older carpet shouldn't be the cost of new replacement carpet <Src href={S.ga} label="Georgia AG" />.</div>
+
+  <h2>What the official sources say</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Source</th><th>What it says about age and value</th></tr></thead>
+    <tbody>
+      <tr><td>California statute</td><td>Charges for materials and work are "limited to a reasonable amount necessary to restore the premises back to the condition it was in at the inception of the tenancy, exclusive of ordinary wear and tear" <Src href={S.ca} label="1950.5(e)(2)(B)" />. No claim for the cumulative effects of ordinary wear and tear over one or more tenancies <Src href={S.ca} label="1950.5(e)(2)(A)" /></td></tr>
+      <tr><td>California DRE guide (2026)</td><td>A "useful life" method for carpets and drapes: prorate replacement cost so the tenant pays for the remaining useful life. A repainting table based on a two-year paint life <Src href={S.caDre} label="CA DRE guide, p. 84" /></td></tr>
+      <tr><td>Washington statute</td><td>When damage doesn't cover an item's entirety, no more than the cost to repair or replace the damaged portion <Src href={S.wa} label="RCW 59.18.280(1)(c)(iv)" /></td></tr>
+      <tr><td>City of Seattle</td><td>"Your landlord should consider depreciated value when calculating deductions for damage. Damage to a new carpet is not equal to damage of an older carpet" <Src href={S.sea} label="Renting in Seattle" /></td></tr>
+      <tr><td>Georgia Attorney General (Consumer Ed)</td><td>The age of a damaged item "should figure into what you get charged"; for an older carpet, not the cost of new replacement carpet but "a reasonable amount for the actual damage" <Src href={S.ga} label="Consumer Ed, 2012" /></td></tr>
+      <tr><td>Massachusetts statute</td><td>"A reasonable amount necessary to repair any damage," reasonable wear and tear excluded, backed by estimates, bills, invoices or receipts <Src href={S.ma} label="c.186 s.15B(4)(iii)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>The carpet example, step by step</h2>
+  <p>This is the California guide's own example <Src href={S.caDre} label="CA DRE guide, p. 84" />:</p>
+  <ul>
+    <li>The carpet is eight years old and had a ten-year life expectancy.</li>
+    <li>A replacement of similar quality costs $1,000.</li>
+    <li>Two of ten years of life were left, so the landlord could properly charge $200.</li>
+  </ul>
+  <p>The same guide says normal wear to carpets and drapes, including "moderate dirt or spotting," can't be charged at all, while large rips or indelible stains can justify a deduction <Src href={S.caDre} label="CA DRE guide, p. 84" />.</p>
+
+  <h2>Repainting: the two-year table</h2>
+  <p>The California guide describes one approach that assumes interior paint lasts two years, noting some landlords assume three years or more <Src href={S.caDre} label="CA DRE guide, p. 84" />:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Length of stay</th><th>Deduction for repainting</th></tr></thead>
+    <tbody>
+      <tr><td>Less than 6 months</td><td>Full cost</td></tr>
+      <tr><td>6 months to 1 year</td><td>Two-thirds of cost</td></tr>
+      <tr><td>1 year to 2 years</td><td>One-third of cost</td></tr>
+      <tr><td>2 or more years</td><td>No deduction</td></tr>
+    </tbody>
+  </table></div>
+  <p>Under that approach, a tenant who stayed two years or more can't be charged for repainting "no matter how dirty the walls were," and the guide says charging for paint is allowable only when damage or soiling beyond normal wear makes it necessary <Src href={S.caDre} label="CA DRE guide, p. 84" />.</p>
+
+  <h2>What about the IRS depreciation table?</h2>
+  <p>Landlords and tenants often point to IRS recovery periods. IRS Publication 527 lists 5 years (general system) or 9 years (alternative system) for carpets, for appliances such as stoves and refrigerators, and for furniture used in rental property <Src href={S.irs} label="IRS Pub. 527, Table 2-1" />. Those are tax rules for recovering the landlord's cost. None of the deposit statutes or guides reviewed here adopts the IRS periods as the useful life for a tenant charge, so treat them as one data point, not the rule.</p>
+
+  <h2>Practical steps</h2>
+  <ul>
+    <li>Record when carpets, paint and appliances were installed or last replaced, and keep the invoices.</li>
+    <li>Note condition and age at move-in: <a href="/move-in-condition-checklist-requirements-by-state/">move-in checklists by state</a>.</li>
+    <li>Charge only for damage beyond normal wear: <a href="/security-deposit-cleaning-repainting-wear-and-tear/">cleaning and repainting deductions</a>.</li>
+    <li>Skip flat per-item fees in the lease: <a href="/preset-damage-charges-in-a-lease/">pre-set damage charges</a>.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Deposit return deadlines by state</a></li>
+    <li><a href="/tenant-damage-beyond-security-deposit-small-claims-limits/">Damage beyond the deposit and small claims limits</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  co: 'https://leg.colorado.gov/bill_files/93807/download',
+  coBill: 'https://leg.colorado.gov/bills/hb23-1068',
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5',
+  caDre: 'https://www.dre.ca.gov/publications/ResourceGuidebook/2026_Landlord_Tenant_Guide.pdf',
+  caReg: 'https://govt.westlaw.com/calregs/Document/I6EDCCE235A0A11EC8227000D3A7C4BC3?contextData=%28sc.Default%29&originationContext=documenttoc&transitionType=CategoryPageItem&viewType=FullText',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+  fl: 'http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0760/Sections/0760.27.html',
+  ny: 'https://ag.ny.gov/sites/default/files/tenants_rights.pdf',
+  cfr100: 'https://www.ecfr.gov/current/title-24/section-100.204',
+  cfr5303: 'https://www.ecfr.gov/current/title-24/section-5.303',
+  cfr5318: 'https://www.ecfr.gov/current/title-24/section-5.318',
+  cfr960: 'https://www.ecfr.gov/current/title-24/section-960.707',
+  hudWd: 'https://www.federalregister.gov/documents/2026/04/06/2026-06624/notification-of-withdrawal-of-fair-housing-and-equal-opportunity-guidance-documents',
+};
+const updated = '2026-12-04';
+const title = 'Pet Deposits and Pet Rent vs. Assistance Animals: What a Landlord May Charge';
+const description = 'Can you charge an extra deposit or monthly pet rent for a cat or dog? Colorado\'s $300 pet deposit and pet rent cap, how California and Massachusetts deposit caps swallow pet deposits, HUD pet deposit rules for assisted housing, and the California and Florida rules barring fees for assistance animals. Every rule linked to its source.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">"Can I ask for an additional deposit if my tenant wants a cat?" Often yes, but a pet deposit is still a deposit. In several states it counts toward the overall security deposit cap, Colorado caps it separately, and an assistance animal is not a pet at all, so pet fees don't apply to it in the states reviewed here.</p>
+
+  <div class="note"><strong>The short version.</strong> Colorado limits a pet deposit to a refundable $300 and pet rent to the greater of $35 or 1.5% of the monthly rent <Src href={S.co} label="C.R.S. 38-12-106" />. In California, any deposit or charge at the start of a tenancy, whatever it's called, is "security" under one cap <Src href={S.ca} label="Cal. Civ. 1950.5(b),(c)" />. California regulations bar any pet fee, extra rent or extra deposit for an assistance animal <Src href={S.caReg} label="2 CCR 12185(d)(2)" />, and Florida says a tenant with an approved emotional support animal "may not be required to pay extra compensation for such animal" <Src href={S.fl} label="Fla. Stat. 760.27(2)" />.</div>
+
+  <h2>Pet deposit and pet rent rules by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Pet deposit</th><th>Pet rent</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Colorado</td><td>No more than $300 as an additional security deposit to let the tenant's pet live there, and it must be refundable <Src href={S.co} label="C.R.S. 38-12-106(1)" /></td><td>No more than $35 per month or 1.5% of the monthly rent, whichever is greater <Src href={S.co} label="38-12-106(2)" /></td><td>Added by HB23-1068, effective January 1, 2024 <Src href={S.co} label="HB23-1068 s.6" /> <Src href={S.coBill} label="bill page" /></td></tr>
+      <tr><td>California</td><td>Counts as "security": any payment, fee, deposit or charge imposed at the start of the tenancy <Src href={S.ca} label="1950.5(b)" />. Total security is capped at one month's rent, or two months for qualifying small landlords <Src href={S.ca} label="1950.5(c)(1),(5)" />. The state's guide says the cap has no exception for pet deposits <Src href={S.caDre} label="CA DRE guide, p. 34" /></td><td>—</td><td>A lease can't call any security "nonrefundable" <Src href={S.ca} label="1950.5(n)" /></td></tr>
+      <tr><td>Massachusetts</td><td>At or before the start of a tenancy, a landlord may require only first month's rent, last month's rent, a security deposit up to one month's rent, and the cost of a new lock and key <Src href={S.ma} label="c.186 s.15B(1)(b)" />. There is no separate pet deposit on that list</td><td>—</td><td>After move-in, no security deposit above what the section allows <Src href={S.ma} label="15B(1)(d)" /></td></tr>
+      <tr><td>HUD-assisted housing for the elderly or people with disabilities</td><td>Pet rules may require a refundable pet deposit (for project owners, only for cats and dogs) <Src href={S.cfr5318} label="24 CFR 5.318(d)(1)" />. For tenants not covered by a HUD-set amount, the deposit may not exceed one month's rent <Src href={S.cfr5318} label="5.318(d)(2)(i)(C)" /></td><td>—</td><td>These pet rules don't apply to animals that assist people with disabilities <Src href={S.cfr5303} label="24 CFR 5.303(a)" /></td></tr>
+      <tr><td>Public housing</td><td>A housing authority may charge a nonrefundable nominal fee, a refundable pet deposit, or both <Src href={S.cfr960} label="24 CFR 960.707(b)(1)" /></td><td>—</td><td>The deposit follows state or local deposit law <Src href={S.cfr960} label="960.707(d)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the source reviewed doesn't address that item. It is not a statement that the charge is allowed or banned.</p>
+
+  <h2>Is an assistance animal a pet?</h2>
+  <p>Not under fair housing rules. Refusing a reasonable accommodation in "rules, policies, practices, or services" that a person with a disability needs to use and enjoy a dwelling is unlawful, and HUD's own example is a no-pets building that must allow a blind tenant's seeing eye dog <Src href={S.cfr100} label="24 CFR 100.204" />. California's landlord-tenant guide says the law doesn't treat assistance animals and service animals as pets, and that they aren't subject to a no-pets policy <Src href={S.caDre} label="CA DRE guide" />.</p>
+  <p>One change to know about: HUD's 2020 assistance-animal notice (FHEO-2020-01) was withdrawn effective September 17, 2025, along with other fair housing guidance, and HUD says it should not be relied on <Src href={S.hudWd} label="Federal Register, Apr. 6, 2026" />. The regulation above still applies.</p>
+
+  <h2>Can you charge a pet deposit or pet rent for an assistance animal?</h2>
+  <ul>
+    <li><strong>California.</strong> No pet fee, additional rent, or other additional fee, "including additional security deposit or liability insurance," in connection with an assistance animal <Src href={S.caReg} label="2 CCR 12185(d)(2)" />. The tenant can be required to pay for repairs of damage the animal causes, excluding ordinary wear and tear <Src href={S.caReg} label="12185(d)(3)" />.</li>
+    <li><strong>Florida.</strong> A person with a disability-related need for an emotional support animal must, on request and approval, be allowed to keep it and "may not be required to pay extra compensation for such animal" <Src href={S.fl} label="Fla. Stat. 760.27(2)" />. The tenant is liable for damage the animal does <Src href={S.fl} label="760.27(4)" />. An online registration or certificate is not, by itself, enough to establish the need <Src href={S.fl} label="760.27(3)(c)" />. This section doesn't apply to service animals, which Florida covers separately <Src href={S.fl} label="760.27(5)" />.</li>
+    <li><strong>HUD-assisted housing.</strong> Owners and housing authorities may not apply their pet policies to animals that are necessary as a reasonable accommodation <Src href={S.cfr5303} label="24 CFR 5.303(a)" />.</li>
+  </ul>
+
+  <h2>What about a no-pets clause?</h2>
+  <p>New York's Attorney General says tenants may keep pets unless the lease prohibits it, and that in multiple dwellings in New York City and Westchester County a no-pet clause is treated as waived if a tenant keeps a pet "openly and notoriously" for at least three months with the owner's knowledge, with exceptions <Src href={S.ny} label="NY AG Residential Tenant's Rights Guide" />. Colorado's cap applies when a landlord charges a deposit or rent "as a condition of permitting the tenant's pet animal to reside" there <Src href={S.co} label="38-12-106" />. It doesn't require a landlord to allow pets.</p>
+
+  <h2>Screening and paperwork tips</h2>
+  <ul>
+    <li>Put the pet deposit inside your overall deposit math. Check the cap first: <a href="/holding-deposits-and-admin-fees-by-state/">holding deposits and admin fees</a> and <a href="/prepaid-rent-limits-by-state/">prepaid rent limits</a>.</li>
+    <li>Document the unit's condition at move-in so pet damage can be charged later: <a href="/move-in-condition-checklist-requirements-by-state/">move-in checklists by state</a>.</li>
+    <li>Pet damage is still subject to the wear-and-tear rules and deadlines: <a href="/security-deposit-cleaning-repainting-wear-and-tear/">cleaning and repainting deductions</a>.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Security deposit return deadlines by state</a></li>
+    <li><a href="/written-tenant-screening-criteria-by-state/">Written screening criteria by state</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

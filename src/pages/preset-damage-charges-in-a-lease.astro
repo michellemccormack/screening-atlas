@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca1671: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1671',
+  ca1953: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1953',
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5',
+  az: 'https://www.azleg.gov/ars/33/01321.htm',
+  az1315: 'https://www.azleg.gov/ars/33/01315.htm',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1226/',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280',
+  wa230: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.230',
+};
+const updated = '2026-12-04';
+const title = 'Pre-Set Damage Charges in a Lease ("$75 per Wall Mark"): Do They Hold Up?';
+const description = 'Flat per-item move-out charges written into a lease, checked against the deposit statutes in California, Arizona, Virginia, Massachusetts and Washington: liquidated damages, waiver bans, itemized lists and the receipts each state requires.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A lease says "$75 per mark on the walls" or "$150 per stained carpet area." It's tempting: no estimates, no arguments. But deposit statutes generally tie deductions to the actual or reasonable cost of repair and require proof, and some states void lease terms that override those rules. Here's what five states' laws say.</p>
+
+  <div class="note"><strong>The short version.</strong> California treats a dwelling lease clause that fixes damages in advance as void unless actual damage would be "impracticable or extremely difficult to fix" <Src href={S.ca1671} label="Cal. Civ. 1671(c)(2),(d)" />, and requires receipts or invoices with deductions <Src href={S.ca} label="1950.5(h)(2)" />. Massachusetts requires a sworn itemized list with "estimates, bills, invoices or receipts" <Src href={S.ma} label="c.186 s.15B(4)(iii)" />, and Washington requires copies of estimates or invoices <Src href={S.wa} label="RCW 59.18.280(1)(b)" />. Arizona and Virginia let the deposit cover charges stated in the lease <Src href={S.az} label="A.R.S. 33-1321(D)" /> <Src href={S.va} label="Va. 55.1-1226(A)" />.</div>
+
+  <h2>State by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What the deposit may cover</th><th>Proof required with deductions</th><th>Lease terms that override the statute</th></tr></thead>
+    <tbody>
+      <tr><td>California</td><td>Only amounts "reasonably necessary," and for work and materials "a reasonable amount necessary to restore the premises" to move-in condition, excluding ordinary wear and tear <Src href={S.ca} label="1950.5(e)(1),(2)(B)" /></td><td>Copies of bills, invoices or receipts; for the landlord's own work, the time spent and a reasonable hourly rate; photos for repairs and cleanings <Src href={S.ca} label="1950.5(h)(2)" /></td><td>A lease clause waiving 1950.5 rights is void <Src href={S.ca1953} label="Civ. 1953(a)(1)" />. Pre-set damages in a dwelling lease are void except where actual damage is impracticable or extremely difficult to fix <Src href={S.ca1671} label="Civ. 1671(d)" /></td></tr>
+      <tr><td>Arizona</td><td>All rent and, subject to the landlord's duty to mitigate, "all charges as specified in the signed lease agreement," plus damages from the tenant's failure to maintain the unit <Src href={S.az} label="A.R.S. 33-1321(D)" /></td><td>An itemized list of all deductions within 14 days (excluding weekends and holidays) after the tenancy ends, possession is returned and the tenant asks <Src href={S.az} label="33-1321(D)" /></td><td>A lease may not make the tenant waive rights under the landlord-tenant chapter; such a provision is unenforceable <Src href={S.az1315} label="A.R.S. 33-1315(A)(1),(B)" /></td></tr>
+      <tr><td>Virginia</td><td>Accrued rent and late charges; damages from the tenant's noncompliance "less reasonable wear and tear"; "other damages or charges as provided in the rental agreement"; and actual damages for breach <Src href={S.va} label="Va. 55.1-1226(A)" /></td><td>A written itemized notice within 45 days <Src href={S.va} label="55.1-1226(A)" /></td><td>—</td></tr>
+      <tr><td>Massachusetts</td><td>Unpaid rent or water charges, certain tax escalation amounts, and "a reasonable amount necessary to repair any damage," reasonable wear and tear excluded. Nothing else <Src href={S.ma} label="c.186 s.15B(4)" /></td><td>A list sworn under the penalties of perjury, itemizing the damage and repairs "in precise detail," with written evidence such as estimates, bills, invoices or receipts, within 30 days <Src href={S.ma} label="15B(4)(iii)" /></td><td>Any lease provision that conflicts with the section is void <Src href={S.ma} label="15B(8)" /></td></tr>
+      <tr><td>Washington</td><td>Nothing for wear from ordinary use, and for partial damage no more than the cost to repair or replace the damaged portion <Src href={S.wa} label="RCW 59.18.280(1)(c)" /></td><td>A full and specific statement within 30 days, with copies of estimates or invoices; for the landlord's own work, time spent and a reasonable hourly rate <Src href={S.wa} label="59.18.280(1)(a),(b)" /></td><td>A lease provision waiving any part of the chapter is unenforceable <Src href={S.wa230} label="RCW 59.18.230(1)(a)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the source reviewed doesn't address that item.</p>
+
+  <h2>California: why a flat fee is a liquidated damages clause</h2>
+  <p>California's general rule lets businesses agree on damages in advance, but not in a lease of a home. For "a lease of real property for use as a dwelling," a clause liquidating damages is void, except that the parties may agree on a presumed amount "when, from the nature of the case, it would be impracticable or extremely difficult to fix the actual damage" <Src href={S.ca1671} label="Cal. Civ. 1671(c)(2),(d)" />. Repair costs for a wall or carpet are normally provable with an invoice, and the deposit statute requires exactly that documentation <Src href={S.ca} label="1950.5(h)(2)" />. The documents aren't required when repair and cleaning deductions total $125 or less, or when the tenant signs a waiver near the end of the tenancy (at or after a notice to end it, or no earlier than 60 days before a fixed-term lease expires), but the tenant can still ask for them within 14 days <Src href={S.ca} label="1950.5(h)(4),(5)" />.</p>
+
+  <h2>Arizona and Virginia: lease charges are allowed, but read the limits</h2>
+  <p>Both states' deposit statutes mention charges in the lease itself <Src href={S.az} label="A.R.S. 33-1321(D)" /> <Src href={S.va} label="Va. 55.1-1226(A)(iii)" />. Neither statute sets a dollar figure for any repair or says a flat per-item fee replaces the repair cost. In Arizona, the deduction list is due only after the tenant asks for it <Src href={S.az} label="33-1321(D)" />. A landlord who fails to comply can owe the amount due plus "twice the amount wrongfully withheld" <Src href={S.az} label="33-1321(E)" />, and deliberately using a lease with provisions the landlord knows are prohibited exposes the landlord to actual damages and up to two months' rent <Src href={S.az1315} label="33-1315(B)" />. Arizona also requires the purpose of any nonrefundable fee to be stated in writing; anything not designated nonrefundable is refundable <Src href={S.az} label="33-1321(B)" />.</p>
+
+  <h2>Massachusetts and Washington: proof, not a price list</h2>
+  <p>In Massachusetts, a landlord who doesn't deliver the sworn, itemized list with evidence of cost forfeits the right to keep any of the deposit <Src href={S.ma} label="c.186 s.15B(6)(b)" />. In Washington, damage charges not backed by the required documentation can't be charged to the tenant, reported to a consumer reporting agency or tenant screening service, or sent to collections <Src href={S.wa} label="RCW 59.18.280(3)(b)" />.</p>
+
+  <h2>A safer way to use a price list</h2>
+  <ul>
+    <li>Treat a lease price list as an estimate of what repairs usually cost, then deduct what the repair actually cost, with the paperwork your state requires.</li>
+    <li>Take move-in photos and a signed checklist so the damage can be tied to this tenancy: <a href="/move-in-condition-checklist-requirements-by-state/">move-in checklists by state</a>.</li>
+    <li>Account for the age of what was damaged: <a href="/depreciation-useful-life-tenant-damage-charges/">depreciation and useful life</a>.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/security-deposit-cleaning-repainting-wear-and-tear/">Cleaning and repainting deductions</a></li>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Deposit return deadlines by state</a></li>
+    <li><a href="/tenant-damage-beyond-security-deposit-small-claims-limits/">Damage beyond the deposit and small claims limits</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
