@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=11362.45',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94G/Section2',
+  mi: 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-333-27954',
+  il5: 'https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=041007050K10-5',
+  il35: 'https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=041007050K10-35',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  sched: 'https://www.ecfr.gov/current/title-21/section-1308.11',
+  def: 'https://www.ecfr.gov/current/title-24/section-5.100',
+  adm: 'https://www.ecfr.gov/current/title-24/section-5.854',
+  evict: 'https://www.ecfr.gov/current/title-24/section-5.858',
+  hcv: 'https://www.ecfr.gov/current/title-24/section-982.553',
+};
+const updated = '2026-12-04';
+const title = 'Can a Landlord Ban Marijuana in a Rental Where It\'s Legal?';
+const description = 'Smoking, vaping, edibles and home grows in rentals: what California, Massachusetts, Michigan and Illinois cannabis laws let a landlord prohibit, the limits on banning non-smoked use, Oregon\'s screening rule on medical cards, and the federal drug rules for HUD-assisted housing. Linked to each statute and regulation.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">"I caught my tenant using marijuana. As a landlord, what can I do?" In states that legalized adult use, the laws generally let property owners restrict marijuana on their property, but two of the states reviewed here stop a lease from banning use by means other than smoking. Federally assisted housing follows different rules.</p>
+
+  <div class="note"><strong>The short version.</strong> California's legalization law doesn't limit a private owner's ability to prohibit or restrict cannabis on its property <Src href={S.ca} label="Cal. H&S 11362.45(h)" />. Massachusetts and Michigan let owners regulate marijuana too, except that a lease may not prohibit a tenant from consuming it by means other than smoking <Src href={S.ma} label="M.G.L. c.94G s.2(d)(1)" /> <Src href={S.mi} label="MCL 333.27954(4)" />. Illinois lets a lessor prohibit home cultivation <Src href={S.il5} label="410 ILCS 705/10-5(b)(5)" />.</div>
+
+  <h2>State rules for private rentals</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What the owner may restrict</th><th>Limits on the owner</th></tr></thead>
+    <tbody>
+      <tr><td>California</td><td>The legalization statute doesn't affect "the ability of an individual or private entity to prohibit or restrict" the permitted conduct "on the individual's or entity's privately owned property" <Src href={S.ca} label="H&S 11362.45(h)" /></td><td>—</td></tr>
+      <tr><td>Massachusetts</td><td>An owner may prohibit or regulate the consumption, display, production, processing, manufacture or sale of marijuana on property it owns, occupies or manages <Src href={S.ma} label="c.94G s.2(d)(1)" /></td><td>A lease "shall not prohibit a tenant from consuming marijuana by means other than smoking" on the property where the tenant lives, unless allowing it would make the landlord violate a federal law or regulation <Src href={S.ma} label="c.94G s.2(d)(1)" /></td></tr>
+      <tr><td>Michigan</td><td>An owner may prohibit or regulate the consumption, cultivation, distribution, processing, sale or display of marihuana on property it owns, occupies or manages <Src href={S.mi} label="MCL 333.27954(4)" /></td><td>A lease "may not prohibit a tenant from lawfully possessing and consuming marihuana by means other than smoking" <Src href={S.mi} label="MCL 333.27954(4)" />. The act doesn't authorize smoking where the owner prohibits it <Src href={S.mi} label="333.27954(1)(e)" /></td></tr>
+      <tr><td>Illinois</td><td>"An owner or lessor of residential property may prohibit the cultivation of cannabis by a lessee" <Src href={S.il5} label="410 ILCS 705/10-5(b)(5)" /></td><td>Home cultivation is limited to registered medical cannabis patients, up to 5 plants over 5 inches per household, in an enclosed, locked space <Src href={S.il5} label="10-5(b)(1),(2)" />. Smoking cannabis is not allowed where the Smoke Free Illinois Act bans smoking <Src href={S.il35} label="10-35(a)(4)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute reviewed doesn't add a limit on the owner. Local smoking ordinances and lease terms can add more rules.</p>
+
+  <h2>Smoking vs. edibles: why the lease wording matters</h2>
+  <p>In Massachusetts and Michigan, a lease clause that bans all marijuana use in the unit goes further than the statute allows, because both bar a lease from prohibiting non-smoked consumption <Src href={S.ma} label="c.94G s.2(d)(1)" /> <Src href={S.mi} label="MCL 333.27954(4)" />. A no-smoking clause, or a clause limited to smoking and cultivation, matches the statutory wording more closely. Massachusetts' exception applies only when allowing it would cause the landlord to violate federal law or regulation <Src href={S.ma} label="c.94G s.2(d)(1)" />.</p>
+
+  <h2>HUD-assisted housing and vouchers</h2>
+  <p>Federal law still lists marihuana in Schedule I <Src href={S.sched} label="21 CFR 1308.11(d)(23)" />. HUD's rules define "drug" as a controlled substance under the Controlled Substances Act <Src href={S.def} label="24 CFR 5.100" />. For federally assisted housing:</p>
+  <ul>
+    <li>Owners must set standards that prohibit admission if any household member is currently engaging in illegal use of a drug <Src href={S.adm} label="24 CFR 5.854(b)(1)" />.</li>
+    <li>The lease must allow the owner to evict when a household member is illegally using a drug <Src href={S.evict} label="24 CFR 5.858" />.</li>
+    <li>In the Housing Choice Voucher program, the housing authority must set standards prohibiting admission if any household member is currently engaging in illegal use of a drug <Src href={S.hcv} label="24 CFR 982.553(a)(2)(ii)(A)" />.</li>
+  </ul>
+
+  <h2>Screening applicants</h2>
+  <p>Oregon bars landlords from considering possession of a medical marijuana card or status as a medical marijuana patient when evaluating an applicant <Src href={S.or} label="ORS 90.303(4)" />. See <a href="/oregon-tenant-screening-rules/">Oregon tenant screening rules</a>. For criminal history limits, see <a href="/how-far-back-tenant-background-checks-go/">how far back background checks go</a> and <a href="/fair-chance-housing-criminal-history-ordinances/">fair chance housing ordinances</a>.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/written-tenant-screening-criteria-by-state/">Written screening criteria by state</a></li>
+    <li><a href="/source-of-income-and-voucher-rules-by-state/">Section 8 and source-of-income rules</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
