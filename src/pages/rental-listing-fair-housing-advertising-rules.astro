@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  u3604: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3604.htm',
+  u3603: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3603.htm',
+  u3602: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3602.htm',
+  u3607: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3607.htm',
+  cfr: 'https://www.ecfr.gov/current/title-24/section-100.75',
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=12955',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151B/Section4',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=49.60.222',
+  wasoi: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.255',
+};
+const updated = '2026-12-05';
+const title = 'What You Can\'t Say in a Rental Listing: Fair Housing Advertising Rules';
+const description = 'The federal ban on rental ads that state a preference or limitation (42 U.S.C. 3604(c) and 24 CFR 100.75), why it applies even to owners exempt from the rest of the Fair Housing Act, the familial status and disability rules, and the extra protected groups in California, Massachusetts and Washington. Linked to each law.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A landlord asked how to word a listing so families with babies and people with disabilities wouldn't apply. The answer under federal law is that the listing can't do that. The Fair Housing Act bans ads that indicate a preference, limitation or discrimination, and that rule reaches even small landlords who are otherwise exempt.</p>
+
+  <div class="note"><strong>The short version.</strong> It is unlawful to make, print or publish any notice, statement or advertisement for the rental of a dwelling that indicates any preference, limitation or discrimination based on race, color, religion, sex, handicap, familial status or national origin <Src href={S.u3604} label="42 U.S.C. 3604(c)" />. The ban covers words, phrases, photos and symbols, and where you choose to advertise <Src href={S.cfr} label="24 CFR 100.75(c)" />.</div>
+
+  <h2>What counts as an advertisement</h2>
+  <p>The regulation applies to written and oral notices and statements by anyone engaged in renting a dwelling. Written notices include applications, flyers, brochures, signs, banners, posters and "any documents used with respect to the sale or rental of a dwelling" <Src href={S.cfr} label="100.75(b)" />. Discriminatory ads include <Src href={S.cfr} label="100.75(c)" />:</p>
+  <ul>
+    <li>words, phrases, photographs, illustrations, symbols or forms that convey a dwelling is or isn't available to a particular group;</li>
+    <li>telling agents, employees or anyone else that you prefer or want to exclude renters in a protected group;</li>
+    <li>choosing media or locations for ads that deny parts of the market information about the housing because of a protected characteristic.</li>
+  </ul>
+
+  <h2>Small landlords: the exemption doesn't cover ads</h2>
+  <p>The Fair Housing Act exempts some small rentals, including rooms or units in a building with living quarters for no more than four families when the owner lives in one of them <Src href={S.u3603} label="42 U.S.C. 3603(b)(2)" />. But the exemption expressly excludes subsection (c), the advertising ban: "Nothing in section 3604 of this title (other than subsection (c)) shall apply" to those dwellings <Src href={S.u3603} label="3603(b)" />. For a single-family house rented by its owner, the exemption is also lost if the owner publishes an ad that violates 3604(c) <Src href={S.u3603} label="3603(b)(1)" />.</p>
+
+  <h2>Families with children</h2>
+  <p>"Familial status" means one or more people under 18 living with a parent, legal custodian or their designee, and it also protects anyone who is pregnant or in the process of getting legal custody of a child <Src href={S.u3602} label="42 U.S.C. 3602(k)" />. A listing saying the unit is not for children, or not for someone expecting a baby, states a limitation on that basis <Src href={S.u3604} label="3604(c)" />.</p>
+  <p>Two things remain allowed:</p>
+  <ul>
+    <li><strong>Occupancy limits.</strong> The Act doesn't limit "reasonable local, State, or Federal restrictions regarding the maximum number of occupants permitted to occupy a dwelling" <Src href={S.u3607} label="3607(b)(1)" />.</li>
+    <li><strong>Housing for older persons.</strong> The familial status rules don't apply to housing for older persons, which includes housing solely occupied by people 62 or older, or 55-and-older housing where at least 80% of occupied units have at least one person 55 or older and the community publishes and follows policies showing that intent <Src href={S.u3607} label="3607(b)(1),(2)" />.</li>
+  </ul>
+
+  <h2>Disability</h2>
+  <p>"Handicap" (the statute's term) covers a physical or mental impairment that substantially limits a major life activity, a record of one, or being regarded as having one <Src href={S.u3602} label="3602(h)" />. Statements that convey a dwelling isn't available to people with disabilities fall under the same advertising ban <Src href={S.cfr} label="100.75(a),(c)(1)" />.</p>
+
+  <h2>States that add protected groups</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Advertising rule</th><th>Groups added beyond federal law (examples)</th></tr></thead>
+    <tbody>
+      <tr><td>California</td><td>No notice, statement or ad indicating a preference, limitation or discrimination <Src href={S.ca} label="Gov. Code 12955(c)" /></td><td>Gender identity and expression, sexual orientation, marital status, ancestry, source of income (including Section 8 vouchers), veteran or military status, genetic information <Src href={S.ca} label="12955(c),(p)(1)" /></td></tr>
+      <tr><td>Massachusetts</td><td>No notice, statement or ad indicating a preference, limitation or discrimination, for covered housing <Src href={S.ma} label="c.151B s.4(7B)" /></td><td>Gender identity, sexual orientation, genetic information, ancestry, children, marital status, public assistance recipiency <Src href={S.ma} label="c.151B s.4(7B)" /></td></tr>
+      <tr><td>Washington</td><td>No statement, ad, sign or application form that indicates a limitation, specification or discrimination <Src href={S.wa} label="RCW 49.60.222(1)(g)" /></td><td>Marital status, sexual orientation, creed, citizenship or immigration status, families with children, veteran or military status, use of a trained dog guide or service animal <Src href={S.wa} label="49.60.222(1)" />; source of income in rental ads <Src href={S.wasoi} label="RCW 59.18.255(2)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>So "No Section 8" in a listing conflicts with California's and Washington's source-of-income rules <Src href={S.ca} label="12955(c),(p)" /> <Src href={S.wasoi} label="59.18.255(2)" />. California still lets a landlord ask about the level or source of income <Src href={S.ca} label="12955(p)(2)" />.</p>
+
+  <h2>Writing a listing that stays within the rules</h2>
+  <ol>
+    <li>Describe the unit: rent, deposit, size, layout, floor, parking, pet policy and utilities.</li>
+    <li>State the screening criteria that apply to every applicant, not who you'd like to live there. Some states require written criteria; see <a href="/written-tenant-screening-criteria-by-state/">written screening criteria by state</a>.</li>
+    <li>Leave out words about who the unit suits: age, children, religion, national origin, disability, or (in CA, MA and WA) marital status and income source.</li>
+    <li>Use the same wording everywhere you post, since where you advertise is covered too <Src href={S.cfr} label="100.75(c)(3)" />.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/source-of-income-and-voucher-rules-by-state/">Source of income and voucher rules by state</a></li>
+    <li><a href="/mandatory-monthly-fees-rent-advertising-rules/">Fees you must include in an advertised rent</a></li>
+    <li><a href="/rental-listing-scams-no-credit-check/">Rental listing scams</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

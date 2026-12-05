@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.150',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  az: 'https://www.azleg.gov/ars/33/01343.htm',
+  fl: 'https://www.flsenate.gov/Laws/Statutes/2025/83.53',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.211',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1229/',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+};
+const updated = '2026-12-05';
+const title = 'Showing a Rented Unit to Prospective Tenants: Landlord Entry Notice Rules by State';
+const description = 'How much notice a landlord must give before entering an occupied rental to show it to the next tenant or a buyer, allowed hours, and what happens when a tenant refuses, in California, Washington, Oregon, Arizona, Florida, Minnesota, Virginia and Massachusetts. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">The current tenant has given notice and you want to line up the next one, or you want photos for the listing. Every state below lets a landlord enter to show the unit to prospective tenants, but the notice, the hours and what the tenant can refuse differ. None of these statutes lists photographing the unit as a separate purpose; showing ("exhibiting") the unit to prospective tenants is the listed purpose.</p>
+
+  <div class="note"><strong>The short version.</strong> Notice runs from 24 hours (California, Oregon, Minnesota) to two days (Arizona; Washington for most entries, with one day allowed for showings). Showing the unit to prospective tenants is a listed purpose in every statute here <Src href={S.ca} label="Cal. Civ. 1954(a)(2)" /> <Src href={S.wa} label="RCW 59.18.150(1)" /> <Src href={S.mn} label="Minn. 504B.211 subd. 3" />.</div>
+
+  <h2>Notice and hours by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Notice to show the unit</th><th>Hours</th><th>Other limits</th></tr></thead>
+    <tbody>
+      <tr><td>California</td><td>Reasonable written notice; 24 hours is presumed reasonable, or 6 days if mailed. It must give the date, approximate time and purpose <Src href={S.ca} label="1954(d)(1)" /></td><td>Normal business hours, unless the tenant consents at the time of entry <Src href={S.ca} label="1954(b)" /></td><td>Oral notice is allowed only for showings to purchasers, after a written notice within 120 days that the property is for sale <Src href={S.ca} label="1954(d)(2)" /></td></tr>
+      <tr><td>Washington</td><td>At least one day's notice to show the unit to prospective tenants or purchasers; two days' written notice for other entries <Src href={S.wa} label="59.18.150(6)" /></td><td>Reasonable times <Src href={S.wa} label="59.18.150(6)" /></td><td>The notice must state the date and exact time or a window with earliest and latest times, plus a phone number for objections. No "excessively exhibiting" the unit <Src href={S.wa} label="59.18.150(6)" /></td></tr>
+      <tr><td>Oregon</td><td>At least 24 hours' actual notice <Src href={S.or} label="ORS 90.322(1)(f)" /></td><td>Reasonable times <Src href={S.or} label="90.322(1)(f)" /></td><td>The tenant can deny consent after getting notice, but may not unreasonably withhold it <Src href={S.or} label="90.322(1)(f),(2)" /></td></tr>
+      <tr><td>Arizona</td><td>At least two days' notice, except in an emergency or where impracticable <Src href={S.az} label="A.R.S. 33-1343(D)" /></td><td>Reasonable times <Src href={S.az} label="33-1343(D)" /></td><td>No abuse of access or harassment <Src href={S.az} label="33-1343(D)" /></td></tr>
+      <tr><td>Florida</td><td>For showings, entry with the tenant's consent, in an emergency, when the tenant unreasonably withholds consent, or when the tenant is away for half a rental period <Src href={S.fl} label="Fla. Stat. 83.53(2)" /></td><td>The 24-hour notice and 7:30 a.m. to 8:00 p.m. window are written for repairs <Src href={S.fl} label="83.53(2)" /></td><td>No abuse of access or harassment <Src href={S.fl} label="83.53(3)" /></td></tr>
+      <tr><td>Minnesota</td><td>Good-faith effort to give at least 24 hours' notice, with a time or window <Src href={S.mn} label="504B.211 subd. 2" /></td><td>8:00 a.m. to 8:00 p.m. unless agreed otherwise <Src href={S.mn} label="subd. 2" /></td><td>Showings to prospective tenants count only during the notice period before the lease ends or after the tenant gives notice to move <Src href={S.mn} label="subd. 3(1)" /></td></tr>
+      <tr><td>Virginia</td><td>Notice of intent to enter, except in an emergency or where impractical <Src href={S.va} label="55.1-1229(A)(4)" /></td><td>Reasonable times <Src href={S.va} label="55.1-1229(A)(4)" /></td><td>The tenant may not unreasonably withhold consent to show the unit <Src href={S.va} label="55.1-1229(A)(1)" /></td></tr>
+      <tr><td>Massachusetts</td><td>—</td><td>—</td><td>A lease may let the landlord enter only to inspect, make repairs or show the unit to a prospective tenant, purchaser, mortgagee or their agents (plus a court order, abandonment, or a deposit inspection in the last 30 days) <Src href={S.ma} label="M.G.L. c.186 s.15B(1)(a)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute we reviewed doesn't set a specific notice period or hours.</p>
+
+  <h2>Minnesota: when showings are allowed at all</h2>
+  <p>Minnesota is the narrowest. Showing the unit to prospective tenants is a "reasonable business purpose" only during the notice period before the lease ends, or after the tenant has told the landlord they're moving <Src href={S.mn} label="504B.211 subd. 3(1)" />. A tenant can't be required to waive the notice right as a condition of the lease <Src href={S.mn} label="subd. 2" />. If the landlord enters without prior notice when the tenant isn't home, the landlord must leave a written disclosure of the entry in a conspicuous place <Src href={S.mn} label="subd. 5" />.</p>
+
+  <h2>If the tenant refuses</h2>
+  <ul>
+    <li><strong>Oregon:</strong> if a tenant refuses lawful access, the landlord can seek a court order compelling access or terminate the rental agreement, and recover actual damages <Src href={S.or} label="ORS 90.322(7)" />.</li>
+    <li><strong>Virginia:</strong> if the lease says so and the tenant declines without reasonable justification to let the landlord show the unit for sale or lease, the landlord can recover damages, costs and reasonable attorney fees <Src href={S.va} label="55.1-1229(A)(3)" />.</li>
+    <li><strong>Florida:</strong> a tenant who unreasonably withholds consent is one of the listed situations in which the landlord may enter for a showing <Src href={S.fl} label="83.53(2)(c)" />.</li>
+  </ul>
+
+  <h2>Penalties for improper entry</h2>
+  <ul>
+    <li><strong>Minnesota:</strong> a rent reduction up to full rescission of the lease, return of the deposit, up to a $500 civil penalty per violation, and attorney fees <Src href={S.mn} label="504B.211 subd. 6" />.</li>
+    <li><strong>Oregon:</strong> for an unlawful entry, or repeated demands that harass the tenant, the tenant can get an injunction or terminate, and recover at least one month's rent (one week's for week-to-week) <Src href={S.or} label="ORS 90.322(8)" />.</li>
+    <li><strong>Washington:</strong> after one written notice of a violation, a landlord or tenant who keeps violating the access rules is liable for up to $100 per violation, plus costs and attorney fees to the prevailing party <Src href={S.wa} label="RCW 59.18.150(8)" />.</li>
+  </ul>
+
+  <h2>Practical checklist for showings</h2>
+  <ol>
+    <li>Send written notice with the date and a time window, and in Washington a phone number for objections <Src href={S.wa} label="RCW 59.18.150(6)" />.</li>
+    <li>Give at least the state's minimum: 24 hours in California, Oregon and Minnesota; one day for showings in Washington; two days in Arizona.</li>
+    <li>Schedule within the allowed hours (8 a.m. to 8 p.m. in Minnesota; normal business hours in California).</li>
+    <li>Keep showings to a reasonable number; Washington bars "excessively exhibiting" the unit <Src href={S.wa} label="59.18.150(6)" />.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/first-in-time-rental-application-order-rules/">Taking applications in order: first-in-time rules</a></li>
+    <li><a href="/move-in-condition-checklist-requirements-by-state/">Move-in condition checklists by state</a></li>
+    <li><a href="/rental-listing-fair-housing-advertising-rules/">What you can't say in a rental listing</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

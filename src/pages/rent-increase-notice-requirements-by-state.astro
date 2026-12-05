@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca827: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827',
+  ca1947: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  wa140: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.140',
+  wa700: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.700',
+  wa710: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.710',
+  ny: 'https://ag.ny.gov/sites/default/files/tenants_rights.pdf',
+  de: 'https://delcode.delaware.gov/title25/c051/sc01/index.html',
+  me: 'https://legislature.maine.gov/statutes/14/title14sec6015-2.html',
+};
+const updated = '2026-12-05';
+const title = 'Rent Increase Notice Periods by State, and Whether Rent Can Rise Mid-Lease';
+const description = 'How much written notice a landlord must give before raising rent in California, Oregon, Washington, New York, Delaware and Maine, the statewide rent caps in CA, OR and WA, and when an increase can take effect during a fixed-term lease. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A $400 increase at renewal, or 40% after a year: tenants ask whether that's even allowed, and landlords ask how much notice they owe. In most of the states below, the notice period depends on the size of the increase or how long the tenant has lived there. Three of them also cap the increase itself.</p>
+
+  <div class="note"><strong>The short version.</strong> Washington now requires 90 days' written notice and bars an increase from taking effect before the lease term ends <Src href={S.wa140} label="RCW 59.18.140(3)(a)" />. Oregon requires 90 days' notice and bars any increase in the first year of a tenancy <Src href={S.or} label="ORS 90.323(2)" />. California requires 30 days for an increase of 10% or less and 90 days above that, for month-to-month and shorter tenancies <Src href={S.ca827} label="Cal. Civ. 827(b)" />.</div>
+
+  <h2>Notice periods side by side</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Notice required</th><th>Larger increases</th><th>Statewide cap</th></tr></thead>
+    <tbody>
+      <tr><td>California</td><td>30 days' written notice, delivered personally or by mail, for week-to-week, month-to-month and shorter tenancies <Src href={S.ca827} label="827(b)(1),(2)" /></td><td>90 days if the increase, alone or combined with others in the prior 12 months, is more than 10% <Src href={S.ca827} label="827(b)(3)(A)" /></td><td>5% plus the change in the cost of living, or 10%, whichever is lower, over any 12 months <Src href={S.ca1947} label="Civ. 1947.12(a)(1)" /></td></tr>
+      <tr><td>Oregon</td><td>90 days' written notice after the first year (7 days for week-to-week tenancies) <Src href={S.or} label="ORS 90.323(1),(2)(b)" /></td><td>No separate tier; no increase at all during the first year, and no more than one per 12 months <Src href={S.or} label="90.323(2)(a),(c)" /></td><td>The lesser of 10% or 7% plus CPI, published each year by the Department of Administrative Services <Src href={S.or} label="ORS 90.324(1)" /></td></tr>
+      <tr><td>Washington</td><td>90 days' prior written notice to each affected tenant <Src href={S.wa140} label="RCW 59.18.140(3)(a)" /></td><td>No separate tier; no increase during the first 12 months of the tenancy <Src href={S.wa700} label="59.18.700(1)(a)(i)" /></td><td>The lesser of 7% plus CPI or 10% in any 12-month period <Src href={S.wa700} label="59.18.700(1)(a)(ii)" /></td></tr>
+      <tr><td>New York</td><td>30 days if the tenant has lived there less than a year or has a lease under a year <Src href={S.ny} label="NY AG guide, RPL 226-c" /></td><td>60 days after one to two years; 90 days after two years or with a two-year lease. Applies to increases of more than 5% in non-regulated units <Src href={S.ny} label="NY AG guide, RPL 226-c" /></td><td>—</td></tr>
+      <tr><td>Delaware</td><td>60 days' written notice before the lease expires if renewing with changed terms, including rent <Src href={S.de} label="25 Del. C. 5107(a)" /></td><td>—</td><td>—</td></tr>
+      <tr><td>Maine</td><td>45 days' written notice for an increase in rent or mandatory recurring fees <Src href={S.me} label="14 M.R.S. 6015(1)" /></td><td>75 days for an increase of 10% or more, counting all increases in a 12-month period <Src href={S.me} label="6015(2)" /></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute we reviewed doesn't set that rule. New York City and other places with rent regulation set their own limits; New York's guide notes that local Rent Guidelines Boards set annual increases for rent-stabilized units <Src href={S.ny} label="NY AG guide" />.</p>
+
+  <h2>Can rent go up in the middle of a fixed-term lease?</h2>
+  <ul>
+    <li><strong>Washington:</strong> no. An increase "may not become effective prior to the completion of the term of the rental agreement" <Src href={S.wa140} label="RCW 59.18.140(3)(a)" />. Subsidized tenancies with income-based rent get 30 days' notice and can change sooner by mutual consent <Src href={S.wa140} label="59.18.140(3)(b)" />.</li>
+    <li><strong>California:</strong> the 30/90-day notice procedure in Civil Code 827(b) applies to leases "from week to week, month to month, or other period less than a month" <Src href={S.ca827} label="827(b)(1)" />. The section doesn't address raising rent during a fixed-term lease.</li>
+    <li><strong>Delaware:</strong> the rent change rides on the renewal. The tenant has until 45 days before the end of the term to say they're leaving; otherwise the new terms are treated as accepted <Src href={S.de} label="5107(b)" />. A rejected renewal notice works as a termination notice <Src href={S.de} label="5107(c)" />.</li>
+    <li><strong>Oregon and Washington</strong> both bar any increase during the first year of a tenancy, whatever the lease type <Src href={S.or} label="ORS 90.323(2)(a)" /> <Src href={S.wa700} label="RCW 59.18.700(1)(a)(i)" />.</li>
+  </ul>
+
+  <h2>What the notice has to say</h2>
+  <ul>
+    <li><strong>Oregon:</strong> the amount of the increase, the new rent, the effective date, and, if the increase exceeds the cap, the facts supporting the exemption <Src href={S.or} label="ORS 90.323(3)" />.</li>
+    <li><strong>Washington:</strong> if the landlord claims an exemption from the cap, the notice must include the facts supporting it <Src href={S.wa700} label="RCW 59.18.700(2)" />.</li>
+    <li><strong>Delaware:</strong> the changed provisions, the amount of any rent or deposit, and the date the changes take effect <Src href={S.de} label="5107(a)" />.</li>
+  </ul>
+
+  <h2>Who is exempt from the caps</h2>
+  <ul>
+    <li><strong>California:</strong> housing with a certificate of occupancy issued within the previous 15 years, deed-restricted affordable housing, dorms, and housing under a stricter local rent control, among others <Src href={S.ca1947} label="1947.12(d)" />. The landlord may set any rent for a brand-new tenancy where no prior tenant remains <Src href={S.ca1947} label="1947.12(b)" />.</li>
+    <li><strong>Oregon:</strong> units whose first certificate of occupancy was issued less than 15 years before the notice, and certain regulated affordable housing <Src href={S.or} label="ORS 90.323(5)" />.</li>
+    <li><strong>Washington:</strong> units with a first certificate of occupancy issued 12 or fewer years before the notice, certain public and nonprofit housing, and some owner-occupied rentals (a shared kitchen or bath, a single-family home with up to two rented units or bedrooms, or an owner-occupied duplex to fourplex), unless the owner is a REIT, a corporation or an LLC with a corporate member <Src href={S.wa710} label="RCW 59.18.710" />.</li>
+  </ul>
+
+  <h2>Penalties</h2>
+  <ul>
+    <li><strong>Washington:</strong> a tenant or the attorney general can sue; the court awards excess rent paid, up to three months of the unlawful rent, and attorney fees. The attorney general can also seek up to $7,500 per violation <Src href={S.wa700} label="59.18.700(5)" />. A landlord can't report a tenant to a screening company for not paying the unlawful part of the increase <Src href={S.wa700} label="59.18.700(7)" />.</li>
+    <li><strong>Maine:</strong> a landlord who doesn't give the required notice must return sums unlawfully collected, with interest, plus attorney fees and costs, and the notice right can't be waived <Src href={S.me} label="6015(1),(2)" />.</li>
+  </ul>
+
+  <h2>Month-to-month premiums in Washington</h2>
+  <p>Washington limits how much more a landlord can charge for a month-to-month agreement than for a lease on the same unit: no more than a 5% difference, and the difference can't push the rent above the cap <Src href={S.wa700} label="RCW 59.18.700(4)(b)" />.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/mandatory-monthly-fees-rent-advertising-rules/">Mandatory monthly fees on top of rent</a></li>
+    <li><a href="/oregon-tenant-screening-rules/">Oregon tenant screening rules</a></li>
+    <li><a href="/prepaid-rent-limits-by-state/">Prepaid rent limits by state</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

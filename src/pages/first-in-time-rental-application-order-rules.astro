@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  sea: 'https://www.seattle.gov/civilrights/civil-rights/fair-housing/first-in-time',
+  seafaq: 'https://www.seattle.gov/documents/Departments/CivilRights/Enforcement/Fair%20Housing/FAQ_FIT_11-20-19.pdf',
+  pdx: 'https://www.portland.gov/code/30/01/086',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.173',
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.6',
+};
+const updated = '2026-12-05';
+const title = 'Do You Have to Rent to the First Qualified Applicant? Application Order Rules';
+const description = 'Seattle and Portland require landlords to process rental applications in the order received, and California landlords who charge a screening fee must either review applications in order or refund every applicant not chosen. The time-stamp, 48-hour and 72-hour rules, exemptions, and Minnesota\'s fee rule. Linked to each source.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A listing pulls 108 applications at $70 each. Can you pick the one you like best, keep taking fees, or pull the unit? Seattle and Portland have "first-in-time" rules that set the order. California ties the order to the screening fee, and Minnesota limits what you can do with fees while earlier applicants are still pending.</p>
+
+  <div class="note"><strong>The short version.</strong> In Seattle, landlords must screen completed applications in chronological order and offer the unit to the first applicant who meets all the screening criteria <Src href={S.seafaq} label="Seattle SOCR FAQ, Q23, Q32" />. In Portland, landlords may process several applications at once but must accept, conditionally accept or deny them in order of receipt <Src href={S.pdx} label="Portland City Code 30.01.086(C)(2)(a)(3)" />.</div>
+
+  <h2>Seattle and Portland side by side</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Rule</th><th>Seattle (SMC 14.08)</th><th>Portland (City Code 30.01.086)</th></tr></thead>
+    <tbody>
+      <tr><td>Before taking applications</td><td>Give notice of screening criteria, required documents, how to ask for more time, and any set-aside units before collecting applicant information, and post it on any website used to advertise <Src href={S.seafaq} label="FAQ B.1-B.3" /></td><td>Publish notice at least 72 hours before the "open application period" starts, saying when applications open, the screening factors if a fee is charged, and whether the unit is accessible <Src href={S.pdx} label="30.01.086(C)(1)(a)" /></td></tr>
+      <tr><td>Time-stamping</td><td>Note the date and time each completed application is received <Src href={S.seafaq} label="FAQ C" /></td><td>Record the date and time of each complete application; applications that arrive early are stamped as eight hours after the period opens <Src href={S.pdx} label="30.01.086(C)(2)(a)(1),(2)" /></td></tr>
+      <tr><td>Order of decisions</td><td>Screen in chronological order and offer the unit to the first applicant who meets all criteria <Src href={S.seafaq} label="FAQ Q23, Q32" /></td><td>Accept, conditionally accept or deny in order of receipt <Src href={S.pdx} label="30.01.086(C)(2)(a)(3)" /></td></tr>
+      <tr><td>Time to accept</td><td>48 hours to accept the offer; then the landlord may move to the next applicant <Src href={S.seafaq} label="FAQ Q33, Q34" /></td><td>—</td></tr>
+      <tr><td>Applicant's proof of place in line</td><td>—</td><td>Within five business days of a request, give the applicant the record of when their complete application was received <Src href={S.pdx} label="30.01.086(C)(2)(a)(6)" /></td></tr>
+      <tr><td>Exceptions</td><td>Units legally required or voluntarily set aside for vulnerable populations (disclosed in the notice) <Src href={S.seafaq} label="FAQ Q35" />; accessory dwelling units and dwellings where the owner lives <Src href={S.seafaq} label="FAQ Q40, Q41" /></td><td>Regulated affordable housing leased by lottery or preference process or through the Multnomah County Coordinated Access System <Src href={S.pdx} label="30.01.086(C)(2)(d)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the source we reviewed doesn't set that rule.</p>
+
+  <h2>Seattle: details that trip landlords up</h2>
+  <ul>
+    <li><strong>When an application is "complete."</strong> When the applicant has provided everything the landlord's notice said was needed. If the form arrives by email one day and the fee is hand-delivered the next, the application is complete when the fee arrives <Src href={S.seafaq} label="FAQ Q11, Q14" />. Emailed applications are received at the time sent; mailed ones when the landlord picks them up <Src href={S.seafaq} label="FAQ Q12, Q13" />.</li>
+    <li><strong>Requests for more time.</strong> If an applicant needs extra time for language help or because of a disability, their place in line is the date and time of the request <Src href={S.seafaq} label="FAQ Q17, Q22" />.</li>
+    <li><strong>Asking for more information.</strong> If you need something not listed in your notice, tell the applicant and give at least 72 hours; if they respond in time, they keep their place in line <Src href={S.seafaq} label="FAQ Q24, Q27, Q30" />.</li>
+    <li><strong>Duplexes and triplexes</strong> are covered even if the owner lives in one unit <Src href={S.seafaq} label="FAQ Q42" />.</li>
+    <li><strong>Screening companies</strong> don't change the landlord's duties; the landlord must make sure a third-party screener follows the ordinance <Src href={S.seafaq} label="FAQ Q8" />.</li>
+  </ul>
+  <p>The Washington Supreme Court upheld Seattle's first-in-time requirements on November 14, 2019, and the Seattle Office for Civil Rights enforces them <Src href={S.sea} label="Seattle SOCR" />.</p>
+
+  <h2>Portland: accessible units go first</h2>
+  <p>If, in the first eight hours of the open application period, a landlord receives an application for an accessible unit from an applicant whose household includes someone with a mobility disability, that application must be decided before any others <Src href={S.pdx} label="30.01.086(C)(2)(c)(1)" />. Several such applicants are decided in order of receipt, all ahead of other applicants <Src href={S.pdx} label="30.01.086(C)(2)(c)(2)" />. Landlords who fill units from a waitlist must add names in order of receipt <Src href={S.pdx} label="30.01.086(C)(2)(b)(1)" />.</p>
+
+  <h2>California: review in order, or refund everyone not chosen</h2>
+  <p>A California landlord may charge an application screening fee only if, when the fee is collected, it offers one of two processes <Src href={S.ca} label="Cal. Civ. 1950.6(c)(2)" />:</p>
+  <ul>
+    <li><strong>Option A, in order.</strong> Completed applications are considered in the order received, the written screening criteria are given with the application form, the first applicant who meets the criteria is approved, and no one is charged until their application is actually considered <Src href={S.ca} label="1950.6(c)(2)(A)(i)-(iii)" />. A fee collected by accident from concurrent submissions must be refunded within seven days if that application isn't considered; the landlord may instead offer, at the applicant's choice, to apply it to another of its units <Src href={S.ca} label="1950.6(c)(2)(A)(iv)" />.</li>
+    <li><strong>Option B, full refunds.</strong> The landlord returns the entire screening fee to every applicant not selected, for any reason, within 7 days of selecting a tenant or 30 days after the application was submitted, whichever comes first <Src href={S.ca} label="1950.6(c)(2)(B)" />.</li>
+  </ul>
+  <p>The fee itself is capped at actual out-of-pocket costs and no more than $30 per applicant, an amount the landlord may adjust annually for CPI beginning January 1, 1998 <Src href={S.ca} label="1950.6(b)" />, and can't be charged when no unit is or will soon be available <Src href={S.ca} label="1950.6(c)(1)" />. The current version of the section took effect January 1, 2026 <Src href={S.ca} label="Stats. 2025, Ch. 67" />.</p>
+
+  <h2>Minnesota: don't cash fees out of order</h2>
+  <p>A Minnesota landlord may not use, cash or deposit a screening fee until all earlier applicants have been screened and rejected, or offered the unit and declined <Src href={S.mn} label="Minn. 504B.173 subd. 1(3)" />, and must return the fee if an earlier applicant takes the unit <Src href={S.mn} label="subd. 2(a)(2)" />. For refund rules in Oregon, Washington and Maryland, see <a href="/screening-fee-refund-when-no-screening/">screening fee refunds when no screening is done</a> and <a href="/application-fee-caps-by-state/">application fee caps by state</a>.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/written-tenant-screening-criteria-by-state/">Written screening criteria by state</a></li>
+    <li><a href="/fair-chance-housing-criminal-history-ordinances/">Fair chance housing ordinances (Seattle, Oakland, Portland)</a></li>
+    <li><a href="/landlord-entry-to-show-rental-notice-by-state/">Entering an occupied unit to show it</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
