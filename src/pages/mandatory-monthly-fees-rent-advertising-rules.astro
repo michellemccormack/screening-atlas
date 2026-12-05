@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  co: 'https://content.leg.colorado.gov/sites/default/files/2025a_1090_signed.pdf',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.120',
+  me: 'https://legislature.maine.gov/statutes/14/title14sec6015-2.html',
+  mech: 'https://legislature.maine.gov/statutes/14/title14ch709.pdf',
+  ca1947_3: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.3',
+  ca1946_1: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.1',
+};
+const updated = '2026-12-05';
+const title = 'Trash, Amenity and "Admin" Fees on Top of Rent: State Rules on Mandatory Monthly Fees';
+const description = 'Colorado\'s 2026 total-price rule and its list of banned tenant fees, Minnesota\'s "Total Monthly Payment" disclosure, Maine\'s notice rule for raising recurring fees, and California\'s bans on check-payment and notice-delivery fees. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">The listing says $1,800, then the lease adds a monthly trash fee, an amenity fee and a "tech package." A few states now regulate these recurring charges directly: some make the advertised rent include them, one bans several outright, and one requires advance notice before they go up.</p>
+
+  <div class="note"><strong>The short version.</strong> In <strong>Colorado</strong>, since January 1, 2026, an advertised rent must be the total price as a single number, including fees the tenant can't reasonably avoid <Src href={S.co} label="C.R.S. 6-1-737(2)(a)" />, and fees for things like common-area maintenance are banned <Src href={S.co} label="6-1-737(4)(i)" />. In <strong>Minnesota</strong>, the lease must show rent plus all nonoptional fees as the "Total Monthly Payment" on page one <Src href={S.mn} label="Minn. 504B.120 subd. 1" />. In <strong>Maine</strong>, mandatory recurring fees can rise only after at least 45 days' written notice <Src href={S.me} label="14 M.R.S. 6015(1)" />.</div>
+
+  <h2>State rules side by side</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>In the ad</th><th>In the lease</th><th>Fee bans or limits</th><th>Remedy</th></tr></thead>
+    <tbody>
+      <tr><td>Colorado</td><td>Total price as a single number, more prominent than any other pricing information <Src href={S.co} label="6-1-737(2)(a)" /></td><td>—</td><td>A list of fees a landlord can't require (below) <Src href={S.co} label="6-1-737(4)" /></td><td>A deceptive, unfair and unconscionable practice; after a written demand, if not repaid within 14 days, actual damages plus 18% annual interest <Src href={S.co} label="6-1-737(5)" /></td></tr>
+      <tr><td>Minnesota</td><td>Must disclose the nonoptional fees included with the rent, and whether utilities are included <Src href={S.mn} label="504B.120 subd. 1" /></td><td>All nonoptional fees, with rent plus fees shown as the "Total Monthly Payment" on the first page <Src href={S.mn} label="subd. 1" /></td><td>—</td><td>Treble damages, and the court may award attorney fees <Src href={S.mn} label="subd. 2" /></td></tr>
+      <tr><td>Maine</td><td>—</td><td>—</td><td>45 days' written notice to increase mandatory recurring fees; can't be waived <Src href={S.me} label="6015(1)" /></td><td>Return of sums unlawfully obtained, with interest, plus attorney fees and costs <Src href={S.me} label="6015(1)" /></td></tr>
+      <tr><td>California</td><td>—</td><td>—</td><td>No fee for paying rent or deposit by check <Src href={S.ca1947_3} label="Civ. 1947.3(b)" />; no fee for serving, posting or delivering a termination notice <Src href={S.ca1946_1} label="Civ. 1946.1(i)" /></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute we reviewed doesn't address it. Illinois adds its own fee disclosure and fee bans from January 1, 2027; see <a href="/illinois-rental-fee-rules-2027/">Illinois rental fee rules for 2027</a>.</p>
+
+  <h2>Colorado: what "total price" includes</h2>
+  <p>"Total price" is the maximum total of all amounts a person must pay, including any amount that must be paid to use the property or that isn't reasonably avoidable <Src href={S.co} label="6-1-737(1)(m)" />. Two carve-outs matter for landlords: government charges are excluded <Src href={S.co} label="6-1-737(1)(m)(III)" />, and the advertised total doesn't have to include the actual cost a utility provider charges for service to the unit <Src href={S.co} label="6-1-737(2)(d)" />. Any charge outside the total price must be disclosed before the tenant agrees to pay, including whether it's refundable, what it's for and who receives it <Src href={S.co} label="6-1-737(3)(b)" />.</p>
+
+  <h2>Colorado: fees a landlord can't require</h2>
+  <p>A landlord may not require a tenant to pay a fee, charge or amount <Src href={S.co} label="6-1-737(4)" />:</p>
+  <ul>
+    <li>for utilities above what the utility provider charged for the unit, except a markup or fee of up to 2% of the bill or up to $10 a month, but not both <Src href={S.co} label="6-1-737(4)(a); 38-12-801(3)(a)(VI)" />;</li>
+    <li>that increases by more than 2% over a rental agreement of one year or less, other than utility costs <Src href={S.co} label="(4)(b)" />;</li>
+    <li>related to paying property taxes <Src href={S.co} label="(4)(c)" />;</li>
+    <li>for processing rent or other payments, if a cost-free way to pay isn't reasonably accessible <Src href={S.co} label="(4)(d)" />;</li>
+    <li>for late payment of something that isn't rent <Src href={S.co} label="(4)(e)" />;</li>
+    <li>for anything needed to meet the landlord's own obligations, including keeping the unit habitable <Src href={S.co} label="(4)(f)" />;</li>
+    <li>above the total price of what's being charged for, or for something not actually provided <Src href={S.co} label="(4)(g),(h)" />;</li>
+    <li>for maintenance of common areas <Src href={S.co} label="(4)(i)" />.</li>
+  </ul>
+  <p>The act took effect January 1, 2026 and applies to conduct on or after that date <Src href={S.co} label="HB25-1090 s.5" />.</p>
+
+  <h2>Maine: which fees need notice before they go up</h2>
+  <p>Maine defines a "mandatory recurring fee" as money other than rent paid on a set recurring basis under the lease for services or common areas. Late fees, repair costs, utility costs and penalties aren't included <Src href={S.mech} label="14 M.R.S. 6000(1-A)" />. Those recurring fees, like rent, can go up only after 45 days' written notice <Src href={S.me} label="6015(1)" />. Rent increases of 10% or more need 75 days <Src href={S.me} label="6015(2)" />; see <a href="/rent-increase-notice-requirements-by-state/">rent increase notice periods by state</a>.</p>
+
+  <h2>Checklist before you add a monthly fee</h2>
+  <ol>
+    <li>In Colorado, fold unavoidable fees into the advertised total and check the fee against the banned list above.</li>
+    <li>In Minnesota, list every nonoptional fee in the ad and put the Total Monthly Payment on page one of the lease <Src href={S.mn} label="504B.120 subd. 1" />.</li>
+    <li>In Maine, give 45 days' written notice before raising a recurring fee <Src href={S.me} label="6015(1)" />.</li>
+    <li>In California, don't charge for paying by check or for delivering notices <Src href={S.ca1947_3} label="1947.3(b)" /> <Src href={S.ca1946_1} label="1946.1(i)" />.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/holding-deposits-and-admin-fees-by-state/">Holding deposits and move-in "admin fees"</a></li>
+    <li><a href="/rent-collection-app-fees/">Rent collection app fees</a></li>
+    <li><a href="/rental-listing-fair-housing-advertising-rules/">What you can't say in a rental listing</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
