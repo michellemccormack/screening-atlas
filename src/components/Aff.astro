@@ -7,8 +7,16 @@ const approved = new Set([
   'innago',
   'smartmove',
   'doorloop',
+  'rentec',
+  'hemlane',
+  'ezlandlordforms',
 ]);
+// Rentec Direct asked for ?utm_source=screeningatlas on every Rentec link.
+const tracking = {
+  rentec: 'https://www.rentecdirect.com/?utm_source=screeningatlas',
+};
 const { id, href, text } = Astro.props;
 const isApproved = approved.has(id);
+const out = tracking[id] || href;
 ---
-<a href={href} data-affiliate={id} rel={isApproved ? 'sponsored nofollow noopener' : 'noopener'} target="_blank">{text}</a>{isApproved && <span class="aff-tag" title="Affiliate link: we may earn a commission">affiliate link</span>}
+<a href={out} data-affiliate={id} rel={isApproved ? 'sponsored nofollow noopener' : 'noopener'} target="_blank">{text}</a>{isApproved && <span class="aff-tag" title="Affiliate link: we may earn a commission">affiliate link</span>}
