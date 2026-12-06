@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca1013: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1013',
+  ca1019: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1019',
+  id307: 'https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH3/SECT55-307',
+  nd: 'https://www.ndlegis.gov/cencode/t47c06.pdf',
+  sd2: 'https://sdlegislature.gov/Statutes/43-33-2',
+  sd3: 'https://sdlegislature.gov/Statutes/43-33-3',
+  sd1: 'https://sdlegislature.gov/Statutes/43-33-1',
+};
+const updated = '2026-12-06';
+const title = 'Tenant-Installed Fixtures at Move-Out: What the Tenant Can Take and What the Landlord Keeps';
+const description = 'A tenant installed a ceiling fan, a smart thermostat or a prepaid meter. Can they take it when they leave? The fixture statutes in California, Idaho, North Dakota and South Dakota: the removal right, the "no injury" and "integral part" limits, and the default rule that affixed items belong to the owner.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Tenants bolt things to rentals all the time: ceiling fans, light fixtures, shelving, video doorbells, smart thermostats, even their own prepaid electric meter. At move-out the question is whose it is now. A few states answer it in a statute. This page quotes those statutes and explains the tests they use, so landlord and tenant can settle it before the last day of the lease.</p>
+
+  <div class="note"><strong>The short version.</strong> In California, Idaho, North Dakota and South Dakota, a tenant may remove, <strong>during the term</strong>, anything the tenant affixed "for purposes of trade, manufacture, ornament, or domestic use," if it comes out <strong>without injury to the premises</strong> and hasn't become an <strong>integral part</strong> of the premises by the way it was attached <Src href={S.ca1019} label="Cal. Civ. 1019" /> <Src href={S.id307} label="Idaho 55-307" /> <Src href={S.nd} label="N.D. 47-06-04" /> <Src href={S.sd3} label="S.D. 43-33-3" />. Outside that exception, something affixed to another's land without an agreement allowing removal belongs to the landowner, unless the owner chooses to require it be removed <Src href={S.ca1013} label="Cal. Civ. 1013" /> <Src href={S.nd} label="N.D. 47-06-04" /> <Src href={S.sd2} label="S.D. 43-33-2" />.</div>
+
+  <h2>Which states have a tenant fixture statute?</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Tenant's removal right</th><th>Default when there's no agreement</th></tr></thead>
+    <tbody>
+      <tr id="ca"><td><strong>California</strong></td><td>May remove, any time during the term, anything affixed for trade, manufacture, ornament or domestic use, if removal can be done without injury to the premises, unless by the manner of affixing it has become an integral part of the premises <Src href={S.ca1019} label="Civ. Code 1019" /></td><td>The thing affixed belongs to the owner of the land, unless the owner chooses to require the person who affixed it to remove it <Src href={S.ca1013} label="Civ. Code 1013" /></td></tr>
+      <tr id="id"><td><strong>Idaho</strong></td><td>Same wording: removal any time during the term, for trade, manufacture, ornament or domestic use, without injury, unless it has become an integral part <Src href={S.id307} label="Idaho Code 55-307" /></td><td>Section 55-307 states the tenant's removal right only</td></tr>
+      <tr id="nd"><td><strong>North Dakota</strong></td><td>Same test, in the same section as the default rule <Src href={S.nd} label="N.D.C.C. 47-06-04" /></td><td>Belongs to the landowner unless the landowner chooses to require removal <Src href={S.nd} label="47-06-04" /></td></tr>
+      <tr id="sd"><td><strong>South Dakota</strong></td><td>Same test <Src href={S.sd3} label="SDCL 43-33-3" /></td><td>Belongs to the landowner unless the owner chooses to require removal, except as provided in 43-33-3 <Src href={S.sd2} label="SDCL 43-33-2" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>In states not listed, the lease and court decisions control; this page covers only the statutes above.</p>
+
+  <h2>What counts as "affixed"?</h2>
+  <p>South Dakota's code spells it out: a thing is affixed to land when it's attached by roots, embedded in it (like walls), permanently resting on it (like buildings), or "permanently attached to what is thus permanent, as by means of cement, plaster, nails, bolts, or screws" <Src href={S.sd1} label="SDCL 43-33-1" />. A freestanding appliance that just plugs in isn't attached by any of those means; a ceiling fan screwed into a junction box is.</p>
+
+  <h2>The three tests a tenant has to pass</h2>
+  <ol>
+    <li><strong>Purpose.</strong> The item was affixed for trade, manufacture, ornament or domestic use <Src href={S.ca1019} label="Cal. Civ. 1019" />.</li>
+    <li><strong>No injury.</strong> Removal can be "effected without injury to the premises" <Src href={S.ca1019} label="Cal. Civ. 1019" />.</li>
+    <li><strong>Not integral.</strong> The item hasn't, "by the manner in which it is affixed, become an integral part of the premises" <Src href={S.ca1019} label="Cal. Civ. 1019" />.</li>
+  </ol>
+
+  <h2>Does the tenant have to remove it before the lease ends?</h2>
+  <p>Each statute gives the right "any time during the continuance of" the term <Src href={S.ca1019} label="Cal. Civ. 1019" /> <Src href={S.id307} label="Idaho 55-307" /> <Src href={S.nd} label="N.D. 47-06-04" /> <Src href={S.sd3} label="S.D. 43-33-3" />. None of them adds time after the tenancy ends. A tenant who plans to take an item should remove it, and restore what was there, before handing back the keys.</p>
+
+  <h2>Can the landlord keep it, or make the tenant take it out?</h2>
+  <p>Under the default rule, an item the tenant affixed without an agreement allowing removal belongs to the owner, and the owner can instead choose to require removal <Src href={S.ca1013} label="Cal. Civ. 1013" /> <Src href={S.nd} label="N.D. 47-06-04" /> <Src href={S.sd2} label="S.D. 43-33-2" />. If removal (or a bad installation) damages the unit, that's a repair question for the security deposit; see <a href="/security-deposit-cleaning-repainting-wear-and-tear/">deposit deductions and wear and tear</a> and <a href="/depreciation-useful-life-tenant-damage-charges/">depreciation and useful life</a>.</p>
+
+  <h2>How to avoid the argument</h2>
+  <ul>
+    <li><strong>Agree in writing first.</strong> The default rule applies when there's no "agreement permitting" removal <Src href={S.ca1013} label="Cal. Civ. 1013" />. A short signed note saying whether the tenant may install the item, whether it can be removed, and what condition the spot must be left in settles it.</li>
+    <li><strong>Keep the original part.</strong> If a tenant swaps a light fixture or thermostat, store the original so it can go back up at move-out.</li>
+    <li><strong>Note it on the checklist.</strong> Record tenant-installed items on the move-in or mid-lease condition checklist; see <a href="/move-in-condition-checklist-requirements-by-state/">move-in condition checklists by state</a>.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/tenant-damage-beyond-security-deposit-small-claims-limits/">Damage beyond the security deposit</a></li>
+    <li><a href="/preset-damage-charges-in-a-lease/">Preset damage charges in a lease</a></li>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Security deposit return deadlines by state</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

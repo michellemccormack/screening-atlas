@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  sr: 'https://saferentsolutions.com/consumer-support/',
+  srRs: 'https://saferentsolutions.com/resident-screening/',
+  g: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681g.htm',
+  i: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm',
+  j: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681j.htm',
+  cfpbCsv: 'https://files.consumerfinance.gov/f/documents/cfpb-consumer-reporting-companies_list_2025.csv',
+};
+const updated = '2026-12-06';
+const title = 'SafeRent on Your Credit Report: What It Means and How to Get Your SafeRent File';
+const description = 'Why SafeRent Solutions shows up when you apply for an apartment, what a SafeRent consumer report can include, how to get your SafeRent file or report copy, and how to dispute it or freeze it, from SafeRent\'s own consumer support page and the FCRA.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">You applied for an apartment, and now "SafeRent" appears on your credit report, or in a denial letter. SafeRent Solutions is a tenant screening company that many property managers use. This page explains what it is, what it reports, and how to see and correct what it has on you, using SafeRent's own consumer support page and the federal law that governs it.</p>
+
+  <div class="note"><strong>The short version.</strong> SafeRent Solutions describes itself as a specialty consumer reporting agency under the Fair Credit Reporting Act that provides reports to the rental industry when you apply at a property that is its client and you've authorized it <Src href={S.sr} label="SafeRent" />. It resells credit reports from Equifax, Experian and TransUnion and keeps its own database of housing court records <Src href={S.sr} label="SafeRent" />. You can get your SafeRent Consumer File or Consumer Report Copy by phone at (888) 333-2413 or with its request form; SafeRent says it sends it within three business days <Src href={S.sr} label="SafeRent" />.</div>
+
+  <h2>Why does SafeRent show up on my credit report?</h2>
+  <p>SafeRent says it is "a reseller of information maintained by the three national credit reporting agencies (CRAs): Equifax, Experian and TransUnion," and that it provides reports when you apply at a property that is a SafeRent client and give written or electronic authorization <Src href={S.sr} label="SafeRent" />. Separately, federal law requires a credit bureau's file disclosure to identify each person that procured a consumer report on you during the year before your request (two years for employment purposes) <Src href={S.g} label="15 U.S.C. 1681g(a)(3)" />. So a SafeRent entry on your credit report points back to a rental application where screening was run through SafeRent.</p>
+  <p>If you don't recognize the application, see the identity theft section below.</p>
+
+  <h2>What can a SafeRent report include?</h2>
+  <ul>
+    <li><strong>What SafeRent lists:</strong> "reportable housing court data, reportable criminal public court records, credit reports, collections, alternative credit data, and additional address information" <Src href={S.sr} label="SafeRent" />.</li>
+    <li><strong>What it stores itself:</strong> housing court data. SafeRent says it does not maintain address, credit or criminal data in its own database <Src href={S.sr} label="SafeRent" />.</li>
+    <li><strong>Scores:</strong> some SafeRent clients use the VantageScore 4.0 model, and the report indicates which factors, if improved, could raise that score <Src href={S.sr} label="SafeRent" />.</li>
+    <li><strong>Criminal searches:</strong> SafeRent's screening page says its criminal check uses the applicant's current and previous addresses with a seven-year address history <Src href={S.srRs} label="SafeRent" />. For what federal and state law let a report include, see <a href="/how-far-back-tenant-background-checks-go/">how far back tenant background checks go</a>.</li>
+  </ul>
+
+  <h2>Did SafeRent deny my application?</h2>
+  <p>SafeRent says the property, or its corporate headquarters, sets the criteria to accept or decline, not SafeRent, and that a decline at one property may be an approval at another <Src href={S.sr} label="SafeRent" />. It also says it can't give application status updates; you need to ask the property <Src href={S.sr} label="SafeRent" />. If the landlord denied you or approved you on worse terms because of the report, the landlord owes you an adverse action notice naming the reporting company (see <a href="/adverse-action-notice-tenant-screening/">adverse action notices</a>).</p>
+
+  <h2>How do I get my SafeRent file?</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Your situation</th><th>What to request</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>You haven't screened with a SafeRent client</td><td>SafeRent Consumer File</td><td>Fill out the Consumer File Disclosure Request Form on SafeRent's consumer support page and email it with supporting documents <Src href={S.sr} label="SafeRent" /></td></tr>
+      <tr><td>You screened with a SafeRent client</td><td>SafeRent Consumer Report Copy</td><td>Call (888) 333-2413, Monday to Friday, 8 a.m. to 6 p.m. Central, or send the request form by email <Src href={S.sr} label="SafeRent" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>SafeRent says either one is sent within three business days of receiving your request <Src href={S.sr} label="SafeRent" />. Under federal law the disclosure is free if you request it within 60 days after an adverse action notice <Src href={S.j} label="1681j(b)" />. The CFPB's list of consumer reporting companies marks SafeRent Solutions as offering a free report <Src href={S.cfpbCsv} label="CFPB list, Jan 2025" />.</p>
+
+  <h2>How do I dispute something on my SafeRent report?</h2>
+  <p>Call (888) 333-2413 or email SafeRent's Dispute Request Form with supporting documents. SafeRent says it completes a reinvestigation within 30 days of receiving the request and notifies you in writing, and that if you dispute information from a credit bureau report it obtained for your housing application, it notifies that bureau <Src href={S.sr} label="SafeRent" />. Federal law requires a consumer reporting agency to reinvestigate disputed information free of charge within 30 days of receiving the dispute, whether you send it directly or through a reseller <Src href={S.i} label="15 U.S.C. 1681i(a)(1)" />.</p>
+
+  <h2>Can I freeze my SafeRent file?</h2>
+  <p>Yes, for the data SafeRent keeps itself. SafeRent says it can place a file freeze on the data it maintains, processes the request within one business day, and that while the freeze is on you'll need to submit a separate form to lift it, temporarily or permanently, before your file can be released to a property where you apply <Src href={S.sr} label="SafeRent" />. It can't freeze your credit report; for that, contact Equifax, Experian and TransUnion directly <Src href={S.sr} label="SafeRent" />.</p>
+
+  <h2>What if the SafeRent entry is from identity theft?</h2>
+  <p>SafeRent accepts identity theft suppression requests by U.S. mail only. It asks for its Identity Theft Suppression Request Form, an identity theft report (an FTC ID Theft Report, a police report, or a report from another law enforcement agency) listing the fraudulent items, a list of the affected accounts, and a copy of a government-issued ID <Src href={S.sr} label="SafeRent" />. Its mailing address is Consumer Support, P.O. Box 3890, Coppell, TX 75019 <Src href={S.sr} label="SafeRent" />. Suppression covers SafeRent's own file, not your credit report <Src href={S.sr} label="SafeRent" />.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/free-tenant-screening-report-copy/">Free copies of your tenant screening report</a>: the other screening companies and how to reach them.</li>
+    <li><a href="/check-your-eviction-record-free/">How to check your own eviction record for free</a></li>
+    <li><a href="/rental-history-report-how-to-get-yours/">Rental history reports: what's in them and how to get yours</a></li>
+    <li><a href="/medical-debt-on-tenant-credit-reports/">Medical debt on tenant credit reports</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

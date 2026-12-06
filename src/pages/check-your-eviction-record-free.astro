@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  cic: 'https://www.cicreports.com/consumer-assistance/',
+  sr: 'https://saferentsolutions.com/consumer-support/',
+  sm: 'https://www.mysmartmove.com/transunion-smartmove-frequently-asked-questions/tenant-frequently-asked-questions',
+  j: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681j.htm',
+  a: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681a.htm',
+  c: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681c.htm',
+  i: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm',
+  cfpbCsv: 'https://files.consumerfinance.gov/f/documents/cfpb-consumer-reporting-companies_list_2025.csv',
+  mcroInfo: 'https://mncourts.gov/access-case-records/mcro',
+  mn484: 'https://www.revisor.mn.gov/statutes/cite/484.014',
+  wa367: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.367',
+  ca1161: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=1161.2',
+  wi758: 'https://docs.legis.wisconsin.gov/statutes/statutes/758/20',
+  paInfo: 'https://www.pacourts.us/public-records/court-case-information',
+};
+const updated = '2026-12-06';
+const title = 'How to Check Your Own Eviction Record for Free';
+const description = 'Two places an eviction can show up, the court record and tenant screening company files, and how to check both for free: official court portals, free annual reports from CIC, SafeRent and SmartMove, and what to do if a sealed or expunged case still appears.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Before you apply for a rental, it helps to know what a landlord will find. An eviction can show up in two places: the <strong>court's own case records</strong>, and the <strong>files kept by tenant screening companies</strong> that collect those records and sell reports to landlords. You can check both without paying, and you should check both, because they don't always match.</p>
+
+  <div class="note"><strong>The short version.</strong> 1) Search your name on your state court's official case portal; several are free. 2) Ask the tenant screening companies for your own file: companies that keep nationwide files on tenant history must give you one free disclosure every 12 months on request <Src href={S.a} label="15 U.S.C. 1681a(x)" /> <Src href={S.j} label="1681j(a)(1)" />, and any reporting company must give you one free within 60 days after a landlord's adverse action notice <Src href={S.j} label="1681j(b)" />. 3) If something is wrong, dispute it; the company has 30 days to reinvestigate <Src href={S.i} label="1681i(a)(1)" />.</div>
+
+  <h2>Step 1: Check the court record</h2>
+  <p>The court record is the primary source. Pennsylvania's UJS Web Portal, for example, offers free case information from magisterial district courts, "including... landlord/tenant cases" <Src href={S.paInfo} label="PA Courts" />, and Minnesota Court Records Online lets anyone search many district court records by name <Src href={S.mcroInfo} label="MN Courts" />. Our <a href="/eviction-records-official-court-portals/">eviction records and official court portals</a> page lists the state portals we've confirmed and what each leaves out.</p>
+  <p>When you search, look for every version of your name and for cases filed against you as a co-tenant. A case that was filed and then dismissed may still be listed: Wisconsin, for example, keeps a dismissed eviction with no money judgment on its public court site for at least two years <Src href={S.wi758} label="Wis. Stat. 758.20" />. Note the case number, the court, and the final outcome (dismissed, settled, judgment), since you'll need them if a screening report gets it wrong.</p>
+
+  <h2>Step 2: Get your file from the tenant screening companies</h2>
+  <p>Landlords rarely search the court themselves; they buy a report. These companies say on their own consumer pages how to see what they hold on you:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Company</th><th>Eviction data</th><th>How to get your file</th></tr></thead>
+    <tbody>
+      <tr><td>Contemporary Information Corp. (CIC)</td><td>Its consumer page has a "I want to see My Housing Court Records" option for a free annual report <Src href={S.cic} label="CIC" /></td><td>Online request on its consumer assistance page, or fax 888-797-2254 or mail with ID documents; phone 888-316-4242 <Src href={S.cic} label="CIC" /></td></tr>
+      <tr><td>SafeRent Solutions</td><td>Maintains "reportable housing court data" in its own database <Src href={S.sr} label="SafeRent" /></td><td>Consumer File request form by email, or call (888) 333-2413 if you've screened with a SafeRent client; sent within three business days <Src href={S.sr} label="SafeRent" />. More on our <a href="/saferent-on-credit-report-what-it-means/">SafeRent page</a>.</td></tr>
+      <tr><td><Aff id="smartmove" href="https://smartmove.pxf.io/c/6593174/1515180/17713" text="TransUnion SmartMove" /></td><td>Its tenant FAQ covers copies of credit, criminal and eviction reports <Src href={S.sm} label="SmartMove" /></td><td>Call 1-866-775-0961 to verify your identity and get a copy of your criminal or eviction report <Src href={S.sm} label="SmartMove" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>The CFPB lists CIC and SafeRent among tenant screening companies that offer a free report <Src href={S.cfpbCsv} label="CFPB list, Jan 2025" />. For the full list of screening companies, see <a href="/free-tenant-screening-report-copy/">free copies of your tenant screening report</a>.</p>
+
+  <h2>How long can an eviction stay on a screening report?</h2>
+  <p>Under the FCRA, civil suits and civil judgments can't be reported once they antedate the report by more than seven years from the date of entry, or until the governing statute of limitations has run, whichever is longer <Src href={S.c} label="15 U.S.C. 1681c(a)(2)" />. Some states go further; see <a href="/how-far-back-tenant-background-checks-go/">how far back tenant background checks go</a>.</p>
+
+  <h2>What if a sealed or expunged eviction still shows up?</h2>
+  <ul>
+    <li><strong>Minnesota:</strong> courts must expunge an eviction case in listed situations, including when the tenant prevailed, the complaint was dismissed, the parties agreed, or three years after the eviction was ordered <Src href={S.mn484} label="Minn. Stat. 484.014" />.</li>
+    <li><strong>Washington:</strong> a court can issue an order of limited dissemination; screening companies may not then report the case or use it in a score <Src href={S.wa367} label="RCW 59.18.367" />.</li>
+    <li><strong>California:</strong> the clerk allows access to unlawful detainer case records only in the situations the statute lists. A party to the case, including the tenant, always has access <Src href={S.ca1161} label="CCP 1161.2(a)(1)" />.</li>
+  </ul>
+  <p>CIC's consumer page has a separate "I had my Eviction Expunged" option, and it asks you to call 888-316-4242 to report a court expungement <Src href={S.cic} label="CIC" />. With any company, send the court order with your dispute. The company must reinvestigate free of charge and finish within 30 days of receiving the dispute <Src href={S.i} label="15 U.S.C. 1681i(a)(1)" />.</p>
+
+  <h2>Do I have to pay a "free eviction check" website?</h2>
+  <p>No. The free routes above are the court portal and the screening companies' own disclosures under federal law <Src href={S.j} label="15 U.S.C. 1681j" />. Never pay an unknown listing or "screening" link that a stranger sends you; see <a href="/rental-listing-scams-no-credit-check/">rental listing scams</a>.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/eviction-records-official-court-portals/">Eviction records: official court portals by state</a></li>
+    <li><a href="/rental-history-report-how-to-get-yours/">Rental history reports: what's in them and how to get yours</a></li>
+    <li><a href="/smartmove-criminal-eviction-coverage-by-state/">SmartMove criminal and eviction coverage by state</a></li>
+    <li><a href="/adverse-action-notice-tenant-screening/">Adverse action notices</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
