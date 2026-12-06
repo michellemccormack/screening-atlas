@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca1945: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1945',
+  ors: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  wa650: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.650',
+  wa700: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.700',
+  va1253: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1253/',
+  va1204: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1204/',
+  az1375: 'https://www.azleg.gov/ars/33/01375.htm',
+  az1314: 'https://www.azleg.gov/ars/33/01314.htm',
+  fl8346: 'https://www.flsenate.gov/Laws/Statutes/2025/83.46',
+  fl8357: 'https://www.flsenate.gov/Laws/Statutes/2025/83.57',
+  fl83575: 'https://www.flsenate.gov/Laws/Statutes/2025/83.575',
+  fl8358: 'https://www.flsenate.gov/Laws/Statutes/2025/83.58',
+};
+const updated = '2026-12-06';
+const title = 'When a Lease Ends: Month-to-Month Conversion, Holdover Rent and Month-to-Month Premiums';
+const description = 'What happens when a fixed-term lease expires and the tenant stays: automatic month-to-month rules in Oregon, Washington, Virginia, Arizona, California and Florida, holdover penalties, and Washington\'s 5% cap on charging more for month-to-month.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A one-year lease runs out, nobody signs a new one, and the tenant keeps paying. Is that a month-to-month tenancy, a renewed one-year lease, or a holdover? Can the landlord add a few hundred dollars because it's now month-to-month? The answer is in the state's landlord-tenant statute, and the six states below answer it differently.</p>
+
+  <div class="note"><strong>The short version.</strong> In <strong>Oregon</strong>, a fixed-term lease that ends after the first year of occupancy becomes month-to-month by law unless the parties sign a new term, the tenant gives 30 days' notice, or the landlord has a qualifying reason <Src href={S.ors} label="ORS 90.427(4)(c)" />. In <strong>Virginia</strong> and <strong>Arizona</strong>, a tenant who stays on with the landlord's consent is month-to-month on the old terms <Src href={S.va1253} label="Va. 55.1-1253(D)" /> <Src href={S.az1375} label="A.R.S. 33-1375(C)" />. In <strong>California</strong>, accepting rent after the lease ends presumes a renewal for no more than one month when rent is monthly <Src href={S.ca1945} label="Civ. Code 1945" />. <strong>Washington</strong> caps the difference between month-to-month and lease rent for the same unit at 5% <Src href={S.wa700} label="RCW 59.18.700(4)(b)" />.</div>
+
+  <h2>Does a lease turn into month-to-month automatically?</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What happens when the fixed term ends and the tenant stays</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr id="or"><td><strong>Oregon</strong></td><td>If the term ends <strong>after</strong> the first year of occupancy, the lease becomes month-to-month unless the landlord and tenant agree to a new fixed term, the tenant gives written notice at least 30 days before the end date, or the landlord has a qualifying reason and gives the required notice <Src href={S.ors} label="90.427(4)(c)" />. If the term ends <strong>within</strong> the first year, the landlord may end the tenancy without cause with at least 30 days' written notice before the end date <Src href={S.ors} label="90.427(4)(b)" />.</td><td><a href={S.ors} target="_blank" rel="noopener">ORS 90.427</a></td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>If the lease says it continues month-to-month after it expires, the landlord can't end it without one of the listed causes, except at the end of an initial 6-to-12-month lease with at least 60 days' written notice <Src href={S.wa650} label="RCW 59.18.650(1)(b)" />. If the lease simply ends on a date, the landlord can end it then without cause only if the tenancy started with a lease of 12 months or more (or back-to-back leases of 6 months or more), the landlord gave at least 60 days' written notice, and the tenancy was never month-to-month <Src href={S.wa650} label="59.18.650(1)(c)" />.</td><td><a href={S.wa650} target="_blank" rel="noopener">RCW 59.18.650</a></td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>If the tenant stays with the landlord's agreement, as a holdover or month-to-month tenant, and no new agreement is signed, the old agreement's terms keep governing <Src href={S.va1253} label="55.1-1253(D)" />. Without a written agreement saying otherwise, a tenancy is month-to-month unless the tenant pays weekly <Src href={S.va1204} label="55.1-1204(F)" />.</td><td><a href={S.va1253} target="_blank" rel="noopener">Va. Code 55.1-1253</a></td></tr>
+      <tr id="az"><td><strong>Arizona</strong></td><td>If the landlord consents <strong>in writing</strong> to the tenant staying on, the tenancy is week-to-week for a roomer who pays weekly and month-to-month in all other cases, unless a new definite term is set <Src href={S.az1375} label="33-1375(C)" /> <Src href={S.az1314} label="33-1314(D)" />.</td><td><a href={S.az1375} target="_blank" rel="noopener">A.R.S. 33-1375</a></td></tr>
+      <tr id="ca"><td><strong>California</strong></td><td>If the tenant stays after the lease expires and the landlord accepts rent, the parties are presumed to have renewed "on the same terms and for the same time, not exceeding one month when the rent is payable monthly, nor in any case one year" <Src href={S.ca1945} label="Civ. Code 1945" />.</td><td><a href={S.ca1945} target="_blank" rel="noopener">Cal. Civ. Code 1945</a></td></tr>
+      <tr id="fl"><td><strong>Florida</strong></td><td>A rental agreement with no provision on duration runs by the rent period, so monthly rent means month-to-month <Src href={S.fl8346} label="83.46(2)" />. A tenant who stays with the landlord's permission after the agreement ends, and then fails to give the 30-day notice required to end a month-to-month tenancy, owes an additional month's rent <Src href={S.fl83575} label="83.575(3)" /> <Src href={S.fl8357} label="83.57(3)" />.</td><td><a href={S.fl83575} target="_blank" rel="noopener">Fla. Stat. 83.575</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>Many leases also have their own renewal clause. Florida limits one version of it: a lease may require the tenant to give notice before moving out at the end of the term only if it also requires the landlord to give notice of non-renewal, and the notice period can't be less than 30 or more than 60 days for either side <Src href={S.fl83575} label="83.575(1)" />.</p>
+
+  <h2>Can a landlord charge more for month-to-month?</h2>
+  <p><strong>Washington</strong> is the only state on this page whose statute sets a number. For leases a landlord offers on a specific unit, the rent can't differ by more than 5% based on whether the agreement is month-to-month or for a set term, and the difference can't push the rent past the state's annual increase cap <Src href={S.wa700} label="RCW 59.18.700(4)(b)" />. Other payment terms and material conditions can't be more burdensome for month-to-month than for a lease, or the other way around <Src href={S.wa700} label="59.18.700(4)(a)" />. A tenant can sue for excess rent paid and up to three months of the unlawful rent, plus attorney fees <Src href={S.wa700} label="59.18.700(5)(a)" />.</p>
+  <p>In <strong>Virginia</strong>, the rent for a holdover or month-to-month tenant stays at the old amount unless the landlord gives written notice of a new amount, which takes effect no earlier than the next rent due date at least 30 days after the notice <Src href={S.va1253} label="55.1-1253(D)" />. Elsewhere, a higher month-to-month rent is a rent increase, so the state's notice period and any rent cap apply; see <a href="/rent-increase-notice-requirements-by-state/">rent increase notice periods by state</a>.</p>
+
+  <h2>What if the tenant stays without permission?</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Holdover remedy in the statute</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Florida</strong></td><td>The landlord may recover possession and "double the amount of rent due" for the period the tenant refuses to leave <Src href={S.fl8358} label="Fla. Stat. 83.58" /></td></tr>
+      <tr><td><strong>Arizona</strong></td><td>If the holdover is willful and not in good faith, the landlord may also recover up to two months' periodic rent or twice actual damages, whichever is greater <Src href={S.az1375} label="A.R.S. 33-1375(C)" /></td></tr>
+      <tr><td><strong>Virginia</strong></td><td>Actual damages, reasonable attorney fees and court costs, unless the tenant proves staying was reasonable. The lease may set a liquidated damage penalty of up to 150% of the per diem of the monthly rent for each day after the termination date; for public housing and other HUD-regulated units, no more than the per diem itself <Src href={S.va1253} label="Va. 55.1-1253(C)" /></td></tr>
+      <tr><td><strong>Oregon</strong></td><td>An action for possession plus actual damages from the holdover, including rent accruing until the landlord knows or should know the tenant has given up possession. If the landlord consents to the tenant staying, ORS 90.220(7) applies instead <Src href={S.ors} label="ORS 90.427(11)" /></td></tr>
+      <tr><td><strong>Washington</strong></td><td>—</td></tr>
+      <tr><td><strong>California</strong></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the sections cited on this page don't set a holdover amount for that state.</p>
+
+  <h2>What should landlords do before the lease runs out?</h2>
+  <ul>
+    <li><strong>Decide early.</strong> Washington's 60-day notice and Oregon's first-year rule both run from the lease end date <Src href={S.wa650} label="RCW 59.18.650(1)" /> <Src href={S.ors} label="ORS 90.427(4)(b)" />, so the decision has to be made months ahead.</li>
+    <li><strong>Put consent in writing.</strong> In Arizona the month-to-month default for a tenant who stays on applies when the landlord consents in writing <Src href={S.az1375} label="A.R.S. 33-1375(C)" />.</li>
+    <li><strong>Price month-to-month within the rules.</strong> In Washington, stay within 5% of the lease rent for the same unit <Src href={S.wa700} label="RCW 59.18.700(4)(b)" />; elsewhere, give the rent increase notice your state requires.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/rent-increase-notice-requirements-by-state/">Rent increase notice periods by state</a></li>
+    <li><a href="/mandatory-monthly-fees-rent-advertising-rules/">Monthly fees on top of rent</a></li>
+    <li><a href="/oregon-tenant-screening-rules/">Oregon tenant screening rules</a></li>
+    <li><a href="/landlord-entry-to-show-rental-notice-by-state/">Showing an occupied unit to the next tenant</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
