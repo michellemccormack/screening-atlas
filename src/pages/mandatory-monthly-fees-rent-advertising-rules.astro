@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Aff from '../components/Aff.astro';
 import Src from '../components/Src.astro';
 const S = {
   co: 'https://content.leg.colorado.gov/sites/default/files/2025a_1090_signed.pdf',
@@ -67,4 +68,7 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li><a href="/rental-listing-fair-housing-advertising-rules/">What you can't say in a rental listing</a></li>
     <li><a href="/">All Screening Atlas guides</a></li>
   </ul>
+
+  <p>Pricing your rental? <Aff id="rentcast" href="https://rentcast.io?via=michelle-b59d2b" text="RentCast" /> shows rent estimates and nearby rental comps (use code BIGDEAL for 20% off).</p>
+  <p class="meta">The RentCast link is an affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
 </Base>

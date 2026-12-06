@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Aff from '../components/Aff.astro';
 import Src from '../components/Src.astro';
 const S = {
   u3604: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3604.htm',
@@ -71,4 +72,7 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li><a href="/rental-listing-scams-no-credit-check/">Rental listing scams</a></li>
     <li><a href="/">All Screening Atlas guides</a></li>
   </ul>
+
+  <p>Pricing your rental? <Aff id="rentcast" href="https://rentcast.io?via=michelle-b59d2b" text="RentCast" /> shows rent estimates and nearby rental comps (use code BIGDEAL for 20% off).</p>
+  <p class="meta">The RentCast link is an affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
 </Base>
