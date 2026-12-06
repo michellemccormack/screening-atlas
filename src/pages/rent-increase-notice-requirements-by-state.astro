@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Aff from '../components/Aff.astro';
 import Src from '../components/Src.astro';
 const S = {
   ca827: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827',
@@ -75,4 +76,7 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li><a href="/prepaid-rent-limits-by-state/">Prepaid rent limits by state</a></li>
     <li><a href="/">All Screening Atlas guides</a></li>
   </ul>
+
+  <p>Need a state-specific lease or landlord forms? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> sells state-specific lease agreements and landlord forms. Check its own site for current pricing.</p>
+  <p class="meta">The ezLandlordForms link is an affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
 </Base>

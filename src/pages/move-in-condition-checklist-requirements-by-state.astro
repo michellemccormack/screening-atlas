@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Aff from '../components/Aff.astro';
 import Src from '../components/Src.astro';
 const S = {
   wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.260',
@@ -104,4 +105,7 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li><a href="/landlord-entry-to-show-rental-notice-by-state/">Entering an occupied unit to show it</a></li>
     <li><a href="/">All Screening Atlas guides</a></li>
   </ul>
+
+  <p>Need a state-specific lease or landlord forms? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> sells state-specific lease agreements and landlord forms. Check its own site for current pricing.</p>
+  <p class="meta">The ezLandlordForms link is an affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
 </Base>
