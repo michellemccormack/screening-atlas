@@ -63,6 +63,15 @@ Live / built:
 - [x] /mandatory-monthly-fees-rent-advertising-rules/  (2026-12-05: queue item "Recurring monthly add-on fees". C.R.S. 6-1-737 from HB25-1090 signed act PDF (eff. 1/1/2026) + 38-12-801(3)(a)(VI) as amended; Minn. 504B.120; 14 M.R.S. 6000(1-A), 6015; Cal. Civ. 1947.3(b), 1946.1(i). Massachusetts 940 CMR 38 left out: mass.gov PDF blocked our fetch, so housing coverage not confirmed from the regulation text; CA Civ. 1770(a)(29) left out: application to rentals not confirmed)
 
 Next up:
+
+Do first (added 2026-12-05 from Search Console, last 28 days). Then continue with the numbered items, which stay numbered as they were.
+
+- Free eviction report and check: how a renter can check their own eviction record for free (official court portals and specialty CRAs). Distinct from /eviction-records-official-court-portals/ (landlord-facing official portals) and /free-tenant-screening-report-copy/ (FCRA copy of a screening report). (GSC: "free eviction report" 15 impressions, "free eviction check" 13, "eviction reports free" 10, "how to check for evictions on my record" 9)
+- SafeRent on a credit or tenant report: what a SafeRent (CoreLogic) score or file is, how it can show up on a credit or screening report, and how to get or dispute a copy, from SafeRent's and the bureaus' own pages only. (GSC: "saferent on credit report" 11 impressions)
+- Rental history reports: what a rental-history or residential-history report includes, who issues it, and how a renter or landlord can get one, from the CRA and official pages. Distinct from /free-tenant-screening-report-copy/. (GSC: "free rental history report online" 8, "free rental history checks" 7, "free renters report" 7)
+
+Skipped as duplicates (already live): landlord reference check is /previous-landlord-references-and-the-fcra/; Plaid income verification is already covered on /bank-linked-income-verification-what-landlords-see/ (numbered item 9 was deferred for that reason).
+
 1. Remaining fee-cap states, a batch of 5-6 each (start with NJ, IL, PA, TX, FL, GA, DC). (update to an existing page, not a new page)
 2. Reusable reports, more states: review remaining states (start with MD, IL, NJ, MA, OR) for reusable/portable report rules and add to /reusable-tenant-screening-reports-by-state/. (update to an existing page)
 3. Phased screening, part 2: Ann Arbor, Berkeley, Detroit, Oakland, Maryland, Montgomery County MD (primary-source review; add to /phased-tenant-screening-jurisdictions/ or a follow-up page). (update to an existing page)
