@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  hemPrice: 'https://www.hemlane.com/pricing/',
+  hemFeat: 'https://www.hemlane.com/features/tenant-screening/',
+  rentec: 'https://www.rentecdirect.com/pricing-transparency',
+  rentecStarter: 'https://www.rentecdirect.com/pricing-starter',
+  rentecScreen: 'https://www.rentecdirect.com/tenant-screening',
+  rcOrd: 'https://help.rentecdirect.com/article/533-ordering-credit-and-criminal-reports',
+  rcInc: 'https://help.rentecdirect.com/article/799-income-verification',
+};
+const updated = '2026-12-07';
+const title = 'Hemlane vs Rentec Direct for Small Landlords: Screening, Rent Collection and Monthly Cost';
+const description = 'Hemlane and Rentec Direct compared for landlords with a handful of units: plan prices, per-unit fees, tenant screening price and who pays, ACH and card fees, and the paid services each offers. From their own pricing pages.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+const hem = 'https://www.hemlane.com/property-management-software?utm_source=screeningatlas&utm_medium=affiliates';
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Both are property management platforms that include tenant screening and online rent. They price it differently. Hemlane has a free plan and charges per unit plus a platform fee on paid plans, and the tenant pays for screening. Rentec Direct charges a flat or minimum monthly fee, and you pay for each screening report. Here is how that plays out for a landlord with one to five units, from each company's own pages as of December 7, 2026.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>Hemlane</strong>: Starter is free and includes screening; Basic (which adds rent collection) is $2 per unit per month plus a $28 platform fee, billed annually; tenants pay $40 for screening and ACH rent payments carry no fee <Src href={S.hemPrice} label="Hemlane" /><Src href={S.hemFeat} label="Hemlane" />. <strong>Rentec Direct</strong>: Starter is $25/month flat for up to 10 properties; Pro is $2 per unit with a $50 monthly minimum; screening is $14.95 to $29.45 per package on Starter and $10 to $18 on Pro, billed to you <Src href={S.rentec} label="Rentec" /><Src href={S.rcOrd} label="Rentec KB" />.</div>
+
+  <h2>Plans and monthly cost</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Plan</th><th>Published price</th><th>What it adds</th></tr></thead>
+    <tbody>
+      <tr><td><Aff id="hemlane" href={hem} text="Hemlane" /> Starter</td><td>$0, "free forever, no credit card required" <Src href={S.hemPrice} /></td><td>Listing syndication, applicant and tenant screening, rental accounting <Src href={S.hemPrice} /></td></tr>
+      <tr><td>Hemlane Basic</td><td>$2/unit per month plus a $28 monthly platform fee, billed annually; monthly billing costs more <Src href={S.hemFeat} />. Listed as $30/month for one unit <Src href={S.hemPrice} /></td><td>Leases, e-sign, rent collection with late fees and $0 ACH fees, tenant messaging <Src href={S.hemPrice} /></td></tr>
+      <tr><td>Hemlane Essential</td><td>$20/unit, listed as $48/month for one unit including the $28 platform fee <Src href={S.hemPrice} /></td><td>A dedicated repair coordinator with 24/7 emergency support; state-specific leases, amendments and notices <Src href={S.hemPrice} /></td></tr>
+      <tr><td>Hemlane Complete</td><td>$58/unit, listed as $86/month for one unit including the platform fee <Src href={S.hemPrice} /></td><td>All tenant communications handled by a property management assistant; vetted repair network <Src href={S.hemPrice} /></td></tr>
+      <tr><td><Aff id="rentec" href="https://www.rentecdirect.com/" text="Rentec Direct" /> Starter</td><td>$25/month flat, up to 10 properties <Src href={S.rentecStarter} /></td><td>Core features, free setup and onboarding, US-based support <Src href={S.rentec} /></td></tr>
+      <tr><td>Rentec Pro</td><td>$2/unit per month, $50 monthly minimum; annual payment discounts available <Src href={S.rentec} /></td><td>Advanced features such as API access, Zapier integrations and bank sync <Src href={S.rentecStarter} />; lower screening and payment fees (below)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What that works out to for 1 to 5 units</h3>
+  <p>Our arithmetic from the published rates above, before any annual discount on Rentec or monthly-billing surcharge on Hemlane:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Units</th><th>Hemlane Starter</th><th>Hemlane Basic</th><th>Rentec Starter</th><th>Rentec Pro</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>$0</td><td>$30</td><td>$25</td><td>$50 (minimum)</td></tr>
+      <tr><td>3</td><td>$0</td><td>$34</td><td>$25</td><td>$50 (minimum)</td></tr>
+      <tr><td>5</td><td>$0</td><td>$38</td><td>$25</td><td>$50 (minimum)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">Monthly software cost only. Hemlane Basic = $2 × units + $28 <Src href={S.hemFeat} label="Hemlane FAQ" />. Rentec Pro = the greater of $2 × units or $50 <Src href={S.rentec} label="Rentec" />.</p>
+
+  <h2>Tenant screening</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Hemlane</th><th>Rentec Direct</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Price</strong></td><td>$40 total <Src href={S.hemFeat} /></td><td>Starter: $14.95 / $20.95 / $29.45. Pro &amp; PM: $10 / $13 / $18 <Src href={S.rentec} /></td></tr>
+      <tr><td><strong>Who pays</strong></td><td>"The tenant does... you pay nothing" <Src href={S.hemFeat} /></td><td>You, on your monthly invoice <Src href={S.rcOrd} />; you can include it in your application fee <Src href={S.rentecScreen} /></td></tr>
+      <tr><td><strong>What's in it</strong></td><td>TransUnion credit report with score, criminal, eviction and income report in every screening <Src href={S.hemFeat} /></td><td>Basic: nationwide criminal, sex offender, SSN validation. Enhanced adds nationwide eviction. Premium adds TransUnion credit and score <Src href={S.rentec} /></td></tr>
+      <tr><td><strong>Income verification</strong></td><td>Included in each screening <Src href={S.hemFeat} /></td><td>PayScore bank-linked report, $5 add-on <Src href={S.rcInc} /></td></tr>
+      <tr><td><strong>Credit inquiry</strong></td><td>Soft inquiry <Src href={S.hemFeat} /></td><td>Soft inquiry <Src href={S.rcOrd} /></td></tr>
+      <tr><td><strong>Extra setup</strong></td><td>—</td><td>ID verification; one-time $50 site inspection before credit reports <Src href={S.rcOrd} /><Src href={S.rentecScreen} /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the pages we reviewed don't state it.</p>
+
+  <h2>Rent collection fees</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Hemlane (Basic and up)</th><th>Rentec Starter</th><th>Rentec Pro</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Incoming ACH</strong></td><td>No fee <Src href={S.hemPrice} /></td><td>$2.00 per payment <Src href={S.rentec} /></td><td>One free per active property per month, then $0.50 each <Src href={S.rentec} /></td></tr>
+      <tr><td><strong>Debit/credit card</strong></td><td>3% <Src href={S.hemPrice} /></td><td>3.50% <Src href={S.rentec} /></td><td>2.95% (Amex 3.50%) <Src href={S.rentec} /></td></tr>
+      <tr><td><strong>ACH returns</strong></td><td>—</td><td>$5.00 <Src href={S.rentec} /></td><td>$5.00 <Src href={S.rentec} /></td></tr>
+    </tbody>
+  </table></div>
+  <p>Rentec says Starter card payments are "often paid by the tenant (your choice)" <Src href={S.rentecStarter} label="Rentec" />. For TurboTenant, RentRedi and Avail on the same measures, see <a href="/rent-collection-app-fees/">rent collection app fees</a>.</p>
+
+  <h2>Paid services</h2>
+  <p>Hemlane sells hands-on help that Rentec's pricing page doesn't list: tenant placement starting at $695 (including a lockbox fee), inspections starting at $300, and Eviction Shield, which chases late rent, starting at $4.95/month <Src href={S.hemPrice} label="Hemlane" />. Rentec's paid extras are on the software side, such as electronic cash payments through PayNearMe on Pro and PM ($200 one-time setup; $4.99 per payment paid by the tenant) <Src href={S.rentec} label="Rentec" />.</p>
+
+  <h2>Which fits a small landlord?</h2>
+  <ul>
+    <li><strong>You want to spend $0 and let the tenant pay for screening:</strong> Hemlane Starter, where your state allows the applicant to be charged (see <a href="/application-fee-caps-by-state/">fee caps by state</a>).</li>
+    <li><strong>You collect rent by ACH from a few units:</strong> Hemlane Basic has no ACH fee <Src href={S.hemPrice} label="Hemlane" />; on Rentec Starter each ACH payment is $2 <Src href={S.rentec} label="Rentec" />, so five units paying monthly add $10 to the $25 fee.</li>
+    <li><strong>You want to order reports yourself and get them fast:</strong> Rentec Direct delivers its packages within 60 seconds without tenant interaction <Src href={S.rentecScreen} label="Rentec" />.</li>
+    <li><strong>You want someone else to handle repairs or tenant calls:</strong> Hemlane Essential or Complete.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/rentec-direct-vs-turbotenant-tenant-screening/">Rentec Direct vs TurboTenant screening</a></li>
+    <li><a href="/free-tenant-screening-for-landlords/">Is tenant screening free for landlords?</a></li>
+    <li><a href="/best-tenant-screening-for-small-landlords/">Best tenant screening for 1 to 5 units</a></li>
+    <li><a href="/tenant-screening-report-comparison/">What each screening report includes</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+  <p class="meta">The Hemlane and Rentec Direct links are affiliate links. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+</Base>

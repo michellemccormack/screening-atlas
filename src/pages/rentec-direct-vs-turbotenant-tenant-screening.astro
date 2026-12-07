@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  rentec: 'https://www.rentecdirect.com/pricing-transparency',
+  rentecScreen: 'https://www.rentecdirect.com/tenant-screening',
+  rentecStarter: 'https://www.rentecdirect.com/pricing-starter',
+  rcOrd: 'https://help.rentecdirect.com/article/533-ordering-credit-and-criminal-reports',
+  rcInc: 'https://help.rentecdirect.com/article/799-income-verification',
+  ttScreen: 'https://www.turbotenant.com/tenant-screening/',
+  ttCost: 'https://support.turbotenant.com/en/articles/6362365-what-s-the-difference-between-a-rental-application-and-a-screening-report',
+  ttPrice: 'https://www.turbotenant.com/pricing/',
+  ttWait: 'https://support.turbotenant.com/en/articles/4004068-what-does-waiting-on-applicant-mean-for-a-screening-report',
+  ttRead: 'https://support.turbotenant.com/en/articles/4409356-how-do-i-read-a-tenant-screening-report',
+};
+const updated = '2026-12-07';
+const title = 'Rentec Direct vs TurboTenant Tenant Screening: Price, Who Pays and What You Get';
+const description = 'Rentec Direct and TurboTenant screening side by side: per-report price, who pays, credit, criminal and eviction coverage, income verification, turnaround and how long reports stay available. From each company\'s own pricing and help pages.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">These two work in opposite ways. With TurboTenant, the applicant starts the report, verifies their identity and usually pays. With Rentec Direct, you order the report yourself from your account and it's billed to you. That one difference drives the price, the speed and who has to do what. Everything below is from each company's own pages as of December 7, 2026.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>TurboTenant</strong> costs the landlord $0; the applicant pays $55 (Free plan) or $45 (Essentials or Pro) <Src href={S.ttCost} label="TurboTenant" />. <strong>Rentec Direct</strong> charges you $14.95 to $29.45 per package on its $25/month Starter plan, or $10 to $18 on Pro and PM <Src href={S.rentec} label="Rentec" />, and you can build that into your application fee <Src href={S.rentecScreen} label="Rentec" />. Rentec is faster once set up (packages in about 60 seconds, no applicant action), but credit reports need a one-time $50 site inspection first <Src href={S.rentecScreen} label="Rentec" />.</div>
+
+  <h2>Side by side</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th><Aff id="rentec" href="https://www.rentecdirect.com/" text="Rentec Direct" /></th><th><Aff id="turbotenant" href="https://www.turbotenant.com/" text="TurboTenant" /></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Price per applicant</strong></td><td>Starter: Basic $14.95, Enhanced $20.95, Premium $29.45. Pro &amp; PM: $10, $13, $18 <Src href={S.rentec} /></td><td>$55 on the Free plan; $45 on Essentials or Pro <Src href={S.ttCost} /></td></tr>
+      <tr><td><strong>Who pays</strong></td><td>You; report fees go on your monthly Rentec invoice <Src href={S.rcOrd} />. You may include the cost in your application fee <Src href={S.rentecScreen} /></td><td>Applicant by default; the landlord can choose to cover it <Src href={S.ttCost} /></td></tr>
+      <tr><td><strong>Software cost</strong></td><td>Starter $25/month flat (up to 10 properties); Pro $2/unit and PM $2.50/unit, $50 monthly minimum <Src href={S.rentec} /><Src href={S.rentecStarter} /></td><td>Free $0; Essentials from $12.42/month; Pro from $16.58/month <Src href={S.ttPrice} /></td></tr>
+      <tr><td><strong>Credit</strong></td><td>TransUnion credit report and score in the Premium package <Src href={S.rentec} /></td><td>TransUnion credit report with score, tradelines, payment history, inquiries and collections <Src href={S.ttScreen} /></td></tr>
+      <tr><td><strong>Criminal</strong></td><td>Nationwide criminal, sex offender and SSN validation in every package <Src href={S.rentec} />; county-level searches à la carte <Src href={S.rcOrd} /></td><td>Nationwide criminal background check; TurboTenant says it checks over 300 million records <Src href={S.ttScreen} /></td></tr>
+      <tr><td><strong>Eviction</strong></td><td>Nationwide eviction search from the Enhanced package up <Src href={S.rentec} /></td><td>Eviction check covering all 50 states and D.C., over 27 million records <Src href={S.ttScreen} /></td></tr>
+      <tr><td><strong>Income verification</strong></td><td>PayScore bank-linked report, $5 add-on or standalone; you're credited if the applicant doesn't complete it <Src href={S.rcInc} /></td><td>Snappt income verification, employer verification and fraud detection on Pro, with no extra itemized screening charge <Src href={S.ttCost} /></td></tr>
+      <tr><td><strong>Turnaround</strong></td><td>Packages delivered "within 60 seconds" with no tenant interaction <Src href={S.rentecScreen} />; county-level criminal searches may take longer <Src href={S.rcOrd} /></td><td>"Most tenant background checks take 1 to 3 days, and some come back the same day," depending on when the applicant approves, verifies and pays <Src href={S.ttScreen} /></td></tr>
+      <tr><td><strong>Setup</strong></td><td>ID verification to use screening; one-time $50 site inspection for credit reports (often by video) <Src href={S.rcOrd} /><Src href={S.rentecScreen} /></td><td>Applicant authorizes and verifies identity; landlords can't do it for them <Src href={S.ttWait} /></td></tr>
+      <tr><td><strong>How long you can view reports</strong></td><td>Credit up to 90 days, criminal up to 180 days <Src href={S.rcOrd} />; income reports 5 days <Src href={S.rcInc} /></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the pages we reviewed don't state that figure.</p>
+
+  <h2>Which is cheaper?</h2>
+  <p>For the landlord, TurboTenant: on its Free plan you pay nothing for screening or the software <Src href={S.ttScreen} label="TurboTenant" />. For the applicant, Rentec Direct, if you pass through only the actual report cost. Rentec's Premium package (credit, criminal and eviction) is $29.45 on Starter or $18 on Pro <Src href={S.rentec} label="Rentec" />, against $45 or $55 on TurboTenant <Src href={S.ttCost} label="TurboTenant" />. That gap matters where the law caps what you can charge an applicant at your actual cost or a fixed amount; see <a href="/application-fee-caps-by-state/">application fee caps by state</a>.</p>
+  <p>Rentec itself says its screening "works best for landlords with ten or more properties" and points smaller landlords to other options <Src href={S.rentecScreen} label="Rentec" />. With fewer units, the $25 Starter fee and the $50 inspection are spread over fewer applicants.</p>
+
+  <h2>Do the criminal searches return the same records in every state?</h2>
+  <p>No, for either one. TurboTenant says its reports are "subject to State Suppression Laws," and that in Cook County, Detroit, Montgomery County MD, Oakland, Berkeley and D.C. results show whether records exist without charge details <Src href={S.ttRead} label="TurboTenant" />. Rentec says its upstream vendors filter results for local law based on the <strong>landlord's</strong> ZIP code, not the tenant's or the property's, and tells you to confirm your use complies with the laws where you are <Src href={S.rcOrd} label="Rentec" />. If your rental is in a different place than your business address, keep that in mind. For two-step rules, see <a href="/phased-tenant-screening-jurisdictions/">phased screening jurisdictions</a>.</p>
+
+  <h2>Which should you choose?</h2>
+  <ul>
+    <li><strong>One or two units, applicant pays where allowed:</strong> TurboTenant's Free plan keeps your cost at $0.</li>
+    <li><strong>You want the report in a minute, without waiting on the applicant:</strong> Rentec Direct, once your ID check and site inspection are done.</li>
+    <li><strong>You're in a fee-cap state or prefer to pay yourself:</strong> Rentec's lower per-report price, or TurboTenant with the landlord paying.</li>
+    <li><strong>You want a bank-linked income check:</strong> Rentec's $5 PayScore add-on works with any package; on TurboTenant it's part of Pro. See <a href="/bank-linked-income-verification-what-landlords-see/">what landlords see in bank-linked income verification</a>.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/free-tenant-screening-for-landlords/">Is tenant screening free for landlords?</a></li>
+    <li><a href="/hemlane-vs-rentec-direct-small-landlords/">Hemlane vs Rentec Direct for small landlords</a></li>
+    <li><a href="/tenant-screening-report-comparison/">All six screening reports compared</a></li>
+    <li><a href="/how-long-tenant-screening-takes/">How long tenant screening takes</a></li>
+    <li><a href="/turbotenant-no-criminal-records-available/">"No criminal records are available" on TurboTenant</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+  <p class="meta">The Rentec Direct link is an affiliate link; the TurboTenant link is an ordinary link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+</Base>

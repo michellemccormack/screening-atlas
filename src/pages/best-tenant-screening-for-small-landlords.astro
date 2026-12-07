@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  sm: 'https://www.mysmartmove.com/pricing',
+  smDisc: 'https://www.mysmartmove.com/disclaimer',
+  smTop: 'https://www.mysmartmove.com/transunion-smartmove-frequently-asked-questions/top-frequently-asked-questions',
+  ttScreen: 'https://www.turbotenant.com/tenant-screening/',
+  ttCost: 'https://support.turbotenant.com/en/articles/6362365-what-s-the-difference-between-a-rental-application-and-a-screening-report',
+  ttPrice: 'https://www.turbotenant.com/pricing/',
+  rrPrice: 'https://rentredi.com/pricing/',
+  rrScreen: 'https://rentredi.com/tenant-screening/',
+  rentec: 'https://www.rentecdirect.com/pricing-transparency',
+  rentecScreen: 'https://www.rentecdirect.com/tenant-screening',
+  rcInc: 'https://help.rentecdirect.com/article/799-income-verification',
+  rp: 'https://rentprep.com/guide/packages-pricing/',
+  dlScreen: 'https://www.doorloop.com/features/tenant-screening',
+  dlFees: 'https://support.doorloop.com/en/articles/17004247-understanding-additional-fees-on-doorloop-one-connect-and-multiply',
+  dlPrice: 'https://www.doorloop.com/pricing',
+  hemFeat: 'https://www.hemlane.com/features/tenant-screening/',
+  hemPrice: 'https://www.hemlane.com/pricing/',
+};
+const updated = '2026-12-07';
+const title = 'Best Tenant Screening for Landlords With 1 to 5 Units: One Decision Table';
+const description = 'Seven tenant screening options for small landlords in one table: monthly software cost, per-report price, whether the applicant can pay, eviction and criminal coverage, income verification and turnaround. Built from each provider\'s own pricing and help pages.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+const hem = 'https://www.hemlane.com/property-management-software?utm_source=screeningatlas&utm_medium=affiliates';
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">With one to five units you screen a few applicants a year, so the questions are simple: what does it cost me, can the applicant pay, does it cover evictions and income, and how fast is it? Most "best tenant screening" lists skip the monthly software fee, which is often the bigger cost at this size. This table includes it. Figures are from each provider's own pages as of December 7, 2026.</p>
+
+  <div class="note"><strong>The short version.</strong> For $0 out of pocket: <strong>TurboTenant</strong> (Free plan, applicant pays $55) <Src href={S.ttCost} label="TurboTenant" /> or <strong>Hemlane</strong> (free Starter plan, applicant pays $40, income included) <Src href={S.hemFeat} label="Hemlane" />. To pay per report with no subscription: <strong>SmartMove</strong> ($25 to $49) <Src href={S.sm} label="SmartMove" /> or <strong>RentPrep</strong> ($29 to $49) <Src href={S.rp} label="RentPrep" />. <strong>Rentec Direct</strong> and <strong>DoorLoop</strong> make more sense once you also want their management software.</div>
+
+  <h2>The decision table</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Provider</th><th>Monthly software cost</th><th>Report price</th><th>Applicant can pay?</th><th>Eviction &amp; criminal</th><th>Income verification</th><th>Turnaround</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><Aff id="turbotenant" href="https://www.turbotenant.com/" text="TurboTenant" /></td>
+        <td>$0 (Free); Essentials from $12.42; Pro from $16.58 <Src href={S.ttPrice} /></td>
+        <td>$55 Free plan; $45 Essentials/Pro <Src href={S.ttCost} /></td>
+        <td>Yes, by default; landlord can pay <Src href={S.ttCost} /></td>
+        <td>Nationwide criminal; eviction check for all 50 states and D.C. <Src href={S.ttScreen} /></td>
+        <td>Snappt, on Pro <Src href={S.ttCost} /></td>
+        <td>Most 1 to 3 days, some same day <Src href={S.ttScreen} /></td>
+      </tr>
+      <tr>
+        <td><Aff id="hemlane" href={hem} text="Hemlane" /></td>
+        <td>$0 (Starter); Basic $2/unit + $28 platform fee, billed annually <Src href={S.hemFeat} /></td>
+        <td>$40 total <Src href={S.hemFeat} /></td>
+        <td>Yes; "the tenant does" <Src href={S.hemFeat} /></td>
+        <td>Criminal and eviction reports in every screening <Src href={S.hemFeat} /></td>
+        <td>Included <Src href={S.hemFeat} /></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><Aff id="smartmove" href="https://smartmove.pxf.io/c/6593174/1515180/17713" text="TransUnion SmartMove" /></td>
+        <td>$0: free membership, pay as you go <Src href={S.sm} /></td>
+        <td>$25 Basic; $42 Plus; $49 Premium <Src href={S.sm} /></td>
+        <td>Yes, "where permitted" <Src href={S.sm} /></td>
+        <td>Criminal in all tiers, eviction in Plus and Premium <Src href={S.sm} />; criminal returnable in 30 states, eviction limited or unavailable in some <Src href={S.smDisc} /></td>
+        <td>$11 add-on; Income Estimator in Premium <Src href={S.sm} /></td>
+        <td>Most results same day once the renter confirms and passes ID checks <Src href={S.smTop} /></td>
+      </tr>
+      <tr>
+        <td><a href="https://rentprep.com/" target="_blank" rel="noopener">RentPrep</a></td>
+        <td>— (pay per package) <Src href={S.rp} /></td>
+        <td>$29 credit only; $29 background only; $49 complete <Src href={S.rp} /></td>
+        <td>Credit-only and complete: yes. Background-only: landlord pays only <Src href={S.rp} /></td>
+        <td>Nationwide criminal, sex offender and evictions, with an FCRA-certified screener review <Src href={S.rp} /></td>
+        <td>$10 income or $15 income and employment add-on <Src href={S.rp} /></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><Aff id="rentredi" href="https://rentredi.com/" text="RentRedi" /></td>
+        <td>$12 (annual), $20 (6-month) or $29.95 (monthly) <Src href={S.rrPrice} /></td>
+        <td>$39.99; $49.99 with income <Src href={S.rrPrice} /></td>
+        <td>Yes, tenant-paid <Src href={S.rrPrice} /></td>
+        <td>TransUnion criminal and eviction; 27M eviction records <Src href={S.rrScreen} /></td>
+        <td>Plaid, on the $49.99 tier <Src href={S.rrPrice} /></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><Aff id="rentec" href="https://www.rentecdirect.com/" text="Rentec Direct" /></td>
+        <td>$25 Starter (up to 10 properties); Pro $50 minimum <Src href={S.rentec} /></td>
+        <td>$14.95 / $20.95 / $29.45 on Starter <Src href={S.rentec} /></td>
+        <td>Only through your application fee <Src href={S.rentecScreen} /></td>
+        <td>Nationwide criminal in all packages; nationwide eviction from Enhanced <Src href={S.rentec} /></td>
+        <td>PayScore, $5 add-on <Src href={S.rcInc} /></td>
+        <td>Within 60 seconds, no tenant action <Src href={S.rentecScreen} /></td>
+      </tr>
+      <tr>
+        <td><Aff id="doorloop" href="https://doorloop.pxf.io/c/8280160/2153293/27441" text="DoorLoop" /></td>
+        <td>From $2.50/unit, $199 monthly minimum <Src href={S.dlPrice} /></td>
+        <td>$35 <Src href={S.dlFees} /></td>
+        <td>Yes, paid by the applicant <Src href={S.dlFees} /></td>
+        <td>TransUnion US national criminal and eviction history <Src href={S.dlScreen} /></td>
+        <td>$10 extra <Src href={S.dlFees} /></td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the provider's pages we reviewed don't state that figure.</p>
+
+  <h2>How to choose at 1 to 5 units</h2>
+  <ol>
+    <li><strong>Check whether you're allowed to charge the applicant.</strong> Vermont bans residential application fees and other states cap them; see <a href="/application-fee-caps-by-state/">fee caps by state</a>. If you can't charge, a pay-per-report option (SmartMove, RentPrep) usually costs less than a subscription.</li>
+    <li><strong>Check criminal coverage for your state.</strong> SmartMove publishes where criminal records can be returned <Src href={S.smDisc} label="SmartMove" />; see <a href="/smartmove-criminal-eviction-coverage-by-state/">SmartMove coverage by state</a>. Other providers describe coverage less precisely; our <a href="/tenant-screening-report-comparison/">report comparison</a> quotes what each one discloses.</li>
+    <li><strong>Decide if you need income verification.</strong> Hemlane includes it; the others charge extra or tie it to a higher plan (table above). See <a href="/bank-linked-income-verification-what-landlords-see/">what you see in a bank-linked income report</a>.</li>
+    <li><strong>Count the software fee.</strong> At this size, DoorLoop's $199 monthly minimum <Src href={S.dlPrice} label="DoorLoop" /> and Rentec Pro's $50 minimum <Src href={S.rentec} label="Rentec" /> cost more than the reports themselves. They make sense if you'll use the rest of the platform.</li>
+    <li><strong>Use the same service and criteria for every applicant.</strong> Several states require written screening criteria before you take a fee; see <a href="/written-tenant-screening-criteria-by-state/">written screening criteria by state</a>.</li>
+  </ol>
+
+  <h2>Head-to-head pages</h2>
+  <ul>
+    <li><a href="/rentec-direct-vs-turbotenant-tenant-screening/">Rentec Direct vs TurboTenant screening</a></li>
+    <li><a href="/hemlane-vs-rentec-direct-small-landlords/">Hemlane vs Rentec Direct for small landlords</a></li>
+    <li><a href="/free-tenant-screening-for-landlords/">Is tenant screening free for landlords?</a></li>
+    <li><a href="/alternatives-to-zillow-rental-manager-screening/">Alternatives to Zillow Rental Manager screening</a></li>
+    <li><a href="/tenant-screening-cost-calculator/">Screening cost calculator</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+  <p class="meta">The SmartMove, Hemlane, Rentec Direct and DoorLoop links are affiliate links; the other provider links are ordinary links. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+</Base>

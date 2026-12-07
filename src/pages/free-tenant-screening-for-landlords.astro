@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  sm: 'https://www.mysmartmove.com/pricing',
+  ttScreen: 'https://www.turbotenant.com/tenant-screening/',
+  ttCost: 'https://support.turbotenant.com/en/articles/6362365-what-s-the-difference-between-a-rental-application-and-a-screening-report',
+  ttPrice: 'https://www.turbotenant.com/pricing/',
+  zTs: 'https://www.zillow.com/rental-manager/tenant-screening/',
+  hemFeat: 'https://www.hemlane.com/features/tenant-screening/',
+  hemPrice: 'https://www.hemlane.com/pricing/',
+  rrPrice: 'https://rentredi.com/pricing/',
+  rentec: 'https://www.rentecdirect.com/pricing-transparency',
+  rentecScreen: 'https://www.rentecdirect.com/tenant-screening',
+  rentecOrd: 'https://help.rentecdirect.com/article/533-ordering-credit-and-criminal-reports',
+  dlFees: 'https://support.doorloop.com/en/articles/17004247-understanding-additional-fees-on-doorloop-one-connect-and-multiply',
+  dlPrice: 'https://www.doorloop.com/pricing',
+  vt: 'https://legislature.vermont.gov/statutes/section/09/137/04456a',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1203/',
+};
+const updated = '2026-12-07';
+const title = 'Is Tenant Screening Free for Landlords? Who Pays on Each Service';
+const description = 'Which tenant screening services cost the landlord $0 because the applicant pays (TurboTenant, Zillow, Hemlane, SmartMove), which need a paid subscription first (RentRedi, Rentec Direct, DoorLoop), and the state laws that can stop you from passing the fee to the applicant. From each provider\'s own pricing pages.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">"Free tenant screening" almost always means the applicant pays the screening fee instead of the landlord. A few services cost the landlord nothing at all, a few need a paid subscription before you can screen, and in some states you can't pass the fee to the applicant even when the software lets you. Here's what each provider's own pages say as of December 7, 2026.</p>
+
+  <div class="note"><strong>The short version.</strong> On <strong>TurboTenant</strong>, <strong>Zillow Rental Manager</strong> and <strong>Hemlane's free Starter plan</strong>, the landlord pays $0 and the applicant pays the fee ($55, $40 and $40) <Src href={S.ttScreen} label="TurboTenant" /><Src href={S.zTs} label="Zillow" /><Src href={S.hemFeat} label="Hemlane" />. <strong>SmartMove</strong> has free membership and lets you choose who pays "where permitted" <Src href={S.sm} label="SmartMove" />. <strong>RentRedi</strong> and <strong>DoorLoop</strong> charge the applicant for screening but need a paid subscription <Src href={S.rrPrice} label="RentRedi" /><Src href={S.dlFees} label="DoorLoop" />. On <strong>Rentec Direct</strong>, the landlord is billed for the reports and can recover the cost through the application fee <Src href={S.rentecScreen} label="Rentec" /><Src href={S.rentecOrd} label="Rentec KB" />. In Vermont, application fees are banned outright <Src href={S.vt} label="9 V.S.A. 4456a" />.</div>
+
+  <h2>Which screening services cost the landlord nothing?</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Service</th><th>Landlord's cost to screen</th><th>Applicant pays</th><th>Subscription needed to screen?</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><Aff id="turbotenant" href="https://www.turbotenant.com/" text="TurboTenant" /></td>
+        <td>$0: "Landlords pay $0 for screening reports, online rental applications, and rental marketing, even on the free plan" <Src href={S.ttScreen} /></td>
+        <td>$55 on the Free plan, $45 on Essentials or Pro, per applicant <Src href={S.ttCost} /></td>
+        <td>No. The Free plan is $0/month <Src href={S.ttPrice} /></td>
+      </tr>
+      <tr>
+        <td><a href="https://www.zillow.com/rental-manager/" target="_blank" rel="noopener">Zillow Rental Manager</a></td>
+        <td>$0: "The application and tenant screening reports are free for landlords" <Src href={S.zTs} /></td>
+        <td>$40, which lets the renter apply to unlimited participating rentals for 30 days <Src href={S.zTs} /></td>
+        <td>No <Src href={S.zTs} /></td>
+      </tr>
+      <tr>
+        <td><Aff id="hemlane" href="https://www.hemlane.com/property-management-software?utm_source=screeningatlas&utm_medium=affiliates" text="Hemlane" /></td>
+        <td>$0: "Screening costs $40 total, and you pay nothing" <Src href={S.hemFeat} /></td>
+        <td>$40 total <Src href={S.hemFeat} /></td>
+        <td>No. Screening is included on the free Starter plan <Src href={S.hemFeat} /></td>
+      </tr>
+      <tr>
+        <td><Aff id="smartmove" href="https://smartmove.pxf.io/c/6593174/1515180/17713" text="TransUnion SmartMove" /></td>
+        <td>$0 if the applicant pays; otherwise $25, $42 or $49 per report, plus $11 for income verification <Src href={S.sm} /></td>
+        <td>Same prices, if you choose applicant-pays ("where permitted") <Src href={S.sm} /></td>
+        <td>No: "free membership" with pay-as-you-go reports <Src href={S.sm} /></td>
+      </tr>
+      <tr>
+        <td><Aff id="rentredi" href="https://rentredi.com/" text="RentRedi" /></td>
+        <td>The subscription: $12/month on the annual plan, $20 on the 6-month plan, $29.95 monthly <Src href={S.rrPrice} /></td>
+        <td>$39.99 for credit, criminal and eviction, or $49.99 with Plaid income verification <Src href={S.rrPrice} /></td>
+        <td>Yes. RentRedi sells one plan in three billing terms <Src href={S.rrPrice} /></td>
+      </tr>
+      <tr>
+        <td><Aff id="doorloop" href="https://doorloop.pxf.io/c/8280160/2153293/27441" text="DoorLoop" /></td>
+        <td>The subscription: from $2.50 per unit per month, with a $199 monthly minimum <Src href={S.dlPrice} /></td>
+        <td>$35 per TransUnion screening, plus $10 for income verification <Src href={S.dlFees} /></td>
+        <td>Yes <Src href={S.dlPrice} /></td>
+      </tr>
+      <tr>
+        <td><Aff id="rentec" href="https://www.rentecdirect.com/" text="Rentec Direct" /></td>
+        <td>$14.95 to $29.45 per package on Starter ($10 to $18 on Pro and PM), billed on your monthly invoice <Src href={S.rentec} /><Src href={S.rentecOrd} /></td>
+        <td>Only if you build the cost into your application fee <Src href={S.rentecScreen} /></td>
+        <td>Yes. Starter is $25/month; Pro and PM have a $50 monthly minimum <Src href={S.rentec} /></td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p class="meta">Prices are as published on each provider's page on December 7, 2026, and can change. Card and rent-payment fees aren't included; see <a href="/rent-collection-app-fees/">rent collection app fees</a>.</p>
+
+  <h2>Does "free for landlords" mean the report is worse?</h2>
+  <p>Not by itself. The free-to-landlord services still run a full bundle: TurboTenant's covers a TransUnion credit report and score, a nationwide criminal background check and an eviction check covering all 50 states <Src href={S.ttScreen} label="TurboTenant" />; Hemlane's has a TransUnion credit report with score, criminal, eviction and income sections <Src href={S.hemFeat} label="Hemlane" />; Zillow uses Experian for credit and CIC for the background check <Src href={S.zTs} label="Zillow" />. What changes is control. When the applicant pays, the applicant has to start or approve the report, and you get the package that service sells. Coverage still varies by state and county; see <a href="/tenant-screening-report-comparison/">what each screening report includes</a>.</p>
+  <p>Rentec Direct works the other way. You order reports yourself from your account, "without any interaction from the tenant," and Rentec says reports in its packages arrive within 60 seconds <Src href={S.rentecScreen} label="Rentec" />. To get credit reports through it, you first need a one-time $50 site inspection required by the credit bureaus <Src href={S.rentecScreen} label="Rentec" />.</p>
+
+  <h2>Can you always make the applicant pay?</h2>
+  <p>No. State law can override the software's default:</p>
+  <ul>
+    <li><strong>Vermont:</strong> "A landlord or a landlord's agent shall not charge an application fee to any individual in order to apply to enter into a rental agreement for a residential dwelling unit" <Src href={S.vt} label="9 V.S.A. 4456a(a)" />. If your software charges applicants a fee to apply, check this ban before you turn it on in Vermont.</li>
+    <li><strong>Virginia:</strong> an application fee can't exceed $50, not counting the landlord's actual out-of-pocket cost paid to a third party for background, credit or other checks; $32 for public housing and other HUD-regulated units <Src href={S.va} label="Va. Code 55.1-1203" />.</li>
+    <li><strong>Other states</strong> cap the fee at actual cost or a dollar amount, or require written criteria and receipts before you collect it. Check our <a href="/application-fee-caps-by-state/">application fee caps by state</a> and <a href="/reusable-tenant-screening-reports-by-state/">reusable report rules</a>, where an applicant's own recent report can waive the fee.</li>
+  </ul>
+  <p>SmartMove's own wording reflects this: you choose who pays "where permitted" <Src href={S.sm} label="SmartMove" />.</p>
+
+  <h2>Which one should a small landlord pick?</h2>
+  <ul>
+    <li><strong>You want $0 out of pocket and no subscription:</strong> TurboTenant's Free plan, Zillow Rental Manager or Hemlane's Starter plan, where state law allows the applicant to pay.</li>
+    <li><strong>You want to pay for screening yourself</strong> (because of a fee cap, or to keep applicants happy): SmartMove lets you pay per report with no membership fee <Src href={S.sm} label="SmartMove" />, and TurboTenant lets landlords choose to cover the fee <Src href={S.ttCost} label="TurboTenant" />.</li>
+    <li><strong>You already pay for management software:</strong> compare the per-report price inside it. Rentec Direct's Pro packages run $10 to $18 <Src href={S.rentec} label="Rentec" />.</li>
+  </ul>
+  <p>Want the yearly math? The <a href="/tenant-screening-cost-calculator/">screening cost calculator</a> compares landlord-pays and applicant-pays per vacancy. For a full shortlist by portfolio size, see <a href="/best-tenant-screening-for-small-landlords/">best tenant screening for 1 to 5 units</a>.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/alternatives-to-zillow-rental-manager-screening/">Alternatives to Zillow Rental Manager screening</a></li>
+    <li><a href="/rentec-direct-vs-turbotenant-tenant-screening/">Rentec Direct vs TurboTenant screening</a></li>
+    <li><a href="/screening-fee-refund-when-no-screening/">When you must refund a screening fee</a></li>
+    <li><a href="/free-tenant-screening-report-copy/">Applicants: get a free copy of your own screening report</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+  <p class="meta">The SmartMove, Hemlane, DoorLoop and Rentec Direct links are affiliate links; the other provider links are ordinary links. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+</Base>
