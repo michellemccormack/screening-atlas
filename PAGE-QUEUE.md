@@ -70,6 +70,25 @@ Live / built:
 
 Next up:
 
+## Buyer-intent first (added 2026-12-07)
+
+Do these before the numbered items below. Why: in Search Console (Nov 30 to Dec 6) the only clicks came from /free-tenant-screening-report-copy/, /how-far-back-tenant-background-checks-go/ and the homepage, and the biggest impression queries (Nov 9 to Dec 6) are "free eviction report/check", "free tenant screening", "tenant screening report free", "landlord reference check", "plaid income verification" and "tenant background check without social security number" (position 12.5). Lean toward "best X", "X vs Y" and pricing-comparison pages, and pages that answer one specific "how do I check / how far back / is it free" question the way the two winners do.
+Quality beats count: if a page can't be fully sourced from the provider's or the government's own pages that night, skip it and take the next one. Never publish a thin page to hit five.
+Approved programs to feature only where a real reader question fits (use the Aff component; ids and tracking are in src/components/Aff.astro): RentCast (rentcast, https://rentcast.io?via=michelle-b59d2b; coupon BIGDEAL, only mention it if RentCast's own page or our approval email still confirms it), Rentec Direct (rentec), Hemlane (hemlane), ezLandlordForms (ezlandlordforms). SmartMove, Innago and DoorLoop are also in the approved set.
+
+B1. Free tenant screening for landlords: which services cost the landlord nothing because the applicant pays (SmartMove, TurboTenant, RentRedi, Rentec Direct, Hemlane: who pays, what the report includes, price), from each provider's own pricing/help page. Check overlap with /tenant-screening-report-comparison/ and /tenant-screening-cost-calculator/; this page answers only "is it free for the landlord?". (GSC: "free tenant screening" 10, "tenant screening report free" 9, "tenant background check free" 6)
+B2. Rentec Direct vs TurboTenant tenant screening: price, who pays, credit/criminal/eviction coverage, income verification, turnaround. Provider pages only. Rentec affiliate link. ("X vs Y")
+B3. Hemlane vs Rentec Direct for small landlords: screening, rent collection and management fees side by side, from their pricing pages. Hemlane and Rentec affiliate links. ("X vs Y")
+B4. How to set the rent before you list: rent estimate tools compared (RentCast rent estimate and comps, Rentometer, Zillow Rent Zestimate), what data each uses and what it costs, from each tool's own pages. RentCast affiliate link. (Buyer intent: landlords pricing a unit right before they screen.)
+B5. Best tenant screening for a landlord with 1 to 5 units: one decision table (price, applicant-pays option, eviction data source, income verification, reusable report support), built from the providers on /tenant-screening-report-comparison/ plus Rentec Direct and Hemlane. Link to, don't duplicate, the comparison page. ("best X")
+B6. Free eviction record check, by method: what's free (court portals, the free file disclosure from specialty CRAs) vs what costs money, and how long each takes. Update /check-your-eviction-record-free/ and cross-link /eviction-records-official-court-portals/ first; only a new page if it's a distinct question. (GSC: "free eviction report" 15, "free eviction check" 13, "eviction reports free" 10, "how to check for evictions on my record" 9 at position 33)
+B7. Strengthen /previous-landlord-references-and-the-fcra/ for "landlord reference check" (14 impressions, position 88): add a short step-by-step reference-check section and a "what you may ask / may not ask" table, sourced from the statutes already cited. Update, not a new page.
+B8. Strengthen /tenant-screening-without-ssn-itin/ (position 12.5 for "tenant background check without social security number"): sharpen the title and short answer, and add which providers on our comparison page accept an ITIN or no SSN, from their own help pages. Update, not a new page.
+B9. Lease agreements by state: what a residential lease must include (required state disclosures) and where to get a state-specific lease (official state forms where they exist vs ezLandlordForms). ezLandlordForms affiliate link. Pick states with explicit statutory disclosure lists; cross-link /lead-based-paint-disclosure-before-lease/.
+B10. Rent collection plus screening in one: Rentec Direct vs Hemlane vs TurboTenant all-in monthly cost for 1, 5 and 10 units, from pricing pages. Cross-link /rent-collection-app-fees/; skip if it would just repeat that page.
+
+## Numbered items (continue after the buyer-intent items above)
+
 Search Console items added 2026-12-05 are done (2026-12-06). Continue with the numbered items, which stay numbered as they were.
 
 
