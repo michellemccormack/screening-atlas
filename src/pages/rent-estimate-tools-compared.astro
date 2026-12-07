@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  rcPrice: 'https://www.rentcast.io/pricing',
+  rcHome: 'https://www.rentcast.io/',
+  rcFeat: 'https://www.rentcast.io/features/property-rent-estimates',
+  rmPrice: 'https://www.rentometer.com/pricing',
+  rmData: 'https://www.rentometer.com/about-our-data',
+  zPrice: 'https://www.zillow.com/rental-manager/price-my-rental/',
+  fmr: 'https://www.huduser.gov/portal/datasets/fmr.html',
+};
+const updated = '2026-12-07';
+const title = 'How to Set the Rent Before You List: RentCast vs Rentometer vs Zillow Rent Zestimate';
+const description = 'Rent estimate tools for landlords compared: what RentCast, Rentometer and Zillow\'s Rent Zestimate are built from, what is free, what the paid plans cost, and when HUD Fair Market Rents matter. From each tool\'s own pages.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+const rc = 'https://rentcast.io?via=michelle-b59d2b';
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">The rent you list sets everything that follows: who applies, what income you can require, and what you'll be allowed to raise it to later. All three popular tools give you a free first estimate. They differ in what the estimate is built from, how many comparable rentals you can see, and what the paid plans cost. Everything below is from each tool's own pages as of December 7, 2026.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>Zillow's Rent Zestimate</strong> is free and uses public data, the home's attributes and nearby rentals <Src href={S.zPrice} label="Zillow" />. <strong>RentCast</strong> is free for 5 comps and 5 portfolio properties; Pro is $12/month billed annually or $19 monthly for 20 comps <Src href={S.rcPrice} label="RentCast" />. <strong>Rentometer</strong> offers a free estimate; paid plans start at $59/year for 10 estimates <Src href={S.rmPrice} label="Rentometer" />. All three work from listings or public data, so they show <em>asking</em> rents, not signed lease rents <Src href={S.rmData} label="Rentometer" />.</div>
+
+  <h2>Side by side</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Tool</th><th>What the estimate is built from</th><th>Free</th><th>Paid</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><Aff id="rentcast" href={rc} text="RentCast" /></td>
+        <td>"Similar nearby rental listings and their unique characteristics." It shows an estimate range and "the exact comps that were used to calculate it" <Src href={S.rcHome} /></td>
+        <td>Nationwide rent prices, 5 nearby rental comps, 5 properties in your portfolio, "Free Forever" <Src href={S.rcPrice} /></td>
+        <td>Pro: $12/month billed annually or $19/month monthly; 20 comps, 50+ portfolio properties, custom comp criteria, historical trends, branded PDF reports. 14-day free trial <Src href={S.rcPrice} /></td>
+      </tr>
+      <tr>
+        <td><a href="https://www.rentometer.com/" target="_blank" rel="noopener">Rentometer</a></td>
+        <td>Statistical analysis of asking rents from comparable properties, built from publicly available listings plus trained rent researchers. It "does not use an algorithm to predict rents" <Src href={S.rmData} /></td>
+        <td>A free rent estimate <Src href={S.rmPrice} /></td>
+        <td>Basic $59/year (10 estimates, 5 reports with comps). Essential $19/month or $129/year (unlimited estimates on annual). Pro $29/month or $199/year. Promotional first-year prices may apply <Src href={S.rmPrice} /></td>
+      </tr>
+      <tr>
+        <td><a href="https://www.zillow.com/rental-manager/price-my-rental/" target="_blank" rel="noopener">Zillow Rent Zestimate</a></td>
+        <td>Publicly available data on the home's attributes and amenities, comparable rentals and area market rates, owner-updated home facts and other public data like the last sale price <Src href={S.zPrice} /></td>
+        <td>Free Rent Zestimate, plus a list of advertised rentals nearby to sort and filter <Src href={S.zPrice} /></td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the tool's page doesn't list a paid tier for this feature.</p>
+
+  <h2>How do you use a rent estimate without overpricing?</h2>
+  <ol>
+    <li><strong>Get two estimates, then look at the comps behind them.</strong> RentCast shows the comps it used <Src href={S.rcHome} label="RentCast" />, and Zillow lets you filter nearby advertised rentals <Src href={S.zPrice} label="Zillow" />. Throw out comps that differ in bedrooms, parking, laundry or condition.</li>
+    <li><strong>Remember they're asking rents.</strong> Rentometer warns that advertised asking rents "may differ from the final rent agreed upon between a landlord and tenant" <Src href={S.rmData} label="Rentometer" />. Listings that sat for weeks are often priced too high.</li>
+    <li><strong>Check local rent rules first.</strong> Zillow tells landlords to consider "local rent control laws" when pricing <Src href={S.zPrice} label="Zillow" />. Where increases are capped, your starting rent is the base for future raises; see <a href="/rent-increase-notice-requirements-by-state/">rent increase notice rules by state</a>.</li>
+    <li><strong>Price the whole monthly cost honestly.</strong> Some states make you include mandatory monthly fees in the advertised rent; see <a href="/mandatory-monthly-fees-rent-advertising-rules/">mandatory monthly fees and rent advertising</a>.</li>
+  </ol>
+
+  <h2>When do HUD Fair Market Rents matter?</h2>
+  <p>If you plan to accept Housing Choice Vouchers, look up HUD's Fair Market Rent for your area. FMRs are used to determine voucher payment standard amounts, and they're estimates of 40th percentile gross rents for standard quality units in a metro area or nonmetropolitan county <Src href={S.fmr} label="HUD" />. HUD publishes them each year, effective at the start of the federal fiscal year (generally October 1); the FY 2027 figures are posted <Src href={S.fmr} label="HUD" />. Because FMRs are 40th percentile gross rents for a whole area, they aren't a market-rent estimate for your unit, but they tell you what a voucher may cover. Several states bar refusing a renter because of a voucher; see <a href="/source-of-income-and-voucher-rules-by-state/">source of income and voucher rules</a>.</p>
+
+  <h2>Which tool should you use?</h2>
+  <ul>
+    <li><strong>One unit, pricing once:</strong> the free tiers are enough. Run the free Zillow Rent Zestimate and a free RentCast lookup and compare the comps.</li>
+    <li><strong>Several units, or you'll re-check at each renewal:</strong> RentCast Pro adds more comps, custom comp criteria and rent alerts <Src href={S.rcPrice} label="RentCast" />; Rentometer Essential adds unlimited estimates on the annual plan and market update alerts <Src href={S.rmPrice} label="Rentometer" />.</li>
+    <li><strong>You need a report to show a lender, partner or owner:</strong> both RentCast Pro and Rentometer Essential offer branded reports <Src href={S.rcPrice} label="RentCast" /><Src href={S.rmPrice} label="Rentometer" />.</li>
+  </ul>
+  <p>Once the rent is set, the next decision is the income requirement and screening. See <a href="/written-tenant-screening-criteria-by-state/">written screening criteria by state</a> and <a href="/free-tenant-screening-for-landlords/">which screening services are free for landlords</a>.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/rental-listing-fair-housing-advertising-rules/">What you can't say in a rental listing</a></li>
+    <li><a href="/lease-ends-month-to-month-holdover-rent/">When the lease ends: month-to-month and holdover rent</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+  <p class="meta">The RentCast link is an affiliate link; the Rentometer and Zillow links are ordinary links. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+</Base>
