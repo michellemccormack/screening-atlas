@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  us3603: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3603.htm',
+  us3604: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3604.htm',
+  ca12927: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=12927',
+  ca1946_5: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.5',
+  wa222: 'https://app.leg.wa.gov/RCW/default.aspx?cite=49.60.222',
+  or659: 'https://www.oregonlegislature.gov/bills_laws/ors/ors659A.html',
+  ma151b4: 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151B/Section4',
+  f1681b: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681b.htm',
+  f1681m: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681m.htm',
+};
+const updated = '2026-12-08';
+const title = 'Renting a Room in Your Own Home: Which Landlord Rules Still Apply';
+const description = 'The live-in landlord exemptions in the federal Fair Housing Act and in California, Washington, Oregon and Massachusetts law, what they do not exempt (discriminatory ads, tenant screening rules), and California\'s single-lodger removal rule.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">If you rent a spare bedroom in the house you live in, or the other half of the duplex you own and live in, some fair housing rules carve you out. Those carve-outs are narrower than many live-in landlords assume. The federal exemption never covers your ad, several state exemptions cover only some protected classes, and the credit-report rules apply whether or not you live in the home.</p>
+
+  <div class="note"><strong>The short version.</strong> The federal Fair Housing Act's anti-discrimination rules in 42 U.S.C. 3604 don't apply to rooms or units in a building with living quarters for no more than four families if the owner lives in one of them, <strong>except</strong> the ban on discriminatory notices, statements and ads in 3604(c) <Src href={S.us3603} label="42 U.S.C. 3603(b)(2)" />. State exemptions differ: California's covers one roomer or boarder in an owner-occupied single-family house <Src href={S.ca12927} label="Gov. 12927(c)(2)(A)" />; Washington's law against discrimination doesn't apply to sharing an owner-occupied dwelling unit <Src href={S.wa222} label="RCW 49.60.222(7)" />; Oregon's covers only sex, sexual orientation, gender identity and familial status <Src href={S.or659} label="ORS 659A.421(8)" />. If you pull a credit or background report, the Fair Credit Reporting Act rules still apply.</div>
+
+  <h2>Fair housing exemptions for owner-occupied rentals</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Law</th><th>Who is exempt</th><th>From what</th><th>Still applies</th></tr></thead>
+    <tbody>
+      <tr id="federal"><td><strong>Federal Fair Housing Act</strong></td><td>Rooms or units in dwellings with living quarters for no more than four families living independently, if the owner actually maintains and occupies one as a residence <Src href={S.us3603} label="3603(b)(2)" /></td><td>42 U.S.C. 3604, other than subsection (c) <Src href={S.us3603} label="3603(b)" /></td><td>The ban on any notice, statement or ad indicating a preference, limitation or discrimination based on race, color, religion, sex, handicap, familial status or national origin <Src href={S.us3604} label="3604(c)" /></td></tr>
+      <tr id="ca"><td><strong>California</strong></td><td>An owner of an owner-occupied single-family house renting part of it to one roomer or boarder living in the household; no more than one roomer or boarder <Src href={S.ca12927} label="Gov. 12927(c)(2)(A)" /></td><td>The definition of "discrimination" in housing doesn't include refusing to rent to that roomer or boarder <Src href={S.ca12927} label="12927(c)(2)(A)" /></td><td>The exemption applies only if the owner complies with Gov. 12955(c), which prohibits discriminatory notices, statements and ads <Src href={S.ca12927} label="12927(c)(2)(A)" />. Where living areas in a single unit are shared, an ad may state the housing is available only to people of one sex <Src href={S.ca12927} label="12927(c)(2)(B)" /></td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>Real estate transactions involving sharing a dwelling unit, or renting or subleasing part of a dwelling unit, when the unit is to be occupied by the owner or sublessor <Src href={S.wa222} label="RCW 49.60.222(7)" /></td><td>The state law against discrimination, chapter 49.60 RCW <Src href={S.wa222} label="49.60.222(7)" /></td><td>The federal rule on ads above</td></tr>
+      <tr id="or"><td><strong>Oregon</strong></td><td>Renting space within a single-family residence if the owner actually maintains and occupies it as a primary residence and all occupants share some common space <Src href={S.or659} label="ORS 659A.421(8)" /></td><td>Only the provisions of 659A.421(2)(a) to (d) and (f) that prohibit actions based on sex, sexual orientation, gender identity or familial status <Src href={S.or659} label="659A.421(8)" /></td><td>Every other protected class in ORS 659A.421</td></tr>
+      <tr id="ma"><td><strong>Massachusetts</strong></td><td>Leasing a single unit in a two-family dwelling whose other unit is occupied by the owner as a residence <Src href={S.ma151b4} label="c.151B s.4(11)(3)" /></td><td>Only the ban on refusing to rent to, or discriminating against, a person because a child or children will live with them <Src href={S.ma151b4} label="c.151B s.4(11)" /></td><td>The other protections in c.151B s.4</td></tr>
+    </tbody>
+  </table></div>
+  <p>Massachusetts has a second familial-status exception for temporary leasing: an owner (or sublessor) who ordinarily lives in a single-family home, apartment or condo unit may lease it temporarily while away <Src href={S.ma151b4} label="c.151B s.4(11)(2)" />.</p>
+
+  <h2>Your listing is not exempt</h2>
+  <p>This is the rule live-in landlords most often miss. The federal exemption excludes subsection (c) of 3604 <Src href={S.us3603} label="3603(b)" />, so an ad for a room in your own home still can't indicate a preference based on race, color, religion, sex, handicap, familial status or national origin <Src href={S.us3604} label="3604(c)" />. California makes compliance with its own ad rule a condition of the roomer exemption <Src href={S.ca12927} label="Gov. 12927(c)(2)(A)" />, while allowing a one-sex roommate ad where living areas are shared <Src href={S.ca12927} label="12927(c)(2)(B)" />. For what you can and can't say in a listing, see <a href="/rental-listing-fair-housing-advertising-rules/">fair housing rules for rental listings</a>.</p>
+
+  <h2>Screening a roommate-tenant: the FCRA still applies</h2>
+  <p>Nothing in the Fair Housing Act exemption changes the credit-reporting rules. A consumer reporting agency may furnish a report with the consumer's written instructions <Src href={S.f1681b} label="15 U.S.C. 1681b(a)(2)" />, or to a person with a legitimate business need in connection with a business transaction the consumer initiates <Src href={S.f1681b} label="1681b(a)(3)(F)(i)" />. And if "any person" takes adverse action based in whole or in part on a consumer report, the adverse action notice requirements apply <Src href={S.f1681m} label="1681m(a)" />. See <a href="/adverse-action-notice-tenant-screening/">adverse action notices</a> for what the notice must say.</p>
+  <p>For state screening rules such as application fee caps and written criteria, see <a href="/application-fee-caps-by-state/">application fee caps by state</a> and <a href="/written-tenant-screening-criteria-by-state/">written screening criteria by state</a>.</p>
+
+  <h2>Ending a lodger arrangement in California</h2>
+  <p>California has a specific rule for an owner with a single lodger. A "lodger" is a person who contracts with the owner for a room (or room and board) in the dwelling unit the owner personally occupies, where the owner keeps access to all areas the lodger occupies and has overall control <Src href={S.ca1946_5} label="Civ. 1946.5(c)" />. Either side can end a periodic arrangement with written notice at least as long as the rental period, served as the statute specifies <Src href={S.ca1946_5} label="1946.5(a)" />. Once the notice period runs out, the lodger's right to stay ends by operation of law, and removal may proceed under Penal Code 602.3 or other applicable law <Src href={S.ca1946_5} label="1946.5(b)" />. The section applies only where a single lodger lives in the owner-occupied home <Src href={S.ca1946_5} label="1946.5(d)" />.</p>
+
+  <h2>Checklist for a live-in landlord</h2>
+  <ul>
+    <li>Count the units: the federal exemption stops at buildings with living quarters for four families, and you must live in one <Src href={S.us3603} label="3603(b)(2)" />.</li>
+    <li>Check your state's exemption: one roomer (California), shared unit (Washington), certain classes only (Oregon, Massachusetts).</li>
+    <li>Write the ad as if no exemption applied <Src href={S.us3604} label="3604(c)" />.</li>
+    <li>Get the applicant's written authorization before pulling a report <Src href={S.f1681b} label="1681b(a)(2)" />, and send an adverse action notice if the report affects your decision <Src href={S.f1681m} label="1681m(a)" />.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/rental-listing-fair-housing-advertising-rules/">Fair housing rules for rental listings</a></li>
+    <li><a href="/adverse-action-notice-tenant-screening/">Adverse action notices</a></li>
+    <li><a href="/source-of-income-and-voucher-rules-by-state/">Source of income and voucher rules by state</a></li>
+    <li><a href="/required-lease-disclosures-by-state/">What a lease must disclose, by state</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
