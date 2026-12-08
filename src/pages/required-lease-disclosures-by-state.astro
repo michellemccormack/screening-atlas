@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  ca1962: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1962',
+  caflood: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=8589.45',
+  cabug: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.603',
+  caord: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1940.7',
+  cameter: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1940.9',
+  wa060: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.060',
+  wa065: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.065',
+  va1204: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1204/',
+  va12041: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1204.1/',
+  va1215: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1215/',
+  va1217: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1217/',
+  va1218: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1218/',
+  va1219: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1219/',
+  md: 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-208&enactments=false',
+  ct: 'https://www.cga.ct.gov/current/pub/chap_830.htm',
+  fl8350: 'https://www.flsenate.gov/Laws/Statutes/2025/83.50',
+  fl8349: 'https://www.flsenate.gov/Laws/Statutes/2025/83.49',
+  flradon: 'https://www.flsenate.gov/Laws/Statutes/2025/404.056',
+  az: 'https://www.azleg.gov/ars/33/01322.htm',
+  wi: 'https://docs.legis.wisconsin.gov/code/admin_code/atcp/090/134/04/3',
+};
+const updated = '2026-12-08';
+const title = 'What a Residential Lease Must Disclose, by State';
+const description = 'Required lease disclosures and move-in notices quoted from the statutes of California, Washington, Virginia, Maryland, Connecticut, Florida, Arizona and Wisconsin: owner and manager contact details, flood risk, mold, bed bugs, fire safety, radon, utilities and fee itemization.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A generic lease template covers rent, term and deposit. What it often misses is the list of things your state requires you to tell the tenant, in the lease or before it's signed. Those lists are scattered across landlord-tenant codes. Here are the ones we found in eight states, quoted from the statutes, plus the federal lead paint rule that applies everywhere.</p>
+
+  <div class="note"><strong>The short version.</strong> California, Connecticut, Florida and Arizona all require the name and address of the owner or manager who receives notices. After that the lists diverge: flood-risk language (California, and Washington for leases entered into after December 31, 2026 <Src href={S.wa060} label="RCW 59.18.060(13)(b)" />), mold (Virginia, Washington), bed bugs (California), radon (Florida), fire sprinklers (Connecticut, Washington), and Maryland's requirement to attach the Maryland Tenants' Bill of Rights <Src href={S.md} label="Md. Real Prop. 8-208(c)(4)" />. For housing built before 1978, the federal lead-based paint disclosure applies in every state; see <a href="/lead-based-paint-disclosure-before-lease/">lead paint disclosure before a lease</a>.</div>
+
+  <h2>Required disclosures by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What must be disclosed or provided</th></tr></thead>
+    <tbody>
+      <tr id="ca"><td><strong>California</strong></td><td>
+        <ul>
+          <li>In the lease: name, phone and street address of the manager and of the owner or agent for service of process; who receives rent and how; the forms of payment accepted. A copy of the signed lease goes to the tenant within 15 days <Src href={S.ca1962} label="Civ. 1962(a)" />.</li>
+          <li>Flood risk, for leases entered into on or after July 1, 2018: whether the property is in a special flood hazard area or area of potential flooding (if the owner actually knows), the state's MyHazards website, and that the owner's insurance doesn't cover the tenant's belongings, in at least 8-point type <Src href={S.caflood} label="Gov. 8589.45(a)" />.</li>
+          <li>Bed bugs: a written notice with the statutory bed bug information and the procedure for reporting a suspected infestation, before creating a new tenancy, in at least 10-point type <Src href={S.cabug} label="Civ. 1954.603" />.</li>
+          <li>Former military ordnance locations within one mile, if the landlord actually knows of one, before the lease is signed <Src href={S.caord} label="Civ. 1940.7(b),(c)" />.</li>
+          <li>Shared gas or electric meters: if a tenant's meter serves areas outside the unit, disclose it before the tenancy starts and agree in writing on who pays <Src href={S.cameter} label="Civ. 1940.9(a)" />.</li>
+        </ul></td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>
+        <ul>
+          <li>Fire safety: a signed written notice that the unit has a smoke detection device and the tenant's duty to maintain it. Except for single-family homes, also whether the detector is hard-wired or battery operated, whether the building has a sprinkler system, fire alarm, smoking policy, and emergency notification, relocation and evacuation plans. Given at lease signing <Src href={S.wa060} label="RCW 59.18.060(12)" />.</li>
+          <li>Mold: Department of Health information on indoor mold, given in writing or posted on the property <Src href={S.wa060} label="59.18.060(14)" />.</li>
+          <li>Flood and insurance, for leases entered into after December 31, 2026: that the property may be in a special flood hazard area or area of potential flooding, that the landlord's insurance doesn't cover the tenant's belongings, and that hazard information is available from the county <Src href={S.wa060} label="59.18.060(13)" />.</li>
+          <li>An executed copy of the lease to each tenant who signs it; one free replacement copy on request <Src href={S.wa065} label="RCW 59.18.065" />.</li>
+        </ul></td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>
+        <ul>
+          <li>The statement of tenant rights and responsibilities from the Department of Housing and Community Development, provided with the written lease <Src href={S.va1204} label="Va. Code 55.1-1204(B)" />.</li>
+          <li>On the first page of the lease: an itemization of the security deposit, rent per payment period, and any one-time charges due before or with the first rent, under the statutory sentence "No additional security deposits or rent shall be charged unless they are listed below..." <Src href={S.va12041} label="55.1-1204.1" />.</li>
+          <li>Mold: whether there is visible evidence of mold, as part of the written move-in inspection report <Src href={S.va1215} label="55.1-1215" />.</li>
+          <li>In localities with a military air installation: whether the property is in a noise zone or accident potential zone, before the lease is signed <Src href={S.va1217} label="55.1-1217(A)" />.</li>
+          <li>If the landlord actually knows: unremediated defective drywall <Src href={S.va1218} label="55.1-1218(A)" />, or past use to manufacture methamphetamine without the required cleanup <Src href={S.va1219} label="55.1-1219(A)" />.</li>
+        </ul></td></tr>
+      <tr id="md"><td><strong>Maryland</strong></td><td>A lease must include: a statement that the premises will be available in a condition permitting habitation with reasonable safety (or the actual agreement on condition); the landlord's and tenant's obligations for heat, gas, electricity, water and repairs; a receipt for the security deposit; and a copy of the current Maryland Tenants' Bill of Rights <Src href={S.md} label="Real Prop. 8-208(c)" />.</td></tr>
+      <tr id="ct"><td><strong>Connecticut</strong></td><td>
+        <ul>
+          <li>In writing at or before the start of the tenancy: name and address of the person managing the premises and of the person authorized to receive notices and service of process <Src href={S.ct} label="C.G.S. 47a-6(a)" />.</li>
+          <li>For buildings required to have sprinklers: whether there is an operative sprinkler system and, if so, the last date of maintenance and inspection, in at least 12-point bold type in the lease <Src href={S.ct} label="47a-3f" />.</li>
+          <li>Common interest communities: written notice that the unit is in one, when renting from a declarant <Src href={S.ct} label="47a-3e" />.</li>
+          <li>The landlord must offer a pre-occupancy walk-through using the state checklist <Src href={S.ct} label="47a-7c(a)" />.</li>
+        </ul></td></tr>
+      <tr id="fl"><td><strong>Florida</strong></td><td>
+        <ul>
+          <li>Name and address of the landlord or the person authorized to receive notices, in writing at or before the start of the tenancy <Src href={S.fl8350} label="Fla. Stat. 83.50" />.</li>
+          <li>Where the advance rent or security deposit is held, in the lease or within 30 days of receiving it <Src href={S.fl8349} label="83.49(2)" />.</li>
+          <li>The statutory "RADON GAS" notice, on at least one document signed at or before the lease <Src href={S.flradon} label="404.056(5)" />.</li>
+        </ul></td></tr>
+      <tr id="az"><td><strong>Arizona</strong></td><td>Name and address of the manager and of an owner or agent for service of process and notices, in writing at or before the tenancy; written notice that the Arizona Residential Landlord and Tenant Act is on the Arizona Department of Housing's website; and a signed copy of any written lease, with all blanks completed <Src href={S.az} label="A.R.S. 33-1322(A),(B),(E)" />.</td></tr>
+      <tr id="wi"><td><strong>Wisconsin</strong></td><td>If water, heat or electricity isn't included in the rent, the landlord must say so before entering into the lease or taking any earnest money or deposit; if units and common areas aren't separately metered, also how the charges will be allocated <Src href={S.wi} label="ATCP 134.04(3)" />.</td></tr>
+    </tbody>
+  </table></div>
+  <p>These lists come from the state statutes and rules cited. Cities and counties can add their own required notices, and federal rules apply to subsidized housing; neither is covered here.</p>
+
+  <h2>Where to get a lease that includes these</h2>
+  <p>Some disclosures are a sentence you can add yourself (the Florida radon text is printed word for word in the statute <Src href={S.flradon} label="404.056(5)" />). Others come from a state agency: Virginia's tenant rights statement is published by the Department of Housing and Community Development <Src href={S.va1204} label="55.1-1204(B)" />, and Maryland's Tenants' Bill of Rights by its Office of Tenant and Landlord Affairs <Src href={S.md} label="8-208(c)(4)" />. If you'd rather start from a state-specific form, <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> sells state-specific lease agreements and landlord forms. Whatever you use, check it against the list above for your state.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/lead-based-paint-disclosure-before-lease/">Lead-based paint disclosure before a lease</a></li>
+    <li><a href="/move-in-condition-checklist-requirements-by-state/">Move-in condition checklists by state</a></li>
+    <li><a href="/written-tenant-screening-criteria-by-state/">Written screening criteria by state</a></li>
+    <li><a href="/mandatory-monthly-fees-rent-advertising-rules/">Monthly fees on top of rent</a></li>
+    <li><a href="/billing-tenants-for-utilities-rubs-submeters/">Billing tenants for utilities</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

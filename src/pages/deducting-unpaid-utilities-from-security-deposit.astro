@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ma15b: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+  ma22: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section22',
+  mi: 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-607',
+  wi: 'https://docs.legis.wisconsin.gov/code/admin_code/atcp/090/134/06',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1226/',
+  nc: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-51.html',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.178',
+  ors: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  az: 'https://www.azleg.gov/ars/33/01321.htm',
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280',
+};
+const updated = '2026-12-08';
+const title = 'Can a Landlord Deduct Unpaid Utilities From the Security Deposit?';
+const description = 'Which state deposit statutes name unpaid utility bills as a permitted deduction (Michigan, Wisconsin, Virginia, North Carolina, Massachusetts for water), which allow it only through the lease (Minnesota, Oregon, Arizona), and what California\'s list leaves out.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">The tenant moved out, the final water or electric bill is unpaid, and the landlord is holding a deposit. Whether that bill can come out of the deposit depends on how the state's deposit statute lists permitted deductions. Some name utilities outright. Some allow deductions for anything the tenant owes under the lease. Some list only rent, damage and cleaning.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>Michigan</strong>, <strong>Wisconsin</strong> and <strong>North Carolina</strong> name unpaid utilities as a permitted use of the deposit <Src href={S.mi} label="MCL 554.607(b)" /> <Src href={S.wi} label="ATCP 134.06(3)(a)3, 4" /> <Src href={S.nc} label="G.S. 42-51(a)(1)" />. <strong>Virginia</strong> lets a landlord hold back part of the deposit for a tenant's unpaid third-party water, sewer or utility account, but only after written notice <Src href={S.va} label="Va. Code 55.1-1226(C)" />. <strong>Massachusetts</strong> allows unpaid water charges only, under the water submetering law <Src href={S.ma15b} label="c.186 s.15B(4)(i)" />. <strong>California</strong>'s list of deposit purposes doesn't name utilities <Src href={S.ca} label="Civ. 1950.5(b),(e)" />.</div>
+
+  <h2>State by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What the deposit statute says</th><th>Utilities deductible?</th></tr></thead>
+    <tbody>
+      <tr id="mi"><td><strong>Michigan</strong></td><td>A deposit may be used to pay rent arrears, rent due for premature termination "and for utility bills not paid by the tenant" <Src href={S.mi} label="MCL 554.607(b)" /></td><td>Yes, named</td></tr>
+      <tr id="wi"><td><strong>Wisconsin</strong></td><td>A landlord may withhold amounts reasonably necessary for utility service provided by the landlord but not included in rent, and for direct service from a government-owned utility to the extent the landlord becomes liable for the tenant's nonpayment <Src href={S.wi} label="ATCP 134.06(3)(a)3, 4" /></td><td>Yes, named (two kinds)</td></tr>
+      <tr id="nc"><td><strong>North Carolina</strong></td><td>Permitted uses include nonpayment of rent and costs for water or sewer service and electric service provided under G.S. 62-110(g) and (h), and "any unpaid bills that become a lien against the demised property due to the tenant's occupancy" <Src href={S.nc} label="G.S. 42-51(a)(1),(4)" /></td><td>Yes, named</td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>The landlord may withhold a reasonable portion of the deposit to cover the balance on a water, sewer or other utility account that is the tenant's obligation to a third-party provider under the lease, if the tenant got prior written notice (in a termination notice, a notice confirming the move-out date, or a separate notice at least 15 days before the deposit is disposed of). After paying it, the landlord confirms in writing within 10 days and returns any balance <Src href={S.va} label="55.1-1226(C)" /></td><td>Yes, with notice</td></tr>
+      <tr id="ma"><td><strong>Massachusetts</strong></td><td>Deductions are limited to unpaid rent or water charges, certain real estate tax increases, and damage <Src href={S.ma15b} label="c.186 s.15B(4)" />. An unpaid final submetered water bill may be deducted <Src href={S.ma22} label="c.186 s.22(i)" /></td><td>Water only</td></tr>
+      <tr id="mn"><td><strong>Minnesota</strong></td><td>The landlord may withhold only amounts reasonably necessary to remedy tenant defaults in rent "or of other funds due to the landlord pursuant to an agreement," or to restore the premises <Src href={S.mn} label="504B.178 subd. 3(b)" /></td><td>Only if owed to the landlord under an agreement</td></tr>
+      <tr id="or"><td><strong>Oregon</strong></td><td>The landlord may claim only amounts reasonably necessary to remedy the tenant's defaults in performing the rental agreement, including unpaid rent, and to repair tenant damage <Src href={S.ors} label="ORS 90.300(7)(a)" /></td><td>Only as a default under the rental agreement</td></tr>
+      <tr id="az"><td><strong>Arizona</strong></td><td>The deposit may be applied to rent and "all charges as specified in the signed lease agreement," plus damages for the tenant's noncompliance <Src href={S.az} label="A.R.S. 33-1321(D)" /></td><td>If the charge is in the signed lease</td></tr>
+      <tr id="ca"><td><strong>California</strong></td><td>The landlord may claim only amounts reasonably necessary for the listed purposes: rent default, repair of tenant damage, cleaning, and restoring personal property if the lease allows <Src href={S.ca} label="Civ. 1950.5(b),(e)" /></td><td>Not in the list</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Who owes the bill matters</h2>
+  <p>Several of these rules turn on whether the tenant owes the money to the landlord or to the utility. Minnesota's catch-all covers "other funds due to the landlord pursuant to an agreement" <Src href={S.mn} label="504B.178 subd. 3(b)(1)" />. Wisconsin covers a government-owned utility's bill only to the extent the landlord becomes liable for it <Src href={S.wi} label="ATCP 134.06(3)(a)4" />. Virginia's withholding rule is written for an account that is the tenant's obligation to a third-party provider, and it lets the tenant end the hold by giving written confirmation that the final bill was paid <Src href={S.va} label="55.1-1226(C)" />.</p>
+  <p>If you bill utilities to tenants yourself (a submeter or a ratio billing system), the charge is something the tenant owes you under the lease, which fits the lease-based deduction rules in Oregon, Arizona and Minnesota. See <a href="/billing-tenants-for-utilities-rubs-submeters/">billing tenants for utilities</a> for the rules on setting that up.</p>
+
+  <h2>Itemize it like any other deduction</h2>
+  <ul>
+    <li><strong>Virginia:</strong> all deductions are itemized in a written notice within 45 days <Src href={S.va} label="55.1-1226(A)" />.</li>
+    <li><strong>Minnesota:</strong> within three weeks after the tenancy ends (and after getting the tenant's mailing address), return the deposit with interest or give a written statement of the specific reason for withholding; the landlord carries the burden of proof <Src href={S.mn} label="504B.178 subd. 3(a),(c)" />.</li>
+    <li><strong>Washington:</strong> a full and specific statement of the basis for keeping any of the deposit within 30 days <Src href={S.wa} label="RCW 59.18.280(1)(a)" />.</li>
+    <li><strong>Arizona:</strong> an itemized list of all deductions within 14 days (excluding weekends and holidays) after the tenancy ends, possession is delivered and the tenant asks <Src href={S.az} label="33-1321(D)" />.</li>
+  </ul>
+  <p>Deadlines for the rest of the states are on <a href="/security-deposit-return-deadlines-by-state/">security deposit return deadlines by state</a>, and the rules for cleaning and repainting deductions are on <a href="/security-deposit-cleaning-repainting-wear-and-tear/">deposit deductions for cleaning and wear and tear</a>.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/billing-tenants-for-utilities-rubs-submeters/">Billing tenants for utilities: RUBS and submeters</a></li>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Security deposit return deadlines by state</a></li>
+    <li><a href="/roommates-one-security-deposit-refund/">Roommates and one security deposit</a></li>
+    <li><a href="/tenant-damage-beyond-security-deposit-small-claims-limits/">When damage exceeds the deposit</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

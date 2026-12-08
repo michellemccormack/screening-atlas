@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ors: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  az: 'https://www.azleg.gov/ars/33/01314-01.htm',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1212/',
+  ca1954205: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.205',
+  ca1940_9: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1940.9',
+  capuc: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=739.5',
+  ma22: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section22',
+  nc: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-42.1.html',
+  ct: 'https://www.cga.ct.gov/current/pub/chap_830.htm',
+  wi: 'https://docs.legis.wisconsin.gov/code/admin_code/atcp/090/134/04/3',
+};
+const updated = '2026-12-08';
+const title = 'Billing Tenants for Utilities: RUBS, Submeters and Markup Limits';
+const description = 'Can a landlord split a master-metered water bill by square footage, add an admin fee, mark up internet, or start billing utilities mid-lease? The rules in Oregon, Arizona, Virginia, California, Massachusetts, North Carolina, Connecticut and Wisconsin, quoted from the statutes.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A building has one water meter, and the landlord wants each unit to pay its share. Or the landlord pays for building-wide internet and wants to pass it on, maybe with a little on top. Several states regulate exactly this: whether you can bill utilities separately at all, how you split a master-metered bill (a "ratio utility billing system," or RUBS), what admin fee you can add, and whether you can start mid-lease. Here is what eight states' statutes say.</p>
+
+  <div class="note"><strong>The short version.</strong> In Oregon, Arizona, Virginia, Massachusetts and North Carolina, separate utility billing has to be provided for in the written lease, and Oregon, Arizona, Virginia and California limit what can be added to the provider's charges. <strong>Oregon</strong> bans any markup except on cable, satellite and internet, where the add-on is capped at 10% <Src href={S.ors} label="ORS 90.315(4)(c)" />. <strong>Arizona</strong> allows submetering or RUBS for gas, water, wastewater, trash and electricity, with an admin fee for actual costs only <Src href={S.az} label="A.R.S. 33-1314.01(A),(B)" />. <strong>Connecticut</strong> bars a heat or utilities surcharge when heat or utilities are included in the rent <Src href={S.ct} label="C.G.S. 47a-4(a)(10)" />. Colorado's 2% or $10 markup limit is on our <a href="/mandatory-monthly-fees-rent-advertising-rules/">monthly fees page</a>.</div>
+
+  <h2>State rules at a glance</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Separate utility billing allowed?</th><th>How a shared bill can be split</th><th>Markup or admin fee</th></tr></thead>
+    <tbody>
+      <tr id="or"><td><strong>Oregon</strong></td><td>Yes, if the written rental agreement provides, for charges billed to the landlord for the unit or a common area. Common-area charges must be described separately <Src href={S.ors} label="ORS 90.315(4)(a)" /></td><td>The lease or bill must explain how the provider assesses the charge and how it is allocated among tenants <Src href={S.ors} label="90.315(4)(b)(B)" /></td><td>Only the provider's cost, except cable, satellite and internet: up to 10% added, the total must be less than the tenant would pay the provider directly, and the add-on must be listed separately <Src href={S.ors} label="90.315(4)(c)" /></td></tr>
+      <tr id="az"><td><strong>Arizona</strong></td><td>Yes, for gas, water, wastewater, solid waste removal or electricity, by submeter or RUBS <Src href={S.az} label="33-1314.01(A)" /></td><td>Per tenant, by livable square footage, by unit type, by number of water fixtures, by submetered hot water use, or another fair method described in the lease <Src href={S.az} label="33-1314.01(F)" /></td><td>The provider's charges plus an admin fee for actual administrative costs only; no other charges. The lease must list the separately billed utilities and the admin fee amount <Src href={S.az} label="33-1314.01(B)" /></td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>Yes, submetering, energy allocation equipment or RUBS, if clearly stated in the lease <Src href={S.va} label="55.1-1212(B)" /></td><td>RUBS formulas may be based on square footage, occupancy, number of bedrooms or another method agreed in the lease <Src href={S.va} label="55.1-1212(A)" /></td><td>Service charges (monthly billing, set-up or move-out fees) to cover actual administrative and third-party billing costs, if agreed in the lease; late charge on a submetered bill up to $5, due no sooner than 15 days after the bill <Src href={S.va} label="55.1-1212(C),(D)" /></td></tr>
+      <tr id="ca"><td><strong>California</strong></td><td>Gas and electric: a master-meter customer must charge tenants the same rate the utility would charge them directly <Src href={S.capuc} label="Pub. Util. Code 739.5(a)" />. Water: billed by submeter under Civ. Code 1954.205 <Src href={S.ca1954205} label="Civ. 1954.205" /></td><td>Water: the tenant's submetered share of the provider's usage charge; fixed charges split by usage share or equally among units <Src href={S.ca1954205} label="1954.205(a)(1),(2)" /></td><td>Water billing fee: the lesser of $4.75 (adjustable yearly by CPI since 2018) or 25% of the usage charge <Src href={S.ca1954205} label="1954.205(a)(3)" /></td></tr>
+      <tr id="ma"><td><strong>Massachusetts</strong></td><td>Water by submeter only under the statute's conditions: a submeter for every unit and common area, conservation fixtures installed, landlord certification to the local board of health, and a new tenancy <Src href={S.ma22} label="c.186 s.22(b)-(e)" /></td><td>Only water measured for the unit's exclusive use; no common-area water <Src href={S.ma22} label="s.22(e)" /></td><td>The lease must clearly provide for the charge and explain the billing arrangement; each bill must show readings, usage and rate <Src href={S.ma22} label="s.22(f)" /></td></tr>
+      <tr id="nc"><td><strong>North Carolina</strong></td><td>Yes, under a written rental agreement, for water or sewer, electric and natural gas service as provided in G.S. 62-110 <Src href={S.nc} label="G.S. 42-42.1(a)" /></td><td>—</td><td>—</td></tr>
+      <tr id="ct"><td><strong>Connecticut</strong></td><td>A lease can't make the tenant pay a heat or utilities surcharge if heat or utilities are included in the rental agreement <Src href={S.ct} label="47a-4(a)(10)" /></td><td>—</td><td>—</td></tr>
+      <tr id="wi"><td><strong>Wisconsin</strong></td><td>If water, heat or electricity isn't included in the rent, the landlord must say so before the lease or any deposit <Src href={S.wi} label="ATCP 134.04(3)" /></td><td>If units and common areas aren't separately metered, the landlord must disclose the basis for allocating charges <Src href={S.wi} label="ATCP 134.04(3)" /></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute cited doesn't address that item.</p>
+
+  <h2>Can a landlord add a utility or internet charge in the middle of a lease?</h2>
+  <ul>
+    <li><strong>Oregon:</strong> For a month-to-month tenancy, adding a public service charge that a provider or local government adopted in the previous six months takes 60 days' written notice. A landlord can't require a tenant to accept a lease amendment that adds a cable, satellite or internet charge with a markup, and can't terminate a tenant for refusing <Src href={S.ors} label="ORS 90.315(4)(d)" />.</li>
+    <li><strong>Arizona:</strong> A landlord may start submetering or RUBS during the lease only if the rental agreement provides for it, and existing tenants get at least 90 days' notice <Src href={S.az} label="33-1314.01(C),(G)" />.</li>
+    <li><strong>Massachusetts:</strong> A unit becomes eligible for water charges only when a new tenancy begins <Src href={S.ma22} label="c.186 s.22(d)" />.</li>
+    <li><strong>Connecticut:</strong> If utilities are included in the lease, a surcharge provision is prohibited <Src href={S.ct} label="47a-4(a)(10)" />.</li>
+  </ul>
+  <p>Where the lease is silent and the state has no statute, a new monthly charge is a change to the lease terms; rent-style charges also run into rent increase notice rules, covered on <a href="/rent-increase-notice-requirements-by-state/">rent increase notice periods by state</a>.</p>
+
+  <h2>What has to be on the tenant's bill</h2>
+  <ul>
+    <li><strong>Oregon:</strong> bill the tenant in writing within 30 days of the provider's bill, list rent and utility charges separately, and either include a copy of the provider's bill or tell the tenant how to inspect it. A payment is on time if made by a date in the bill at least 30 days after delivery <Src href={S.ors} label="ORS 90.315(4)(b)" />.</li>
+    <li><strong>Arizona:</strong> each bill states the charges, opening and closing meter readings and dates, and any admin fee <Src href={S.az} label="33-1314.01(E)" />.</li>
+    <li><strong>California (gas and electric submeters):</strong> an itemized bill in the utility's form, with opening and closing readings and the rates applied, and the current rate schedule posted <Src href={S.capuc} label="PUC 739.5(e)" />.</li>
+    <li><strong>Massachusetts:</strong> current and previous readings and dates, water used, the rate, the total and the due date <Src href={S.ma22} label="c.186 s.22(f)" />.</li>
+  </ul>
+
+  <h2>Penalties</h2>
+  <p>In Oregon, a landlord who violates the billing rules owes the tenant one month's rent or twice the amount wrongfully charged, whichever is greater <Src href={S.ors} label="ORS 90.315(4)(f)" />; failing to disclose that a tenant-paid utility serves other areas costs twice actual damages or one month's rent <Src href={S.ors} label="90.315(2),(3)" />. California has a similar shared-meter rule for gas and electric: disclose before the tenancy and agree in writing who pays, or a court can order reimbursement <Src href={S.ca1940_9} label="Civ. 1940.9" />. In Arizona, a tenant first objects in writing and can then file in justice court <Src href={S.az} label="33-1314.01(D)" />. In North Carolina, a landlord can't cut off a tenant's electric, water, sewer or gas service for nonpayment of these charges <Src href={S.nc} label="42-42.1(b)" />.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/deducting-unpaid-utilities-from-security-deposit/">Deducting unpaid utilities from the security deposit</a></li>
+    <li><a href="/mandatory-monthly-fees-rent-advertising-rules/">Monthly fees on top of rent</a></li>
+    <li><a href="/required-lease-disclosures-by-state/">What a lease must disclose, by state</a></li>
+    <li><a href="/late-fee-limits-by-state/">Late fee caps and grace periods</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

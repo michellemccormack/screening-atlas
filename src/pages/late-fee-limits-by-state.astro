@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1204/',
+  nyag: 'https://ag.ny.gov/publications/residential-tenants-rights-guide',
+  co: 'https://leg.colorado.gov/sites/default/files/2021a_173_signed.pdf',
+  ors: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.170',
+  ct: 'https://www.cga.ct.gov/current/pub/chap_830.htm',
+  me: 'https://legislature.maine.gov/statutes/14/title14sec6028.html',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+  nv: 'https://www.leg.state.nv.us/nrs/nrs-118a.html',
+  de: 'https://delcode.delaware.gov/title25/c055/index.html',
+  md: 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-208&enactments=false',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.177',
+  ia: 'https://www.legis.iowa.gov/docs/code/562A.9.pdf',
+  nc: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-46.html',
+  dc: 'https://code.dccouncil.gov/us/dc/council/code/sections/42-3505.31',
+};
+const updated = '2026-12-08';
+const title = 'Late Fees on Rent: State Caps and Grace Periods';
+const description = 'How much a landlord can charge for late rent and how long the tenant has before a late fee kicks in, quoted from the statutes of 14 states and D.C.: Virginia, New York, Colorado, Oregon, Washington, Connecticut, Maine, Massachusetts, Nevada, Delaware, Maryland, Minnesota, Iowa and North Carolina.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Rent was due on the 1st and came in on the 2nd. Can the landlord charge $75? In many states the answer is set by statute: a grace period before any fee, a cap on the amount, and a requirement that the fee be written into the lease first. Below are the rules from 14 states and the District of Columbia, quoted from the statutes themselves.</p>
+
+  <div class="note"><strong>The short version.</strong> The most common cap among these states is 5% of the rent (Delaware, Maryland, Nevada, D.C.), but the details differ: New York allows $50 or 5%, whichever is <em>less</em>, after 5 days <Src href={S.nyag} label="NY AG guide (RPL 238-a)" />; Colorado allows $50 or 5%, whichever is <em>greater</em>, after 7 days <Src href={S.co} label="C.R.S. 38-12-105 (SB 21-173)" />; Massachusetts bars any late penalty until rent is 30 days late <Src href={S.ma} label="M.G.L. c.186 s.15B(1)(c)" />. Almost every state on this page also requires the late fee to be in the written lease.</div>
+
+  <h2>Late fee caps and grace periods</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Earliest a late fee can be charged</th><th>Maximum late fee</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr id="ma"><td><strong>Massachusetts</strong></td><td>No interest or penalty until 30 days after rent is due</td><td>—</td><td><Src href={S.ma} label="c.186 s.15B(1)(c)" /></td></tr>
+      <tr id="me"><td><strong>Maine</strong></td><td>Rent is late if not paid within 15 days of the due date</td><td>4% of one month's rent; the tenant must have been told in writing at signing</td><td><Src href={S.me} label="14 M.R.S. 6028" /></td></tr>
+      <tr id="ct"><td><strong>Connecticut</strong></td><td>After a 9-day grace period (4 days for a one-week tenancy)</td><td>The lesser of $5 a day up to $50, or 5% of the late payment; only one late charge per late payment</td><td><Src href={S.ct} label="C.G.S. 47a-15a" /></td></tr>
+      <tr id="co"><td><strong>Colorado</strong></td><td>Rent must be at least 7 calendar days late</td><td>The greater of $50 or 5% of the past-due rent</td><td><Src href={S.co} label="C.R.S. 38-12-105(1)(a),(b)" /></td></tr>
+      <tr id="ny"><td><strong>New York</strong></td><td>Rent is late only if received more than 5 days after it's due</td><td>$50 or 5% of the monthly rent, whichever is less</td><td><Src href={S.nyag} label="NY AG guide, RPL 238-a" /></td></tr>
+      <tr id="nc"><td><strong>North Carolina</strong></td><td>Rent is 5 calendar days or more late</td><td>Monthly rent: $15 or 5% of the rent, whichever is greater. Weekly rent: $4 or 5%, whichever is greater</td><td><Src href={S.nc} label="G.S. 42-46(a)" /></td></tr>
+      <tr id="de"><td><strong>Delaware</strong></td><td>Not within 5 days of the due date</td><td>5% of the monthly rent</td><td><Src href={S.de} label="25 Del. C. 5501(d)" /></td></tr>
+      <tr id="dc"><td><strong>District of Columbia</strong></td><td>After 5 days, or any longer grace period in the lease</td><td>5% of the full rent due</td><td><Src href={S.dc} label="D.C. Code 42-3505.31" /></td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>Not for rent paid within 5 days of the due date</td><td>—</td><td><Src href={S.wa} label="RCW 59.18.170(2)" /></td></tr>
+      <tr id="or"><td><strong>Oregon</strong></td><td>Only if rent isn't received by the 4th day of the rental period</td><td>One of three types: a reasonable flat amount once per period; a reasonable daily amount from day 5 of no more than 6% of that flat amount; or 5% of the rent for each 5-day period late, from day 5</td><td><Src href={S.ors} label="ORS 90.260(1),(2)" /></td></tr>
+      <tr id="nv"><td><strong>Nevada</strong></td><td>At least 3 calendar days after rent is due (for tenancies longer than week to week)</td><td>5% of the periodic rent</td><td><Src href={S.nv} label="NRS 118A.210(4)" /></td></tr>
+      <tr id="md"><td><strong>Maryland</strong></td><td>—</td><td>5% of the unpaid rent for the period. Weekly rent: no more than $3 a week or $12 a month</td><td><Src href={S.md} label="Real Prop. 8-208(d)(3)" /></td></tr>
+      <tr id="mn"><td><strong>Minnesota</strong></td><td>The written agreement must say when the fee will be imposed</td><td>8% of the overdue rent payment</td><td><Src href={S.mn} label="Minn. Stat. 504B.177(a)" /></td></tr>
+      <tr id="ia"><td><strong>Iowa</strong></td><td>—</td><td>Rent of $700 or less: $12 a day, up to $60 a month. Rent above $700: $20 a day, up to $100 a month</td><td><Src href={S.ia} label="Iowa Code 562A.9(4)" /></td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>—</td><td>The lesser of 10% of the periodic rent or 10% of the remaining balance owed</td><td><Src href={S.va} label="Va. Code 55.1-1204(E)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute cited doesn't set that item. In Virginia, if a landlord doesn't offer a written lease, the statute's default terms make rent late if not paid by the 5th <Src href={S.va} label="55.1-1204(C)(4),(5)" />.</p>
+
+  <h2>Does the late fee have to be in the lease?</h2>
+  <p>In most of these states, yes. Virginia: no late charge "unless such charge is provided for in the written rental agreement" <Src href={S.va} label="55.1-1204(E)" />. Colorado: the fee must be disclosed in the rental agreement <Src href={S.co} label="38-12-105(1)(c)" />. Oregon: the written agreement must state the tenant's obligation, the type and amount of the fee, and the dates rent and late charges are due <Src href={S.ors} label="ORS 90.260(1)(b)" />. Minnesota requires a written agreement that says when the fee is imposed <Src href={S.mn} label="504B.177(a)" />, D.C. requires the lease to state the maximum fee <Src href={S.dc} label="42-3505.31(b)(1)" />, and Maine requires written notice at signing that up to 4% may be charged <Src href={S.me} label="6028(3)" />. Nevada allows a reasonable late fee "as set forth in the rental agreement" <Src href={S.nv} label="NRS 118A.210(4)" />.</p>
+
+  <h2>Other limits that trip landlords up</h2>
+  <ul>
+    <li><strong>One fee per late payment.</strong> Connecticut allows only one late charge per delinquent payment <Src href={S.ct} label="47a-15a(b)" />; North Carolina allows the fee "only one time for each late rental payment" <Src href={S.nc} label="42-46(b)" />; D.C. bars more than one fee per late payment <Src href={S.dc} label="42-3505.31(c)(3)" />. Colorado allows more than one only if the total stays within the cap <Src href={S.co} label="38-12-105(1)(g)" />.</li>
+    <li><strong>No snowballing.</strong> A landlord can't take an unpaid late fee out of the next rent payment so that the rent becomes late too: Oregon <Src href={S.ors} label="ORS 90.260(4)" />, North Carolina <Src href={S.nc} label="42-46(b)" />, D.C. <Src href={S.dc} label="42-3505.31(c)(2)" /> and Colorado <Src href={S.co} label="38-12-105(1)" />.</li>
+    <li><strong>No eviction over late fees alone.</strong> In Colorado and D.C., a landlord can't evict for failing to pay late fees <Src href={S.co} label="38-12-105(1)(d)" /> <Src href={S.dc} label="42-3505.31(c)(4)" />. In Oregon, an unpaid late charge isn't grounds for a nonpayment-of-rent termination notice, though it can be a for-cause termination ground <Src href={S.ors} label="ORS 90.260(6)" />.</li>
+    <li><strong>Subsidized rent.</strong> Late fees are figured only on the tenant's share of the rent in Minnesota (for landlords with a housing assistance payments contract) <Src href={S.mn} label="504B.177(c)" /> and North Carolina (for subsidized rent) <Src href={S.nc} label="42-46(h)(5)" />, and can't be charged for a subsidy provider's late portion in Colorado and D.C. <Src href={S.co} label="38-12-105(1)(f)" /> <Src href={S.dc} label="42-3505.31(c)(5)" />.</li>
+    <li><strong>Changing the fee mid-tenancy.</strong> In Oregon periodic tenancies, the type or amount of the late charge can change on 30 days' written notice <Src href={S.ors} label="ORS 90.260(3)" />.</li>
+    <li><strong>Colorado's 180-day notice.</strong> A Colorado landlord can't charge a late fee unless written notice of it was given within 180 days after the rent was due <Src href={S.co} label="38-12-105(1)(j)" />.</li>
+  </ul>
+
+  <h2>What about a "discount" for paying early?</h2>
+  <p>Some leases set a higher rent and give a discount for paying on time. Oregon counts that as a late charge: an increase or decrease in the regular rent based on whether the tenant pays by a certain date is a late charge under the statute <Src href={S.ors} label="ORS 90.260(7)" />. Connecticut bars lease terms under which the tenant agrees to pay rent "in a reduced amount" if it is paid before the grace period ends <Src href={S.ct} label="47a-4(a)(8)" />. Minnesota says the "due date" for its rule doesn't include an earlier date by which the tenant earns a discount <Src href={S.mn} label="504B.177(a)" />.</p>
+
+  <h2>Checklist before you charge a late fee</h2>
+  <ul>
+    <li>Is the fee written into the lease, with the amount and the day it applies?</li>
+    <li>Has the state's grace period passed (5 days in New York, Washington, Delaware and D.C.; 7 in Colorado; 9 in Connecticut; 15 in Maine; 30 in Massachusetts)?</li>
+    <li>Is the amount under the cap, figured on the right base (monthly rent, the late payment, or the tenant's share)?</li>
+    <li>Are you charging it once, and keeping it separate from the next month's rent?</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/mandatory-monthly-fees-rent-advertising-rules/">Monthly fees on top of rent</a></li>
+    <li><a href="/rent-collection-app-fees/">Rent collection app fees</a></li>
+    <li><a href="/rent-increase-notice-requirements-by-state/">Rent increase notice periods by state</a></li>
+    <li><a href="/illinois-rental-fee-rules-2027/">Illinois rental fee rules (2027)</a></li>
+    <li><a href="/reporting-unpaid-rent-to-credit-bureaus/">Reporting unpaid rent to credit bureaus</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
