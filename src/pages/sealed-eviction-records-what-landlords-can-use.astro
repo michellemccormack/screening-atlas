@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  az: 'https://www.azleg.gov/ars/33/01379.htm',
+  co: 'https://leg.colorado.gov/sites/default/files/2020a_1009_signed.pdf',
+  co25: 'https://leg.colorado.gov/sites/default/files/2025a_1168_signed.pdf',
+  dc: 'https://code.dccouncil.gov/us/dc/council/code/sections/42-3505.09',
+  md: 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-503&enactments=false',
+  nv: 'https://www.leg.state.nv.us/nrs/nrs-040.html',
+  va: 'https://law.lis.virginia.gov/vacode/title8.01/chapter3/section8.01-130.01/',
+  il: 'https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=073500050K9-121',
+};
+const updated = '2026-12-09';
+const title = 'Sealed Eviction Records: When an Eviction Case Disappears from Public View';
+const description = 'Which eviction cases are sealed, shielded, suppressed or expunged automatically, when a tenant can ask for it, and what that means for a landlord screening applicants, quoted from the statutes of Arizona, Colorado, D.C., Maryland, Nevada, Virginia and Illinois.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">An applicant says the eviction case on their screening report was dismissed. The court portal shows nothing. In a growing number of states, eviction cases are sealed or hidden from the public automatically when the landlord loses, the case is dismissed, or the parties settle, and in a few the court file is hidden from the day it's filed. Below are the rules from six states and D.C., quoted from the statutes, and what they mean when you screen.</p>
+
+  <div class="note"><strong>The short version.</strong> Colorado hides every eviction case from the public when it is filed, and it becomes public only if the landlord is granted possession and the parties don't agree to keep it suppressed <Src href={S.co} label="C.R.S. 13-40-110.5 (HB 20-1009)" /> <Src href={S.co25} label="(3) as amended by HB 25-1168" />. Arizona, Maryland, Nevada, Virginia and D.C. seal or remove cases the tenant didn't lose. D.C. also seals cases the landlord won, three years after they end, and lets an applicant sue a landlord who knowingly denies them over a sealed case <Src href={S.dc} label="D.C. Code 42-3505.09(a),(h)" />.</div>
+
+  <h2>Automatic sealing rules</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Jurisdiction</th><th>What is sealed automatically, and when</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr id="co"><td><strong>Colorado</strong></td><td>Every eviction court record is suppressed from the start of the case. It stops being suppressed when an order granting the landlord possession is entered, unless the parties agree it stays suppressed</td><td><Src href={S.co} label="13-40-110.5(2),(3)" /> <Src href={S.co25} label="HB 25-1168 s.7" /></td></tr>
+      <tr id="az"><td><strong>Arizona</strong></td><td>All records, when the court dismisses the case before judgment or enters judgment for the tenant. Also on a written stipulation by landlord and tenant to set aside the eviction and seal the file</td><td><Src href={S.az} label="A.R.S. 33-1379(A),(B)" /></td></tr>
+      <tr id="dc"><td><strong>District of Columbia</strong></td><td>All records 30 days after final resolution if there was no judgment for possession for the landlord; 3 years after final resolution if there was</td><td><Src href={S.dc} label="42-3505.09(a)" /></td></tr>
+      <tr id="md"><td><strong>Maryland</strong></td><td>All records of a failure-to-pay-rent case within 60 days after final resolution, if the case did not result in a judgment of possession</td><td><Src href={S.md} label="Real Prop. 8-503(b)(1)" /></td></tr>
+      <tr id="nv"><td><strong>Nevada</strong></td><td>The summary eviction court file, when the court dismisses the action; 10 judicial days after the court denies it; or 31 days after the tenant's affidavit if the landlord didn't file its complaint within 30 days</td><td><Src href={S.nv} label="NRS 40.2545(2)" /></td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>Court records are expunged without a petition 30 days after a dismissal, or 6 months after a voluntary nonsuit, if no order of possession was entered. A tenant who won a judgment can petition and get expungement without a hearing</td><td><Src href={S.va} label="Va. Code 8.01-130.01(A)" /></td></tr>
+      <tr id="il"><td><strong>Illinois</strong></td><td>Mandatory sealing in the situations listed in the statute; otherwise sealing is at the court's discretion</td><td><Src href={S.il} label="735 ILCS 5/9-121(b),(c)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Sealing on the tenant's request</h2>
+  <ul>
+    <li><strong>D.C.</strong> A tenant can move to seal at any time by showing, among other grounds, that the case was over $600 or less, the eviction was from subsidized housing, the landlord failed to timely fix housing code violations in the unit, or a settlement didn't give the landlord possession; the court can also find other grounds <Src href={S.dc} label="42-3505.09(c)(1)" />.</li>
+    <li><strong>Maryland.</strong> If the landlord got a judgment of possession, the court may shield the records on the tenant's motion if the tenant redeemed (paid) and at least 12 months have passed, or for good cause <Src href={S.md} label="8-503(b)(2)" />.</li>
+    <li><strong>Nevada.</strong> The court may seal on a written stipulation by landlord and tenant to set aside the eviction, or on the tenant's motion if the eviction should be set aside under the court rules or sealing is in the interests of justice <Src href={S.nv} label="NRS 40.2545(3)" />.</li>
+    <li><strong>Illinois.</strong> The court may seal the file if the landlord's case was sufficiently without a basis in fact or law that sealing is clearly in the interests of justice and not outweighed by the public's interest <Src href={S.il} label="9-121(b)" />.</li>
+    <li><strong>Colorado.</strong> A tenant who is a victim-survivor under the statute can ask the court to suppress or keep suppressed the records, including a judgment for possession <Src href={S.co25} label="13-40-110.5(3)(b)" />.</li>
+    <li><strong>Virginia.</strong> For cases filed before July 1, 2024, a tenant can petition for expungement on the Supreme Court form if the case was dismissed or nonsuited (after the 30-day or 6-month wait) and no order of possession was entered <Src href={S.va} label="8.01-130.01(B)" />.</li>
+  </ul>
+
+  <h2>What this means when you screen</h2>
+  <ul>
+    <li><strong>A sealed case may be treated as if it never happened.</strong> In Nevada, once a file is sealed, all proceedings in it "shall be deemed never to have occurred" <Src href={S.nv} label="NRS 40.2545(4)" />.</li>
+    <li><strong>Data sellers can't get it from the court.</strong> In Arizona, a sealed case may not be sold or released in a bulk or individual records transfer to a third party <Src href={S.az} label="33-1379(C)" />.</li>
+    <li><strong>Knowingly using it can cost you in D.C.</strong> If a housing provider intentionally bases a denial, or approval on less favorable terms than advertised, on an eviction record it knows is sealed, the applicant can sue within one year for attorney's fees, costs, incidental damages and equitable relief <Src href={S.dc} label="42-3505.09(h)" />.</li>
+    <li><strong>The tenant can get a copy of the order.</strong> In D.C. and Maryland, a tenant can get a copy of the sealing or shielding order from the clerk at any time, with identification <Src href={S.dc} label="42-3505.09(c)(3)(B)" /> <Src href={S.md} label="8-503(d)" />. If an applicant tells you a case on their report was sealed, that order is what to ask for.</li>
+    <li><strong>Notices to quit stay private in Nevada.</strong> A notice to surrender may not be made available for public inspection, including by a sheriff or constable, unless it's part of a court file that hasn't been sealed <Src href={S.nv} label="NRS 40.2545(5)" />.</li>
+  </ul>
+  <p>Minnesota, Washington, Oregon, California and Wisconsin have their own limits on eviction records, covered on <a href="/eviction-records-official-court-portals/">official court portals for eviction records</a>. If a sealed case still shows up on a tenant's screening report, the steps to dispute it are on <a href="/check-your-eviction-record-free/">how to check your eviction record for free</a>.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/eviction-records-official-court-portals/">Eviction records: official court portals</a></li>
+    <li><a href="/check-your-eviction-record-free/">Check your eviction record for free</a></li>
+    <li><a href="/how-far-back-tenant-background-checks-go/">How far back tenant background checks go</a></li>
+    <li><a href="/adverse-action-notice-tenant-screening/">Adverse action notices</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
