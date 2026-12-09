@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942',
+  ca5: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.5',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.100',
+  wa070: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.070',
+  ors: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  az: 'https://www.azleg.gov/ars/33/01363.htm',
+  nv: 'https://www.leg.state.nv.us/nrs/nrs-118a.html',
+  me: 'https://legislature.maine.gov/statutes/14/title14sec6026.html',
+  de: 'https://delcode.delaware.gov/title25/c053/index.html',
+  hi: 'https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0064.htm',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section127L',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1244.1/',
+};
+const updated = '2026-12-09';
+const title = 'Repair and Deduct: When a Tenant Can Fix It and Take It Out of Rent';
+const description = 'The notice a tenant must give, how long the landlord has to start the repair, and the dollar cap on what the tenant can deduct from rent, quoted from the repair-and-deduct statutes of 10 states: California, Washington, Oregon, Arizona, Nevada, Maine, Delaware, Hawaii, Massachusetts and Virginia.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant tells you the roof leaks, nothing happens for months, and then the tenant hires a roofer and pays less rent. Whether that's allowed depends on the state. Many states give tenants a "repair and deduct" remedy, but each one sets its own notice rules, waiting period and dollar cap. Below are the rules from 10 states, quoted from the statutes, and what they mean for a landlord who gets a repair request.</p>
+
+  <div class="note"><strong>The short version.</strong> In each state on this page, the tenant has to tell the landlord first and give the landlord time to act. The caps range from $300 in Oregon <Src href={S.ors} label="ORS 90.368" /> to four months' rent in Massachusetts, where a code inspector or court must certify the problem first <Src href={S.ma} label="M.G.L. c.111 s.127L" />. Nine of the ten statutes say outright that the remedy is off the table if the tenant or the tenant's household or guests caused the problem.</div>
+
+  <h2>Repair-and-deduct rules by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Notice and landlord's time to act</th><th>Most a tenant can deduct</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr id="ca"><td><strong>California</strong></td><td>Written or oral notice, then a "reasonable time"; acting after the 30th day is presumed reasonable, and a shorter wait can be justified by the circumstances</td><td>One month's rent per repair; no more than twice in any 12 months</td><td><Src href={S.ca} label="Cal. Civ. 1942(a),(b)" /></td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>Written notice; the landlord must start the repair within 24 hours (no heat, water or electricity, or an imminent hazard), 72 hours (refrigerator, range, oven or a major plumbing fixture) or 10 days (everything else)</td><td>With a licensed or qualified contractor: two months' rent per repair and two months' rent in any 12 months. Tenant's own work: one month's rent per repair and one month's rent in any 12 months</td><td><Src href={S.wa} label="RCW 59.18.100(2),(3)" /> <Src href={S.wa070} label="RCW 59.18.070" /></td></tr>
+      <tr id="or"><td><strong>Oregon</strong></td><td>Written notice describing the defect and naming a repair date at least 7 days out</td><td>$300, for a "minor habitability defect" (mold, radon, asbestos and lead-based paint excluded)</td><td><Src href={S.ors} label="ORS 90.368(1)-(3)" /></td></tr>
+      <tr id="az"><td><strong>Arizona</strong></td><td>Written notice; 10 days, or sooner in an emergency</td><td>$300 or half a month's rent, whichever is greater; work must be done by a licensed contractor</td><td><Src href={S.az} label="A.R.S. 33-1363(A)" /></td></tr>
+      <tr id="nv"><td><strong>Nevada</strong></td><td>Written notice; 14 days for the landlord to use best efforts, or sooner in an emergency</td><td>$100 or one month's rent, whichever is greater, in any 12-month period</td><td><Src href={S.nv} label="NRS 118A.360(1),(4)" /></td></tr>
+      <tr id="me"><td><strong>Maine</strong></td><td>Written notice by certified mail, return receipt requested; 14 days, or sooner in an emergency</td><td>$500 or half a month's rent, whichever is greater</td><td><Src href={S.me} label="14 M.R.S. 6026(2)" /></td></tr>
+      <tr id="de"><td><strong>Delaware</strong></td><td>Written notice; the landlord has 30 days to fix it, or 10 days to start reasonable corrective steps such as getting an estimate</td><td>$400 or half a month's rent, whichever is less</td><td><Src href={S.de} label="25 Del. C. 5307(a)" /></td></tr>
+      <tr id="hi"><td><strong>Hawaii</strong></td><td>Written notice; the landlord must start repairs within 12 business days, or 3 business days for electrical, plumbing and other facilities, including major appliances the landlord provides, that are needed for sanitary, habitable conditions. 7 calendar days after a health department or other agency notice</td><td>$1,000 or one month's rent, whichever is greater; no more than three months' rent in each six-month period</td><td><Src href={S.hi} label="HRS 521-64(a)-(e)" /></td></tr>
+      <tr id="ma"><td><strong>Massachusetts</strong></td><td>The violation must be certified by the board of health, code enforcement or a court, and the owner notified in writing; the owner has 5 days to start repairs (or sign a repair contract) and 14 days to substantially finish</td><td>Four months' rent in any 12-month period</td><td><Src href={S.ma} label="c.111 s.127L" /></td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>Written notice of a condition that is a material noncompliance or a serious threat to health or safety; 14 days for the landlord to take reasonable steps</td><td>One month's rent or $1,500, whichever is greater; the work must be done by a licensed contractor or, for rodents, a licensed pesticide business</td><td><Src href={S.va} label="Va. Code 55.1-1244.1(B),(C)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>What the tenant has to hand you before deducting</h2>
+  <p>Most of these statutes require paperwork before the rent is reduced:</p>
+  <ul>
+    <li><strong>An itemized statement or receipts.</strong> Arizona requires an itemized statement and a waiver of lien <Src href={S.az} label="33-1363(A)" />; Nevada and Maine require an itemized statement <Src href={S.nv} label="NRS 118A.360(1)" /> <Src href={S.me} label="6026(2)" />; Delaware and Hawaii require receipts covering at least the amount deducted <Src href={S.de} label="5307(a)" /> <Src href={S.hi} label="521-64(b),(d)" />; Virginia requires an itemized statement with receipts <Src href={S.va} label="55.1-1244.1(C)" />.</li>
+    <li><strong>A statement from whoever made the repair.</strong> In Oregon the tenant can't do the work personally and must give the landlord a written statement of the actual cost, prepared by the person who made the repair <Src href={S.ors} label="ORS 90.368(4)(c),(d)" />.</li>
+    <li><strong>An estimate up front.</strong> In Washington, a tenant using a contractor first gives the landlord a good-faith cost estimate; the deduction can differ from the estimate but not exceed the two-month cap <Src href={S.wa} label="RCW 59.18.100(1)" />. Hawaii lets a tenant send two written estimates at least 7 days before the work and use the lower bidder <Src href={S.hi} label="521-64(b)(2)" />.</li>
+    <li><strong>A chance to inspect.</strong> Washington allows the deduction only after the repair is done and the landlord has had an opportunity to inspect it <Src href={S.wa} label="RCW 59.18.100(2),(3)" />.</li>
+  </ul>
+
+  <h2>When the tenant can't use repair and deduct</h2>
+  <ul>
+    <li><strong>The tenant caused it.</strong> Arizona, Nevada, Delaware, Hawaii, Massachusetts, Virginia, Oregon and Maine exclude conditions caused by the tenant, household members or guests <Src href={S.az} label="A.R.S. 33-1363(B)" /> <Src href={S.nv} label="NRS 118A.360(3)" /> <Src href={S.de} label="25 Del. C. 5307(b)" /> <Src href={S.hi} label="HRS 521-64(f)" /> <Src href={S.ma} label="c.111 s.127L" /> <Src href={S.va} label="55.1-1244.1(E)" /> <Src href={S.ors} label="ORS 90.368(5)(d)" /> <Src href={S.me} label="6026(2),(3)" />. California excludes conditions caused by the tenant's violation of Civil Code 1929 or 1941.2 <Src href={S.ca} label="Cal. Civ. 1942(c)" />.</li>
+    <li><strong>The landlord was kept out.</strong> Maine, Massachusetts, Oregon and Virginia bar the remedy if the tenant unreasonably denied or prevented access for the repair <Src href={S.me} label="6026(3)" /> <Src href={S.ma} label="c.111 s.127L" /> <Src href={S.ors} label="ORS 90.368(5)(c)" /> <Src href={S.va} label="55.1-1244.1(E)" />.</li>
+    <li><strong>The landlord fixed it first.</strong> In Oregon and Virginia, a repair made before the tenant hires someone ends the remedy <Src href={S.ors} label="ORS 90.368(5)(a),(b)" /> <Src href={S.va} label="55.1-1244.1(E)" />.</li>
+    <li><strong>The tenant is behind on rent.</strong> Delaware bars a tenant who is otherwise delinquent in rent from using the remedy <Src href={S.de} label="5307(c)" />.</li>
+    <li><strong>Old problems.</strong> Oregon bars the remedy if the tenant knew of the defect for more than six months before giving notice <Src href={S.ors} label="ORS 90.368(5)(e)" />.</li>
+    <li><strong>Small owner-occupied buildings in Maine.</strong> Maine's section doesn't apply to a building of no more than 5 units where the landlord lives in one <Src href={S.me} label="6026(8)" />.</li>
+  </ul>
+
+  <h2>Who does the work</h2>
+  <p>Some states let the landlord control this. Nevada lets the landlord specify in the rental agreement or otherwise a named person or firm, or a class of qualified firms, and the tenant must use them unless they are unavailable <Src href={S.nv} label="NRS 118A.360(2)" />. Oregon lets the landlord specify who does the work if the specifications are reasonable <Src href={S.ors} label="ORS 90.368(4)(b)" />. Maine requires licensed professionals for electrical, oil burner and plumbing work, and doesn't reimburse labor by the tenant or the tenant's immediate family (parts and materials are reimbursable) <Src href={S.me} label="6026(2),(4)" />. Washington requires licensed or registered people where the law requires a license <Src href={S.wa} label="RCW 59.18.100(1),(2)" />.</p>
+
+  <h2>Don't raise the rent in response</h2>
+  <p>A rent increase or eviction notice right after a repair request can be treated as retaliation. In California, a landlord may not raise rent, decrease services or recover possession within 180 days after a tenant's good-faith notice under the repair-and-deduct statute if the tenant isn't behind on rent and the landlord is retaliating <Src href={S.ca5} label="Cal. Civ. 1942.5(a)(1)" />. Massachusetts bars a rent increase because of repairs a tenant made under its statute, except under a court order <Src href={S.ma} label="c.111 s.127L" />. See <a href="/retaliation-rent-increase-after-tenant-complaint/">retaliation rules after a tenant complaint</a> for the presumption periods in other states.</p>
+
+  <h2>A landlord's checklist when a repair request comes in</h2>
+  <ul>
+    <li>Note the date and how the request arrived; several states start the clock at written notice.</li>
+    <li>Check whether the problem is one that cuts off heat, water or electricity; Washington and Hawaii give much shorter windows for those.</li>
+    <li>Start the repair, or at least take documented corrective steps, inside the state's window.</li>
+    <li>If you need to enter, give the notice your state requires; see <a href="/landlord-entry-to-show-rental-notice-by-state/">landlord entry notice by state</a>.</li>
+    <li>If a tenant deducts anyway, compare the deduction to the state cap and ask for the receipts or statement the statute requires.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/retaliation-rent-increase-after-tenant-complaint/">Retaliation after a tenant complaint</a></li>
+    <li><a href="/landlord-entry-to-show-rental-notice-by-state/">Landlord entry notice by state</a></li>
+    <li><a href="/required-lease-disclosures-by-state/">What a lease must disclose</a></li>
+    <li><a href="/tenant-damage-beyond-security-deposit-small-claims-limits/">Tenant damage beyond the deposit</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

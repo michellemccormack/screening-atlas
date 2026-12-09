@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1934',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.595',
+  ors: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1256/',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.265',
+  nv: 'https://www.leg.state.nv.us/nrs/nrs-118a.html',
+};
+const updated = '2026-12-09';
+const title = 'When a Tenant Dies: Ending the Lease and Handling Their Belongings';
+const description = 'What happens to a lease when the only tenant dies, who can claim the tenant\'s belongings, how much notice a landlord must give, and what happens to family members who aren\'t on the lease, quoted from the statutes of Washington, Virginia, Minnesota, Oregon, Nevada and California.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A long-time tenant dies. Her son, who moved in to care for her but isn't on the lease, wants to stay at the old rent. Her belongings are still in the unit, and nobody has been named to handle the estate yet. A handful of states have statutes written for exactly this situation. Below is what six of them say about ending the tenancy, notifying family, and the tenant's property.</p>
+
+  <div class="note"><strong>The short version.</strong> Rules differ a lot. In Virginia, the lease of a sole tenant is deemed terminated on the date of death, and other occupants must leave within the 10-day notice period <Src href={S.va} label="Va. Code 55.1-1256(A),(C)" />. In Washington, the tenancy ends 15 days after the landlord's notice or when paid-up rent runs out, whichever is later, unless a representative prepays up to 60 days from the death <Src href={S.wa} label="RCW 59.18.595(1)(a)(iv)" />. In Minnesota, either the landlord or the estate's personal representative can end the lease on two months' written notice <Src href={S.mn} label="Minn. Stat. 504B.265" />. In California, a lease for a set term isn't ended by the tenant's death <Src href={S.ca} label="Cal. Civ. 1934" />.</div>
+
+  <h2>Does the lease end when the tenant dies?</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What happens to the tenancy</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr id="va"><td><strong>Virginia</strong></td><td>The rental agreement of the sole tenant under a written lease still living in the unit is deemed terminated by the landlord as of the date of death, with no court order of possession needed. The estate stays liable for actual damages, and the landlord must mitigate</td><td><Src href={S.va} label="55.1-1256(C)" /></td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>For a sole occupant, the tenancy ends 15 days after the landlord's notice is mailed or delivered, or on the date through which rent is paid, whichever is later, unless a tenant representative arranges to prepay rent for up to 60 days from the death to remove the property</td><td><Src href={S.wa} label="RCW 59.18.595(1)(a)(iv)" /></td></tr>
+      <tr id="mn"><td><strong>Minnesota</strong></td><td>On the death of the tenant (or of all tenants), the landlord or the personal representative may end a lease other than a lease at will on at least two months' written notice, effective the last day of a calendar month. The estate still owes rent through the notice period and restoration costs beyond ordinary wear and tear. A lease clause waiving this or requiring longer notice is void</td><td><Src href={S.mn} label="504B.265 subd. 1-3" /></td></tr>
+      <tr id="ca"><td><strong>California</strong></td><td>If the hiring is terminable at the pleasure of one party, it ends on notice to the other party of the death. In other cases, it is not terminated by the death</td><td><Src href={S.ca} label="Cal. Civ. 1934" /></td></tr>
+      <tr id="nv"><td><strong>Nevada</strong></td><td>The landlord can't end a lease solely because one of the tenants died. If the spouse or cotenant of a tenant who is 60 or older or has a disability dies, that tenant may end the lease on 60 days' written notice given within 3 months of the death</td><td><Src href={S.nv} label="NRS 118A.340(2),(4)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>Oregon's statute reviewed here covers the deceased tenant's property, not the end of the tenancy; it's in the next section.</p>
+
+  <h2>Who can claim the belongings, and the notice you must give</h2>
+  <ul>
+    <li><strong>Washington.</strong> On learning of the death, the landlord must promptly mail or deliver written notice to any known personal representative, designated person, emergency contact on the rental application, and likely successor, and to the deceased tenant at the unit, and email any known electronic address. The notice must state the rent paid through date, when the tenancy ends, and what happens to property left behind, and include a copy of any designation the tenant signed <Src href={S.wa} label="RCW 59.18.595(1)(a)" />. A second notice is required before any sale or disposal, which can't happen until at least 45 days after that notice (or the paid-through date, if later) <Src href={S.wa} label="59.18.595(2)" />. Property the landlord reasonably values at more than $1,000 must be sold in a commercially reasonable manner; personal papers and photographs can't be sold <Src href={S.wa} label="59.18.595(3)" />.</li>
+    <li><strong>Virginia.</strong> If no one has been authorized by the circuit court to handle probate, the landlord may dispose of the property after at least 10 days' written notice to the authorized contact person named in the rental application, lease or other landlord document, or to the tenant if no contact was named. The notice must say unclaimed items will be treated as abandoned property <Src href={S.va} label="55.1-1256(A)" />. The authorized contact person, after reasonable proof of identification, may access the unit and records and claim the property <Src href={S.va} label="55.1-1256(B)" />.</li>
+    <li><strong>Oregon.</strong> When a sole tenant dies, the abandoned-property statute applies with changes: an heir or devisee, a personal representative, or a person the tenant designated in writing has the tenant's rights to the property. Notice goes by first class mail to the deceased tenant at the premises, to any heir, devisee, personal representative or designated person known to the landlord, and to an estate administrator of the State Treasurer <Src href={S.ors} label="ORS 90.425(21)(a)-(c)" />. Heirs, devisees, personal representatives and the State Treasurer's administrator come first; the designated person can remove the property only if none of them contacts the landlord in time <Src href={S.ors} label="ORS 90.425(21)(d),(e)" />.</li>
+  </ul>
+
+  <h2>What you can do right away</h2>
+  <p>Washington lets the landlord, on learning of the death, enter the unit and immediately dispose of perishable food, hazardous materials and garbage, and turn over animals to a tenant representative, animal control, a humane society or another willing person <Src href={S.wa} label="RCW 59.18.595(4)" />. In Virginia, authorized occupants, guests and invitees may not stay after the death of the sole remaining tenant and must leave before the 10-day notice period ends <Src href={S.va} label="55.1-1256(A)" />.</p>
+
+  <h2>The security deposit</h2>
+  <p>In Washington, after the tenant representative removes the property, the landlord must refund unearned rent and give the full and specific deposit statement, with any refund, to the tenant representative within the state's normal deposit deadline <Src href={S.wa} label="RCW 59.18.595(1)(c)" />. For deadlines in other states, see <a href="/security-deposit-return-deadlines-by-state/">security deposit return deadlines by state</a>.</p>
+
+  <h2>Family members who aren't on the lease</h2>
+  <p>None of the statutes above makes an occupant who isn't on the lease a tenant because the tenant died. Virginia says outright that authorized occupants must leave within the notice period <Src href={S.va} label="55.1-1256(A)" />. Local rent control ordinances can have their own succession rules, which this page doesn't cover. If you decide to rent to the family member, treat it as a new application and screen them the way you screen everyone else; see <a href="/written-tenant-screening-criteria-by-state/">written screening criteria by state</a>.</p>
+
+  <h2>Set this up before it happens</h2>
+  <ul>
+    <li>Ask for an emergency or authorized contact on your rental application. Washington and Virginia both send notices to that person <Src href={S.wa} label="RCW 59.18.595(1)(a)" /> <Src href={S.va} label="55.1-1256(A)" />.</li>
+    <li>In Washington, keep a copy of any designation a tenant signs under RCW 59.18.590; it must go out with your notice <Src href={S.wa} label="59.18.595(1)(a)(vi)" />.</li>
+    <li>Keep a copy of the lease and the rent ledger handy so the notice can state the paid-through date.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/roommates-one-security-deposit-refund/">Roommates and one security deposit</a></li>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Security deposit return deadlines</a></li>
+    <li><a href="/lease-ends-month-to-month-holdover-rent/">When a lease ends: month-to-month and holdover rent</a></li>
+    <li><a href="/tenant-installed-fixtures-removal-at-move-out/">Tenant-installed fixtures at move-out</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

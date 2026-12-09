@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.5',
+  wa240: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.240',
+  wa250: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.250',
+  ors: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  az: 'https://www.azleg.gov/ars/33/01381.htm',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section18',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.285',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1258/',
+  nv: 'https://www.leg.state.nv.us/nrs/nrs-118a.html',
+};
+const updated = '2026-12-09';
+const title = 'Raising Rent After a Tenant Complaint: Retaliation Rules by State';
+const description = 'When a rent increase, eviction notice or cut in services after a tenant complains to the city or the landlord is presumed to be retaliation, how long that window lasts, and what lets a landlord act anyway, quoted from the statutes of California, Massachusetts, Arizona, Washington, Minnesota, Oregon, Nevada and Virginia.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant reports a code problem to the city, and a month later the landlord sends a $60 rent increase. Even if the increase was planned, the timing matters: many states presume that a rent increase, eviction notice or cut in services shortly after a tenant complaint is retaliation, and put the burden on the landlord to show otherwise. Below are the rules from eight states, quoted from the statutes.</p>
+
+  <div class="note"><strong>The short version.</strong> The presumption window is 6 months in Massachusetts and Arizona <Src href={S.ma} label="M.G.L. c.186 s.18" /> <Src href={S.az} label="A.R.S. 33-1381(B)" />, 180 days in California <Src href={S.ca} label="Cal. Civ. 1942.5(a)" />, and 90 days in Washington and Minnesota <Src href={S.wa250} label="RCW 59.18.250" /> <Src href={S.mn} label="Minn. Stat. 504B.285 subd. 2" />. Several states let a landlord go ahead when the tenant is behind on rent, the increase applies to all tenants, or the notice states a legitimate reason.</div>
+
+  <h2>Retaliation windows and presumptions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Protected tenant acts (main ones)</th><th>Window and presumption</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr id="ma"><td><strong>Massachusetts</strong></td><td>Reporting a code violation to the board of health or similar board, or complaining in writing to the landlord; bringing a legal action to enforce housing laws; organizing or joining a tenants' union</td><td>A termination notice (except for nonpayment), rent increase or substantial change in terms within 6 months is presumed a reprisal; the landlord must rebut it by clear and convincing evidence. Damages are 1 to 3 months' rent or actual damages, whichever is greater, plus costs and attorney's fees</td><td><Src href={S.ma} label="c.186 s.18" /></td></tr>
+      <tr id="az"><td><strong>Arizona</strong></td><td>Complaining to a code agency about a health or safety violation; complaining to the landlord about a violation of the landlord's maintenance duties; organizing or joining a tenants' union</td><td>A complaint within 6 months before the landlord's act creates a presumption of retaliation; it doesn't arise if the complaint came after a termination notice</td><td><Src href={S.az} label="A.R.S. 33-1381(A),(B)" /></td></tr>
+      <tr id="ca"><td><strong>California</strong></td><td>A repair-and-deduct notice, a bed bug notice or an oral complaint to the landlord about tenantability; a complaint to an agency; an inspection or citation; a court or arbitration case on tenantability</td><td>If the tenant isn't behind on rent and the landlord retaliates, no rent increase, decrease in services or recovery of possession within 180 days of the latest of those dates. A tenant can invoke this no more than once in 12 months</td><td><Src href={S.ca} label="Cal. Civ. 1942.5(a),(b)" /></td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>Good-faith complaints to a government authority about code violations that may endanger health or safety; asserting rights under the landlord-tenant act</td><td>Eviction, a rent increase, reduced services or increased obligations within 90 days after the tenant's act, or after a resulting agency inspection or proceeding, is presumed retaliatory</td><td><Src href={S.wa240} label="RCW 59.18.240" /> <Src href={S.wa250} label="59.18.250" /></td></tr>
+      <tr id="mn"><td><strong>Minnesota</strong></td><td>A good-faith attempt to enforce rights under a lease or law; a good-faith report of a code violation to a government authority</td><td>If a notice to quit was served within 90 days of the tenant's act, the landlord must prove the notice wasn't retaliatory. A rent increase or service cut as a penalty is a defense to a nonpayment eviction if the tenant tenders the original rent</td><td><Src href={S.mn} label="504B.285 subd. 2, 3" /></td></tr>
+      <tr id="or"><td><strong>Oregon</strong></td><td>Complaining (or saying in writing you will complain) to a code, mail-delivery or housing-discrimination agency; any good-faith complaint to the landlord related to the tenancy; organizing or joining a tenants' union; testifying against the landlord; other acts asserting tenant rights</td><td>—</td><td><Src href={S.ors} label="ORS 90.385(1)" /></td></tr>
+      <tr id="nv"><td><strong>Nevada</strong></td><td>Good-faith code complaints to a government agency; complaints to the landlord or police about violations of the landlord-tenant chapter; joining a tenants' union; fair housing complaints; and other listed acts</td><td>—</td><td><Src href={S.nv} label="NRS 118A.510(1)" /></td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>Until Jan. 1, 2027: complaining to a code agency, complaining to or suing the landlord under the landlord-tenant act, joining a tenants' organization, testifying against the landlord. From Jan. 1, 2027, the list adds complaints to the news media and written complaints about fair housing violations</td><td>No presumption in the current version: the tenant has the burden of proving retaliatory intent. That sentence is not in the version effective Jan. 1, 2027</td><td><Src href={S.va} label="Va. Code 55.1-1258" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute cited doesn't set a fixed presumption window; retaliation is still prohibited there.</p>
+
+  <h2>When a landlord can still raise rent or evict</h2>
+  <ul>
+    <li><strong>The tenant is behind on rent.</strong> California's 180-day protection applies only if the tenant isn't in default on rent <Src href={S.ca} label="1942.5(a)" />. Arizona, Oregon and Virginia let the landlord bring a possession action if the tenant is in default <Src href={S.az} label="33-1381(C)(2)" /> <Src href={S.ors} label="ORS 90.385(4)(c)" /> <Src href={S.va} label="55.1-1258(C)" />. In Washington, if the tenant is behind on rent or in breach of the lease when the termination notice is given, the presumption runs the other way: the landlord's action is presumed not retaliatory <Src href={S.wa250} label="RCW 59.18.250" />. Massachusetts' presumption doesn't cover a termination notice for nonpayment <Src href={S.ma} label="c.186 s.18" />.</li>
+    <li><strong>The increase applies to everyone.</strong> Nevada's retaliation section isn't violated by a rent increase applied uniformly to all tenants <Src href={S.nv} label="NRS 118A.510(3)(d)" />. Virginia doesn't stop a landlord from raising rent to what similar market rentals charge <Src href={S.va} label="55.1-1258(A)" />, and from Jan. 1, 2027 also allows increases under the terms of the rental agreement and rule changes that apply equally to all tenants <Src href={S.va} label="55.1-1258(C)(6),(7) (eff. 1/1/2027)" />.</li>
+    <li><strong>The notice states a real reason.</strong> In Washington, no presumption arises for a rent increase if the landlord's increase notice gives reasonable grounds, which can include a substantial increase in market value due to repairs <Src href={S.wa250} label="RCW 59.18.250" />. In California, the landlord may act within the 180 days if the notice states the good-faith ground, and must prove it if the tenant disputes it <Src href={S.ca} label="1942.5(g)" />.</li>
+    <li><strong>The tenant caused the code violation.</strong> Arizona, Oregon, Nevada and Virginia all allow action when the violation was caused primarily by the tenant's lack of reasonable care, or a household member's or guest's <Src href={S.az} label="33-1381(C)(1)" /> <Src href={S.ors} label="ORS 90.385(4)(b)" /> <Src href={S.nv} label="NRS 118A.510(3)(a)" /> <Src href={S.va} label="55.1-1258(C)" />.</li>
+    <li><strong>The repairs require the unit to be empty.</strong> Oregon and Nevada allow action when code compliance requires alteration, remodeling or demolition that would deprive the tenant of the unit or can't be done while it's occupied <Src href={S.ors} label="ORS 90.385(4)(d)" /> <Src href={S.nv} label="NRS 118A.510(3)(c)" />. In Washington, the eviction presumption can be rebutted by showing repairs aren't practical with the tenant in place <Src href={S.wa250} label="RCW 59.18.250" />.</li>
+    <li><strong>Harassing complaints.</strong> Oregon allows a possession action if the tenant's complaint to the landlord was made in an unreasonable manner or at an unreasonable time, or was repeated so as to unreasonably harass the landlord <Src href={S.ors} label="ORS 90.385(4)(a)" />. Washington presumes a complaint wasn't made in good faith if it came within 90 days after notice of a proposed rent increase <Src href={S.wa250} label="RCW 59.18.250" />.</li>
+  </ul>
+
+  <h2>Owner-occupied small buildings</h2>
+  <p>The retaliation sections quoted above don't list an exception for a landlord who lives in the building, so a small owner-occupied building isn't carved out by these sections themselves. Whether your rental is covered by the state's landlord-tenant act at all is a separate question. See <a href="/renting-a-room-in-your-own-home-landlord-rules/">renting a room in your own home</a> for the separate exemptions that some fair housing laws give live-in landlords.</p>
+
+  <h2>Planning a rent increase without a retaliation problem</h2>
+  <ul>
+    <li>Check the date of the tenant's last complaint, repair request or agency inspection against your state's window.</li>
+    <li>Give the increase notice your state requires; see <a href="/rent-increase-notice-requirements-by-state/">rent increase notice periods by state</a>.</li>
+    <li>Apply the increase on the same basis to similar units, and keep a record of the market comparison you used.</li>
+    <li>Where the statute allows it (Washington, California), state the reason for the increase in the notice.</li>
+    <li>Fix the reported problem and keep the repair records; see <a href="/tenant-repair-and-deduct-rules-by-state/">repair and deduct rules</a>.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/rent-increase-notice-requirements-by-state/">Rent increase notice periods by state</a></li>
+    <li><a href="/tenant-repair-and-deduct-rules-by-state/">Repair and deduct rules by state</a></li>
+    <li><a href="/lease-ends-month-to-month-holdover-rent/">When a lease ends: month-to-month and holdover rent</a></li>
+    <li><a href="/house-rules-for-tenants-when-enforceable/">House rules for tenants</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
