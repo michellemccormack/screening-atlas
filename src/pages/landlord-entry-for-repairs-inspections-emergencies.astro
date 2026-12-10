@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.150',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  az: 'https://www.azleg.gov/ars/33/01343.htm',
+  fl: 'https://www.flsenate.gov/Laws/Statutes/2025/83.53',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.211',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1229/',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+};
+const updated = '2026-12-10';
+const title = 'Landlord Entry for Repairs, Inspections and Emergencies: Notice Rules by State';
+const description = 'How much notice a landlord must give to enter an occupied rental for repairs, routine maintenance or an inspection, when no notice is needed (emergencies, tenant repair requests), allowed hours and penalties, in California, Washington, Oregon, Arizona, Florida, Minnesota, Virginia and Massachusetts. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant reports a leak, the furnace needs its annual service, or you want to check the smoke alarms. Every state below lets a landlord enter for repairs and inspections, but the notice period, the hours, and whether a tenant's own repair request counts as permission are different in each one. (For entry to show the unit to the next tenant or a buyer, see <a href="/landlord-entry-to-show-rental-notice-by-state/">showing an occupied unit</a>.)</p>
+
+  <div class="note"><strong>The short version.</strong> Routine entry needs 24 hours' notice in California, Oregon, Minnesota and Florida (Florida for repairs), two days in Arizona and Washington, and 72 hours in Virginia for maintenance the tenant didn't ask for. Every state here allows entry without notice in an emergency <Src href={S.ca} label="Cal. Civ. 1954(e)(1)" /> <Src href={S.wa} label="RCW 59.18.150(5)" /> <Src href={S.az} label="A.R.S. 33-1343(C)" />. In Arizona, Oregon and Virginia, the tenant's own repair request can replace the separate notice.</div>
+
+  <h2>Notice for repairs and inspections by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Notice for repairs or inspection</th><th>Hours</th><th>When the tenant asked for the repair</th></tr></thead>
+    <tbody>
+      <tr><td>California</td><td>Reasonable written notice with the date, approximate time and purpose; 24 hours is presumed reasonable, or 6 days if mailed <Src href={S.ca} label="Civ. 1954(d)(1)" /></td><td>Normal business hours, unless the tenant consents at the time of entry <Src href={S.ca} label="1954(b)" /></td><td>Landlord and tenant may agree orally to an entry for agreed repairs or services within one week; no written notice is then needed <Src href={S.ca} label="1954(d)(3)" /></td></tr>
+      <tr><td>Washington</td><td>At least two days' written notice, stating the date and exact time or a window, and a phone number for objections <Src href={S.wa} label="RCW 59.18.150(6)" /></td><td>Reasonable times <Src href={S.wa} label="59.18.150(6)" /></td><td>—</td></tr>
+      <tr><td>Oregon</td><td>At least 24 hours' actual notice <Src href={S.or} label="ORS 90.322(1)(f)" /></td><td>Reasonable times <Src href={S.or} label="90.322(1)(f)" /></td><td>A written repair request lets the landlord enter without further notice until the repairs are done; the authorization expires after seven days unless repairs are in progress <Src href={S.or} label="90.322(1)(c)" /></td></tr>
+      <tr><td>Arizona</td><td>At least two days' notice, unless there's an emergency or it's impracticable <Src href={S.az} label="A.R.S. 33-1343(D)" /></td><td>Reasonable times <Src href={S.az} label="33-1343(D)" /></td><td>The tenant's service or maintenance request is permission to enter for that request, and waives the separate notice <Src href={S.az} label="33-1343(B)" /></td></tr>
+      <tr><td>Florida</td><td>At least 24 hours' notice for repairs <Src href={S.fl} label="Fla. Stat. 83.53(2)" /></td><td>7:30 a.m. to 8:00 p.m. for repairs <Src href={S.fl} label="83.53(2)" /></td><td>—</td></tr>
+      <tr><td>Minnesota</td><td>Good-faith effort to give at least 24 hours' notice with a time or window; maintenance work and government code inspections are listed business purposes <Src href={S.mn} label="504B.211 subd. 2, 3" /></td><td>8:00 a.m. to 8:00 p.m. unless agreed otherwise <Src href={S.mn} label="subd. 2" /></td><td>The tenant may allow entry on less than 24 hours' notice <Src href={S.mn} label="subd. 2" /></td></tr>
+      <tr><td>Virginia</td><td>Notice of intent to enter; at least 72 hours' notice of routine maintenance the tenant didn't request, done within 14 days, and the notice must give the last possible date <Src href={S.va} label="55.1-1229(A)(4)" /></td><td>Reasonable times <Src href={S.va} label="55.1-1229(A)(4)" /></td><td>No notice is required when the tenant requested the maintenance <Src href={S.va} label="55.1-1229(A)(4)" /></td></tr>
+      <tr><td>Massachusetts</td><td>—</td><td>—</td><td>A lease may allow entry only to inspect, make repairs or show the unit (plus a court order, apparent abandonment, or a damage inspection in the last 30 days of the tenancy) <Src href={S.ma} label="M.G.L. c.186 s.15B(1)(a)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute we reviewed doesn't set that rule.</p>
+
+  <h2>Emergency entry</h2>
+  <ul>
+    <li><strong>California, Washington, Arizona, Virginia:</strong> the landlord may enter without notice or consent in an emergency <Src href={S.ca} label="Cal. Civ. 1954(a)(1),(e)(1)" /> <Src href={S.wa} label="RCW 59.18.150(5)" /> <Src href={S.az} label="A.R.S. 33-1343(C)" /> <Src href={S.va} label="Va. 55.1-1229(A)(4)" />.</li>
+    <li><strong>Oregon:</strong> emergency entry is allowed at any time, and "emergency" includes a repair problem likely to cause serious damage unless fixed immediately. If you enter while the tenant is away, you must give actual notice within 24 hours stating the date and time, the emergency, and the names of the people who entered <Src href={S.or} label="ORS 90.322(1)(b)" />.</li>
+    <li><strong>Florida:</strong> the landlord may enter at any time to protect or preserve the premises <Src href={S.fl} label="Fla. Stat. 83.53(2)" />.</li>
+    <li><strong>Minnesota:</strong> entry without notice is allowed if the landlord reasonably suspects immediate entry is needed to prevent injury to people or property (maintenance, building security or law enforcement), to check on a tenant's safety, or to comply with local unlawful-activity ordinances <Src href={S.mn} label="504B.211 subd. 4" />. If the tenant isn't home and there was no prior notice, leave a written disclosure of the entry in a conspicuous place <Src href={S.mn} label="subd. 5" />.</li>
+  </ul>
+
+  <h2>When a tenant refuses entry</h2>
+  <ul>
+    <li>In Washington, Arizona, Florida and Virginia the tenant may not unreasonably withhold consent to entry for inspections and necessary or agreed repairs <Src href={S.wa} label="RCW 59.18.150(1)" /> <Src href={S.az} label="A.R.S. 33-1343(A)" /> <Src href={S.fl} label="Fla. Stat. 83.53(1)" /> <Src href={S.va} label="Va. 55.1-1229(A)(1)" />. In Florida, an unreasonable refusal is one of the listed situations in which the landlord may enter <Src href={S.fl} label="83.53(2)(c)" />.</li>
+    <li>In Oregon, the tenant can deny a noticed entry, but may not unreasonably withhold consent <Src href={S.or} label="ORS 90.322(1)(f),(2)" />.</li>
+    <li>In Virginia, a landlord may temporarily relocate a tenant for up to 30 days, on at least 30 days' written notice and at no cost to the tenant, when a non-emergency condition can only be fixed with the unit empty; rent stays due <Src href={S.va} label="55.1-1229(B)" />.</li>
+  </ul>
+
+  <h2>Penalties for improper entry</h2>
+  <ul>
+    <li><strong>Minnesota:</strong> a rent reduction up to full rescission of the lease, return of the deposit, up to a $500 civil penalty per violation, and attorney fees <Src href={S.mn} label="504B.211 subd. 6" />.</li>
+    <li><strong>Washington:</strong> after one written notice of a violation, up to $100 per later violation, plus costs and attorney fees to the prevailing party <Src href={S.wa} label="RCW 59.18.150(8)" />.</li>
+    <li><strong>Everywhere on this page:</strong> the landlord may not abuse the right of access or use it to harass the tenant <Src href={S.ca} label="Cal. Civ. 1954(c)" /> <Src href={S.az} label="A.R.S. 33-1343(D)" /> <Src href={S.fl} label="Fla. Stat. 83.53(3)" /> <Src href={S.or} label="ORS 90.322(2)" />.</li>
+  </ul>
+
+  <h2>Checklist before a repair visit</h2>
+  <ol>
+    <li>Put the request or the notice in writing, with a date and time window.</li>
+    <li>Give at least your state's minimum: 24 hours (CA, OR, MN, FL), two days (WA, AZ), or 72 hours for routine maintenance in Virginia.</li>
+    <li>Stay inside the allowed hours: 7:30 a.m. to 8 p.m. for repairs in Florida, 8 a.m. to 8 p.m. in Minnesota, normal business hours in California.</li>
+    <li>If you entered in an emergency while the tenant was out, leave or send the required written notice (Oregon within 24 hours; Minnesota a written disclosure in the unit).</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/landlord-entry-to-show-rental-notice-by-state/">Showing an occupied unit: entry notice for showings</a></li>
+    <li><a href="/tenant-repair-and-deduct-rules-by-state/">Repair and deduct rules by state</a></li>
+    <li><a href="/smoke-and-carbon-monoxide-alarm-landlord-duties/">Smoke and carbon monoxide alarm duties</a></li>
+    <li><a href="/move-in-condition-checklist-requirements-by-state/">Move-in condition checklists by state</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

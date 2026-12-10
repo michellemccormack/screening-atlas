@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.5',
+  or479: 'https://www.oregonlegislature.gov/bills_laws/ors/ors479.html',
+  or90: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  me: 'https://legislature.maine.gov/statutes/14/title14sec6030-E.html',
+  hud: 'https://www.ecfr.gov/current/title-24/subtitle-B/chapter-IX/part-965/subpart-G',
+};
+const updated = '2026-12-10';
+const title = 'No-Smoking Rules in Rentals: Smoking Policy Disclosures and Adding a Ban Mid-Lease';
+const description = 'Which states require a smoking policy in the lease (Oregon, Maine, California), what the disclosure must say, how a landlord adds a no-smoking rule for existing tenants, Oregon\'s smoking violation fee, and HUD\'s smoke-free public housing rule. Linked to each statute and regulation.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A no-smoking rule only works if it's in writing before the tenant signs, and a few states say exactly what that writing must contain. This page covers the states with a statutory smoking-policy rule, how to add a ban for tenants already in place, and the federal rule for public housing. For cannabis specifically, see <a href="/landlord-marijuana-rules-rentals/">marijuana in rentals</a>.</p>
+
+  <div class="note"><strong>The short version.</strong> Oregon and Maine require every residential lease or tenancy to disclose the smoking policy, whether that's a full ban, smoking allowed everywhere, or smoking in named areas <Src href={S.or479} label="ORS 479.305" /> <Src href={S.me} label="14 M.R.S. 6030-E" />. California lets a landlord ban tobacco smoking anywhere on the property, but a lease signed after January 1, 2012 must say where smoking is prohibited <Src href={S.ca} label="Cal. Civ. 1947.5(a),(b)(1)" />.</div>
+
+  <h2>State smoking-policy rules</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What's required</th><th>What the disclosure must say</th><th>Existing tenants</th></tr></thead>
+    <tbody>
+      <tr><td>Oregon</td><td>The rental agreement must include a smoking policy disclosure <Src href={S.or90} label="ORS 90.220(4)" /> <Src href={S.or479} label="479.305(1)" /></td><td>Whether smoking is prohibited on the premises, allowed on the entire premises, or allowed in limited areas; if limited, the areas where it's allowed <Src href={S.or479} label="479.305(1)" /></td><td>The terms of a fixed-term tenancy may not be changed by the landlord alone <Src href={S.or90} label="ORS 90.220(2)" /></td></tr>
+      <tr><td>Maine</td><td>Written notice of the smoking policy, in the lease or (for a tenancy at will) a separate notice, and a written acknowledgment from the tenant before they sign or pay a deposit <Src href={S.me} label="6030-E(2),(3)(B),(3)(C)" /></td><td>Whether smoking is prohibited, allowed on the entire premises, or allowed in limited areas; if limited, which areas <Src href={S.me} label="6030-E(3)(A)" /></td><td>—</td></tr>
+      <tr><td>California</td><td>A landlord may prohibit smoking cigarettes or other tobacco products anywhere on the property, including inside units <Src href={S.ca} label="Civ. 1947.5(a)" /></td><td>For a new tenant on a lease signed on or after Jan. 1, 2012, a lease provision naming the areas where smoking is prohibited <Src href={S.ca} label="1947.5(b)(1)" /></td><td>For leases signed before 2012, a new ban is a change of terms needing written notice under Civ. 827, and federal, state and local rules for changing lease terms apply <Src href={S.ca} label="1947.5(b)(2),(c)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute we reviewed doesn't address that point.</p>
+
+  <h2>California details</h2>
+  <ul>
+    <li>Local ordinances that restrict smoking are not preempted, so a city or county rule can go further <Src href={S.ca} label="Civ. 1947.5(d)" />.</li>
+    <li>A tobacco limit or ban doesn't change any other term of the tenancy <Src href={S.ca} label="1947.5(e)" />.</li>
+    <li>"Smoking" and "tobacco product" use the Business and Professions Code definitions in section 22950.5 <Src href={S.ca} label="1947.5(f),(g)" />.</li>
+  </ul>
+
+  <h2>Maine: what a missing disclosure means</h2>
+  <p>A tenant can't sue a landlord solely because the smoking policy disclosure wasn't given, and a tenant can't sue the landlord because another tenant broke the smoking policy <Src href={S.me} label="14 M.R.S. 6030-E(4)" />. The disclosure is still required.</p>
+
+  <h2>Oregon: fee for smoking in a nonsmoking area</h2>
+  <p>Oregon lets a landlord charge a fee for a second or later violation of a written rule within a year of a written warning notice, and smoking in a clearly designated nonsmoking unit or area is one of the listed violations <Src href={S.or90} label="ORS 90.302(3)(a),(b)" />. For smoking, the fee for a second or later violation may not exceed $250, and it can't be assessed until 24 hours after the required warning notice <Src href={S.or90} label="90.302(3)(b)(G)" />. The full list of Oregon rule-violation fees is on <a href="/house-rules-for-tenants-when-enforceable/">house rules for tenants</a>.</p>
+
+  <h2>Public housing: HUD's smoke-free rule</h2>
+  <ul>
+    <li>Public housing agencies must ban prohibited tobacco products in all public housing living units and interior areas, and in outdoor areas within 25 feet of public housing and administrative office buildings <Src href={S.hud} label="24 CFR 965.653(a)" />.</li>
+    <li>Prohibited products are at least items that burn tobacco leaves, such as cigarettes, cigars and pipes, and waterpipes (hookahs) <Src href={S.hud} label="965.653(c)" />.</li>
+    <li>Agencies may set designated smoking areas outside the restricted areas <Src href={S.hud} label="965.653(b)" />. The rule applies to public housing, not to units in mixed-finance projects <Src href={S.hud} label="965.651" />.</li>
+  </ul>
+
+  <h2>Checklist for a no-smoking rental</h2>
+  <ol>
+    <li>Put the policy in the lease: banned everywhere, allowed everywhere, or allowed only in named areas.</li>
+    <li>In Maine, get the tenant's written acknowledgment before they sign or pay a deposit.</li>
+    <li>In California, list the areas where smoking is prohibited, and check your city's smoking ordinance.</li>
+    <li>For a tenant already in place, treat a new ban as a change of terms: it can't be imposed mid-term on a fixed-term Oregon lease, and needs written notice for a pre-2012 California lease.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/landlord-marijuana-rules-rentals/">Marijuana in rentals</a></li>
+    <li><a href="/house-rules-for-tenants-when-enforceable/">House rules for tenants: when they're enforceable</a></li>
+    <li><a href="/required-lease-disclosures-by-state/">What a lease must disclose</a></li>
+    <li><a href="/smoke-and-carbon-monoxide-alarm-landlord-duties/">Smoke and carbon monoxide alarm duties</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
