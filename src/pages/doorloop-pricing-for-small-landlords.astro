@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  price: 'https://www.doorloop.com/pricing',
+  fees: 'https://support.doorloop.com/en/articles/17004247-understanding-additional-fees-on-doorloop-one-connect-and-multiply',
+  screening: 'https://www.doorloop.com/features/tenant-screening',
+};
+const title = 'DoorLoop Pricing for Small Landlords: The $199 Minimum, Plan by Plan, and Fees Tenants Pay';
+const updated = '2026-12-09';
+const description = 'DoorLoop One is $2.50 per unit a month with a $199 monthly minimum, so the per-unit price only applies from 80 units. Plans, what each includes, the ACH, card, screening and returned-payment fees, and what a 5, 20 or 100 unit landlord pays. Checked Dec 9, 2026.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>DoorLoop pricing for small landlords</h1>
+  <div class="answer"><p><strong>Short answer:</strong> DoorLoop One starts at $2.50 per unit per month, but with a minimum of $199 a month <Src href={S.price} />. That means a landlord with fewer than 80 units pays the $199 minimum, not $2.50 a unit: $39.80 per unit at 5 units and $9.95 per unit at 20. The pricing is set up for larger portfolios: Innago, for comparison, advertises $0 for its software <Src href="https://innago.com/faq/" label="Innago" />.</p></div>
+  <p class="lede">The pricing page leads with the per-unit price, and the minimum is on the line below it. Here is each plan, the break-even point, and the extra fees that tenants pay. Read from DoorLoop's own pricing and help pages on December 9, 2026.</p>
+
+  <h2>The three plans</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>DoorLoop One</th><th>DoorLoop Connect</th><th>DoorLoop Multiply</th></tr></thead>
+    <tbody>
+      <tr><td>Price per unit, per month</td><td>"Starting at" $2.50; "as low as $1.50 per unit above 100" <Src href={S.price} /></td><td>"Starting at" $4.00 <Src href={S.price} /></td><td>$5.00 <Src href={S.price} /></td></tr>
+      <tr><td>Monthly minimum</td><td>$199 <Src href={S.price} /></td><td>$299 <Src href={S.price} /></td><td>$399 <Src href={S.price} /></td></tr>
+      <tr><td>Units before the per-unit price beats the minimum</td><td>80 (80 × $2.50 = $200)</td><td>75 (75 × $4.00 = $300)</td><td>80 (80 × $5.00 = $400)</td></tr>
+      <tr><td>What changes</td><td>The full platform: accounting, leasing, maintenance, payments, showings, owner and tenant portals, a company website, a business number, an AI Assistant, unlimited users and storage, and API access <Src href={S.price} /></td><td>Everything in One plus a Receptionist Agent that answers tenant calls, texts and portal messages 24/7, free incoming ACH payments and VIP priority support <Src href={S.price} /></td><td>Everything in Connect plus a Maintenance Ops Agent and a Lease Renewal Agent, with new agents included as released <Src href={S.price} /></td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">The break-even row is our arithmetic from the published price and minimum. DoorLoop says "every plan gives you the complete property management platform" <Src href={S.price} />.</p>
+
+  <h2>What you'd pay by portfolio size on DoorLoop One</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Units</th><th>Monthly bill</th><th>Per unit</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>$199 (minimum)</td><td>$199.00</td></tr>
+      <tr><td>5</td><td>$199 (minimum)</td><td>$39.80</td></tr>
+      <tr><td>10</td><td>$199 (minimum)</td><td>$19.90</td></tr>
+      <tr><td>20</td><td>$199 (minimum)</td><td>$9.95</td></tr>
+      <tr><td>50</td><td>$199 (minimum)</td><td>$3.98</td></tr>
+      <tr><td>80</td><td>$200 (80 × $2.50)</td><td>$2.50</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">Our arithmetic from the One price and minimum on the pricing page <Src href={S.price} />. Above 100 units the page says the price is "as low as $1.50 per unit"; we haven't seen the tiers, so we haven't modeled them.</p>
+
+  <h2>Fees on top of the subscription</h2>
+  <p>DoorLoop's help center lists what is included and what still carries a fee on One, Connect and Multiply <Src href={S.fees} />:</p>
+  <ul>
+    <li><strong>ACH rent payments:</strong> $1.50 per transaction on One, charged to the tenant; free on Connect and Multiply <Src href={S.fees} />.</li>
+    <li><strong>Card rent payments:</strong> 3.25% per transaction (minimum $3.50) on every plan, charged to the tenant <Src href={S.fees} />.</li>
+    <li><strong>Tenant screening:</strong> $35 per TransUnion screening on every plan, paid by the applicant, plus $10 for income verification <Src href={S.fees} />. DoorLoop says screening is FCRA-compliant and powered by TransUnion <Src href={S.screening} />.</li>
+    <li><strong>Returned payments:</strong> $40 per returned (NSF) payment on every plan <Src href={S.fees} />.</li>
+    <li><strong>Texts and calls:</strong> One includes 5 communication credits per unit per month, Connect 10 and Multiply 20; extra credits cost $0.02 on One and $0.01 on Connect and Multiply <Src href={S.fees} />.</li>
+    <li><strong>Included at no extra cost:</strong> eSignatures, merchant account applications, outgoing payments to owners and vendors, a custom website, and email and portal announcements <Src href={S.fees} />.</li>
+  </ul>
+
+  <h2>Is it worth it for a small landlord?</h2>
+  <ul>
+    <li><strong>1 to 10 units:</strong> $199 a month is $2,388 a year. Innago charges landlords nothing for the software and its fees fall on the tenant per payment instead; see <a href="/innago-free-landlord-software-fees/">Innago's fees</a> and <a href="/rent-collection-app-fees/">rent collection app fees compared</a>.</li>
+    <li><strong>Several dozen units, or owners and vendors to pay:</strong> DoorLoop's feature table includes full accounting, owner portals and statements, 1099 forms, QuickBooks Online sync, listing syndication to Zillow, Trulia and HotPads, and unlimited eSignatures <Src href={S.price} />. This is where a minimum stops mattering.</li>
+    <li><strong>Screening only:</strong> compare report contents and who pays on <a href="/tenant-screening-report-comparison/">tenant screening reports compared</a> and <a href="/smartmove-pricing-and-how-it-works/">SmartMove pricing</a>.</li>
+  </ul>
+
+  <h2>Provider link</h2>
+  <p class="meta">The DoorLoop link is an affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  <ul>
+    <li><Aff id="doorloop" href="https://doorloop.pxf.io/c/8280160/2153293/27441" text="DoorLoop" /></li>
+  </ul>
+  <p>More: <a href="/">All Screening Atlas guides</a></p>
+</Base>

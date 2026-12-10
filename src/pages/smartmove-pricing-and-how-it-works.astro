@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  price: 'https://www.mysmartmove.com/pricing',
+  faq: 'https://www.mysmartmove.com/transunion-smartmove-frequently-asked-questions/top-frequently-asked-questions',
+  tenantFaq: 'https://www.mysmartmove.com/transunion-smartmove-frequently-asked-questions/tenant-frequently-asked-questions',
+  disclaimer: 'https://www.mysmartmove.com/disclaimer',
+};
+const title = 'TransUnion SmartMove Cost: SmartCheck Basic $25, Plus $42, Premium $49, and Who Pays';
+const updated = '2026-12-09';
+const description = 'What each TransUnion SmartMove package includes and costs ($25, $42 or $49, plus an $11 income add-on), how the applicant approves the screening, and the SSN and 30-day limits, from SmartMove\'s own pages. Checked Dec 9, 2026.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>TransUnion SmartMove cost: what each package includes and who pays</h1>
+  <div class="answer"><p><strong>Short answer:</strong> SmartMove charges $25 for SmartCheck Basic, $42 for SmartCheck Plus and $49 for SmartCheck Premium, plus tax where applicable, with an optional $11 income verification add-on <Src href={S.price} />. There is no membership or subscription: you pay per report, and you can choose to pay yourself or pass the cost to the applicant, where that is permitted <Src href={S.price} />.</p></div>
+  <p class="lede"><Aff id="smartmove" href="https://smartmove.pxf.io/c/6593174/1515180/17713" text="TransUnion SmartMove" /> is built for independent landlords: "no hidden fees, no memberships, no minimums" <Src href={S.price} />. Here is what the three packages hold, how the process works, and where the service stops. Read from SmartMove's own pages on December 9, 2026.</p>
+
+  <h2>The packages</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Package</th><th>Price</th><th>ResidentScore</th><th>Criminal background</th><th>Credit report</th><th>Eviction-related report</th><th>Income estimator</th><th>Identity check</th></tr></thead>
+    <tbody>
+      <tr><td>SmartCheck Basic</td><td>$25</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+      <tr><td>SmartCheck Plus</td><td>$42</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+      <tr><td>SmartCheck Premium</td><td>$49</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">Source for every row: <a href="https://www.mysmartmove.com/pricing" target="_blank" rel="noopener">SmartMove pricing</a>. Prices are "plus tax where applicable." The pricing page also lists a "Background Check Basic" package with the same contents as SmartCheck Basic. "Add Income Verification to Any Screening for Just $11" <Src href={S.price} />.</p>
+  <p>The criminal and eviction-related reports are "subject to federal, state, and local laws that may limit or restrict SmartMove's ability to return some records" <Src href={S.price} />. Which states are limited is on <a href="/smartmove-criminal-eviction-coverage-by-state/">SmartMove criminal and eviction coverage by state</a>.</p>
+
+  <h2>How the screening works</h2>
+  <ol>
+    <li>The applicant gives you an email address. You start a screening request with it; if you are new, you create an account and add at least one property <Src href={S.faq} />.</li>
+    <li>The applicant gets the request by email and accepts or declines. Accepting releases their credit and criminal record information to you; declining cancels the application <Src href={S.faq} />.</li>
+    <li>No one is charged if the application is cancelled by either side before screening happens <Src href={S.tenantFaq} />.</li>
+    <li>Most results come back the same day after the applicant has confirmed and passed identity authentication <Src href={S.faq} />.</li>
+  </ol>
+  <ul>
+    <li><strong>Applicant-initiated:</strong> because the applicant releases their own data, SmartMove says the credit inquiry is a "soft inquiry" that doesn't affect their score <Src href={S.faq} />.</li>
+    <li><strong>Each applicant needs their own email.</strong> If there are several adults on the application, each logs in separately <Src href={S.faq} />.</li>
+    <li><strong>You see the report for 30 days.</strong> After approval, the property owner only has access to the credit and criminal record information for 30 days <Src href={S.tenantFaq} />. Save what you need for your files, and see <a href="/how-long-to-keep-tenant-screening-reports/">how long to keep tenant screening reports</a>.</li>
+    <li><strong>No Social Security numbers are shown to you.</strong> SmartMove says reports don't include personal identifying information such as an SSN or account numbers <Src href={S.tenantFaq} />.</li>
+  </ul>
+
+  <h2>Limits to know before you choose it</h2>
+  <ul>
+    <li><strong>Applicants need a valid U.S. Social Security number.</strong> SmartMove says it "only has the ability to process an application for potential tenants who have a valid U.S. Social Security number" <Src href={S.tenantFaq} />. For applicants without one, see <a href="/tenant-screening-without-ssn-itin/">tenant screening without an SSN or ITIN</a>.</li>
+    <li><strong>It's a screening report, not a decision.</strong> If you deny or raise the deposit based on the report, you owe the applicant an adverse action notice: <a href="/adverse-action-notice-tenant-screening/">adverse action notice for tenant screening</a>.</li>
+    <li><strong>Watch for payment scams.</strong> SmartMove says it will never collect a payment outside its site, never collect more than $49 or any payment for non-screening purposes such as a security deposit, and never ask for personal information unless you are logged into your account <Src href={S.faq} />.</li>
+  </ul>
+
+  <h2>Who pays: you or the applicant</h2>
+  <p>SmartMove lets you "choose to pay or pass the cost of tenant screening reports to your prospective tenant," where permitted <Src href={S.price} />. Some states cap or restrict screening charges, so check <a href="/application-fee-caps-by-state/">application fee caps by state</a> before you pass on the full amount. To see your own net cost under each choice, use the <a href="/tenant-screening-cost-calculator/">tenant screening cost calculator</a>.</p>
+
+  <h2>How it compares</h2>
+  <ul>
+    <li>Included reports and prices for other services: <a href="/tenant-screening-report-comparison/">tenant screening reports compared</a>.</li>
+    <li>Whether any screening is free to the landlord: <a href="/free-tenant-screening-for-landlords/">is tenant screening free for landlords?</a></li>
+    <li>For one to five units: <a href="/best-tenant-screening-for-small-landlords/">best tenant screening for small landlords</a>.</li>
+  </ul>
+
+  <h2>Provider link</h2>
+  <p class="meta">The SmartMove link is an affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  <ul>
+    <li><Aff id="smartmove" href="https://smartmove.pxf.io/c/6593174/1515180/17713" text="TransUnion SmartMove" /></li>
+  </ul>
+  <p>More: <a href="/">All Screening Atlas guides</a></p>
+</Base>

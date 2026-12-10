@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  faq: 'https://innago.com/faq/',
+  pricing: 'https://innago.com/pricing/',
+  credit: 'https://innago.com/tenant-credit-reporting/',
+};
+const title = 'Is Innago Really Free for Landlords? Fees, Screening Cost and What Tenants Pay';
+const updated = '2026-12-09';
+const description = 'Innago advertises free landlord software with no monthly fee. The cost shows up as a $2 ACH fee, a 2.99% card fee and $30-35 screening reports, all paid by tenants by default. What is free, what isn\'t, and who can absorb the fees. Checked Dec 9, 2026.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>Is Innago really free for landlords?</h1>
+  <div class="answer"><p><strong>Short answer:</strong> Yes for the landlord's subscription: Innago says there is "no monthly subscription fee, setup fee, or contract," and no minimum unit count <Src href={S.faq} />. The company makes money from "small transaction fees paid by tenants": $2 per ACH payment, 2.99% per card payment, and $30 to $35 for a tenant screening report <Src href={S.faq} />. You can choose to absorb the payment fees yourself <Src href={S.faq} />.</p></div>
+  <p class="lede">For a landlord with one to a handful of units, a free platform changes the math: the subscription is $0, and the question becomes who pays the per-payment fees and how much the tenant will accept. These figures are from Innago's own FAQ and pricing pages, read on December 9, 2026.</p>
+
+  <h2>What Innago says it costs</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Item</th><th>Cost</th><th>Who pays by default</th></tr></thead>
+    <tbody>
+      <tr><td>Software, any number of units</td><td>$0: "no monthly fees, contracts, or setup costs" <Src href={S.faq} /></td><td>No one</td></tr>
+      <tr><td>Rent by bank transfer (ACH)</td><td>$2 per payment <Src href={S.faq} /></td><td>The tenant; the landlord can absorb it <Src href={S.faq} /></td></tr>
+      <tr><td>Rent by credit or debit card</td><td>2.99% per payment <Src href={S.faq} /></td><td>The tenant; the landlord can absorb it <Src href={S.faq} /></td></tr>
+      <tr><td>Tenant screening report</td><td>$30 to $35 per tenant: credit, criminal and eviction history <Src href={S.faq} /></td><td>The applicant, by default <Src href={S.faq} /></td></tr>
+      <tr><td>Income verification add-on</td><td>Adds $10 to the tenant's fee <Src href={S.faq} /></td><td>The tenant, by default</td></tr>
+      <tr><td>Listing and collecting applications</td><td>Free <Src href={S.faq} /></td><td>No one</td></tr>
+      <tr><td>Cancelling</td><td>No contract, no minimum, no cancellation fee; your data stays available for export <Src href={S.faq} /></td><td>No one</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>What's included</h2>
+  <ul>
+    <li><strong>Rent collection</strong> by ACH, card or offline (cash and check), one-time or recurring, with automatic late fees you configure (grace period, flat or percentage) <Src href={S.faq} />.</li>
+    <li><strong>Screening</strong> reports with a credit report, criminal background check and eviction history, generated through a third-party provider ("usually Experian") and typically returned within minutes <Src href={S.faq} />.</li>
+    <li><strong>Rent reporting:</strong> tenants can opt in to have on-time payments reported to Equifax, Experian and TransUnion <Src href={S.faq} />. How that compares with other apps: <a href="/rent-reporting-services-compared/">rent reporting services compared</a>.</li>
+    <li><strong>Leases and e-signatures</strong> from templates you can edit, plus invoices, maintenance tracking and reports <Src href={S.faq} />. Innago says it is for residential and commercial landlords <Src href={S.faq} />.</li>
+  </ul>
+
+  <h2>What this costs on a $1,500 rent</h2>
+  <ul>
+    <li><strong>You absorb the ACH fee:</strong> $2 a month, or $24 a year per tenant who pays by ACH <Src href={S.faq} />.</li>
+    <li><strong>The tenant pays by card:</strong> 2.99% of $1,500 is $44.85 a payment, more than twenty times the $2 ACH fee <Src href={S.faq} />.</li>
+    <li><strong>Screening:</strong> the applicant pays $30 to $35 by default. Before passing it on, check <a href="/application-fee-caps-by-state/">application fee caps by state</a> and <a href="/screening-fee-refund-when-no-screening/">when a screening fee must be refunded</a>.</li>
+  </ul>
+
+  <h2>How it compares with other apps</h2>
+  <p>Per-payment fees, card rates and payout times for Innago, TurboTenant, RentRedi, Rentec Direct, Avail and DoorLoop are side by side on <a href="/rent-collection-app-fees/">rent collection app fees compared</a>. A paid platform with a published minimum is covered on <a href="/doorloop-pricing-for-small-landlords/">DoorLoop pricing for small landlords</a>. For screening only, see <a href="/tenant-screening-report-comparison/">tenant screening reports compared</a>.</p>
+
+  <h2>Provider link</h2>
+  <p class="meta">The Innago link is an affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  <ul>
+    <li><Aff id="innago" href="https://innago.com/best-rental-management-software-mbl/?utm_source=Manual&utm_medium=Affiliate+Program&utm_campaign=11111111&utm_id=screeningatlas" text="Innago" /></li>
+  </ul>
+  <p>More: <a href="/">All Screening Atlas guides</a></p>
+</Base>
