@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  casmoke: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=13113.7',
+  caco: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17926',
+  wasmoke: 'https://app.leg.wa.gov/RCW/default.aspx?cite=43.44.110',
+  waco: 'https://app.leg.wa.gov/RCW/default.aspx?cite=19.27.530',
+  or479: 'https://www.oregonlegislature.gov/bills_laws/ors/ors479.html',
+  or90: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  mnsmoke: 'https://www.revisor.mn.gov/statutes/cite/299F.362',
+  mnco: 'https://www.revisor.mn.gov/statutes/cite/299F.51',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1229/',
+};
+const updated = '2026-12-10';
+const title = 'Smoke and Carbon Monoxide Alarms in Rentals: Landlord vs Tenant Duties by State';
+const description = 'Who installs, tests and maintains smoke and carbon monoxide alarms in a rental, who replaces the batteries, what must be done before each new tenancy, and the fines, in California, Washington, Oregon, Minnesota and Virginia. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Alarms are a move-in item every landlord has to get right, and the split of duties is set by statute: the owner installs and checks at turnover, and in several states the tenant tests and changes batteries during the tenancy. This page covers five states. Placement and device standards come from each state's fire and building codes, which aren't reproduced here.</p>
+
+  <div class="note"><strong>The short version.</strong> In California, Washington, Oregon and Minnesota, the owner is responsible for working alarms when a new tenancy starts <Src href={S.casmoke} label="Cal. H&amp;S 13113.7(d)(2)(B)" /> <Src href={S.wasmoke} label="RCW 43.44.110(3)" /> <Src href={S.or479} label="ORS 479.270" /> <Src href={S.mnco} label="Minn. 299F.51 subd. 2" />. Virginia's landlord-tenant act requires the landlord to install a carbon monoxide alarm when the tenant asks in writing <Src href={S.va} label="Va. 55.1-1229(E)" />. Battery replacement during the tenancy falls to the tenant in Washington and Oregon <Src href={S.wasmoke} label="RCW 43.44.110(3)" /> <Src href={S.or479} label="ORS 479.275" />, while Minnesota makes the owner responsible for smoke alarm maintenance <Src href={S.mnsmoke} label="Minn. 299F.362 subd. 5" />.</div>
+
+  <h2>Smoke alarms</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Landlord's duty</th><th>Tenant's duty</th><th>Penalty</th></tr></thead>
+    <tbody>
+      <tr><td>California</td><td>Test and maintain alarms; make sure they work when a new tenancy starts; fix reported problems. Entry to install, test or repair needs reasonable written notice (24 hours presumed) except in emergencies <Src href={S.casmoke} label="H&amp;S 13113.7(d)(2)" /></td><td>Tell the owner or manager about an inoperable alarm. The owner isn't in violation for a deficiency nobody reported <Src href={S.casmoke} label="13113.7(d)(2)(B)" /></td><td>Infraction, up to $200 per offense <Src href={S.casmoke} label="13113.7(e)" /></td></tr>
+      <tr><td>Washington</td><td>Install smoke detection devices, and make sure they're operational before the unit is re-occupied after a vacancy <Src href={S.wasmoke} label="RCW 43.44.110(1),(3)" /></td><td>Maintain the device as the manufacturer specifies, including replacing batteries <Src href={S.wasmoke} label="43.44.110(3)" /></td><td>Fine up to $200 <Src href={S.wasmoke} label="43.44.110(5)(a)" /></td></tr>
+      <tr><td>Oregon</td><td>Supply, install and maintain the alarms, and give written testing instructions when the tenant moves in. The maintenance duty arises before each new tenancy and when the tenant reports a deficiency in writing (other than dead batteries) <Src href={S.or479} label="ORS 479.270(1),(2)" /></td><td>Test as the manufacturer recommends, at least every six months; report problems in writing; replace dead batteries <Src href={S.or479} label="ORS 479.275" /></td><td>A tenant may complain to the fire marshal if the owner hasn't fixed a reported problem within 10 days <Src href={S.or479} label="ORS 479.280(1)" /></td></tr>
+      <tr><td>Minnesota</td><td>Owner maintains smoke alarms where the occupant isn't the owner <Src href={S.mnsmoke} label="299F.362 subd. 5" /></td><td>Tell the owner within 24 hours of discovering a nonfunctioning alarm <Src href={S.mnsmoke} label="subd. 5a" /></td><td>Same penalties as the State Fire Code; a tenant who willfully disables an alarm, causing damage or injury, commits a misdemeanor <Src href={S.mnsmoke} label="subd. 6" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Carbon monoxide alarms</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>When required</th><th>Landlord's duty</th><th>Tenant's duty</th></tr></thead>
+    <tbody>
+      <tr><td>California</td><td>Existing units with a fossil-fuel heater or appliance, a fireplace, or an attached garage <Src href={S.caco} label="H&amp;S 17926(a)" /></td><td>Install an approved device, placed per building standards or the manufacturer's instructions. Fine up to $200 after a 30-day notice to correct <Src href={S.caco} label="17926(b),(c)" /></td><td>—</td></tr>
+      <tr><td>Washington</td><td>Residential occupancies under building code rules (owner-occupied single-family homes occupied before July 26, 2009 are exempt until sold) <Src href={S.waco} label="RCW 19.27.530(1),(2)" /></td><td>The state building code must require these buildings to be equipped with carbon monoxide alarms <Src href={S.waco} label="19.27.530(1)" /></td><td>Maintain the alarm, including batteries, as the manufacturer specifies <Src href={S.waco} label="19.27.530(4)" /></td></tr>
+      <tr><td>Oregon</td><td>Units with a carbon monoxide source, or connected by a door, ductwork or ventilation shaft to a room with one <Src href={S.or90} label="ORS 90.317(1)" /></td><td>A new tenancy may not start without working alarms; give testing instructions and working batteries at the start; repair or replace after written notice of a problem other than dead batteries <Src href={S.or90} label="ORS 90.316, 90.317(2),(3)" /></td><td>—</td></tr>
+      <tr><td>Minnesota</td><td>Every dwelling unit, within ten feet of each room used for sleeping <Src href={S.mnco} label="299F.51 subd. 1" /></td><td>Provide and install the alarms, and replace any that went missing or stopped working during a prior occupancy before the next one begins <Src href={S.mnco} label="subd. 2" /></td><td>Keep the device in good repair and replace one stolen, removed or made inoperable during the occupancy <Src href={S.mnco} label="subd. 3" /></td></tr>
+      <tr><td>Virginia</td><td>On the tenant's written request, under the landlord-tenant act <Src href={S.va} label="55.1-1229(E)" /></td><td>Install within 90 days; may charge a reasonable fee for equipment and labor <Src href={S.va} label="55.1-1229(E)" /></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute we reviewed doesn't assign that duty to the tenant.</p>
+
+  <h2>Tampering and removed batteries</h2>
+  <ul>
+    <li><strong>Oregon:</strong> no one may remove or tamper with a working smoke alarm, including removing working batteries <Src href={S.or479} label="ORS 479.300" />. A landlord may charge a fee of up to $250 for removing or tampering with a working smoke alarm, smoke detector or carbon monoxide alarm, unless the State Fire Marshal assesses a civil penalty for the same conduct <Src href={S.or90} label="ORS 90.302(2)(c)" />. Working alarms are a habitability requirement <Src href={S.or479} label="479.270(3)" /> <Src href={S.or90} label="90.317(4)" />.</li>
+    <li><strong>Minnesota:</strong> no one may remove the batteries from or disable a required carbon monoxide alarm. A first violation gets a safety warning; later violations are a petty misdemeanor <Src href={S.mnco} label="299F.51 subd. 4, 6" />.</li>
+  </ul>
+
+  <h2>Turnover checklist</h2>
+  <ol>
+    <li>Test every smoke and carbon monoxide alarm before the new tenant moves in, and replace missing or dead units.</li>
+    <li>In Oregon, give the tenant written testing instructions and working batteries at move-in <Src href={S.or479} label="ORS 479.270(1)" /> <Src href={S.or90} label="90.316(2),(3)" />.</li>
+    <li>Tell the tenant in writing who changes batteries and how to report a dead alarm.</li>
+    <li>Give proper notice before entering to service alarms; see <a href="/landlord-entry-for-repairs-inspections-emergencies/">entry for repairs and inspections</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/landlord-entry-for-repairs-inspections-emergencies/">Landlord entry for repairs, inspections and emergencies</a></li>
+    <li><a href="/required-lease-disclosures-by-state/">What a lease must disclose</a></li>
+    <li><a href="/move-in-condition-checklist-requirements-by-state/">Move-in condition checklists by state</a></li>
+    <li><a href="/tenant-repair-and-deduct-rules-by-state/">Repair and deduct rules by state</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
