@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  u3955: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title50/html/USCODE-2024-title50-chap50-subchapIII-sec3955.htm',
+  u3951: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title50/html/USCODE-2024-title50-chap50-subchapIII-sec3951.htm',
+  fr: 'https://www.federalregister.gov/documents/2026/03/10/2026-04689/notice-of-publication-of-housing-price-inflation-adjustment',
+  fl682: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.682.html',
+  fl683: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.683.html',
+  fl67: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.67.html',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1235/',
+};
+const updated = '2026-12-11';
+const title = 'Renting to Military Tenants: SCRA Lease Termination, Eviction Protection and State Rules';
+const description = 'When a servicemember can end a residential lease early under the Servicemembers Civil Relief Act, when the termination takes effect, what rent is still owed, the 2026 SCRA eviction rent threshold ($10,542.60 a month), and the extra rules in Florida (including 7-day application decisions) and Virginia. Linked to the U.S. Code, the Federal Register and state statutes.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A lease with a servicemember is a normal lease with a federal exit clause written in. The Servicemembers Civil Relief Act (SCRA) lets the tenant end it on orders, bars early-termination charges, and requires a court order before an eviction during military service. Some states add their own rules, and Florida puts a deadline on screening a servicemember's application.</p>
+
+  <div class="note"><strong>The short version.</strong> A servicemember who signs a lease and then gets permanent change of station orders, or deployment orders for 90 days or more, may end the lease with written notice and a copy of the orders <Src href={S.u3955} label="50 U.S.C. 3955(b)(1)(B),(c)(1)" />. On a monthly lease, the termination takes effect 30 days after the next rent due date following delivery of the notice <Src href={S.u3955} label="3955(d)(1)(A)" />. No early-termination charge may be imposed <Src href={S.u3955} label="3955(e)(1)" />. For 2026, evicting a servicemember or dependents from a home renting for up to $10,542.60 a month requires a court order <Src href={S.u3951} label="50 U.S.C. 3951(a)" /> <Src href={S.fr} label="Fed. Reg. 2026-04689" />.</div>
+
+  <h2>When a servicemember can end the lease (federal)</h2>
+  <ul>
+    <li><strong>Covered leases</strong> (residential and other premises): the tenant signed and then entered military service; or, while in service, signed and then received orders for a permanent change of station or a deployment of at least 90 days; or signed on such orders and then received a stop movement order of at least 30 days (or indefinite) that keeps them from occupying the home <Src href={S.u3955} label="3955(b)(1)" />. A permanent change of station includes separation or retirement <Src href={S.u3955} label="3955(i)(3)" />.</li>
+    <li><strong>Military orders</strong> means official orders or any notification, certification or verification from the servicemember's commanding officer <Src href={S.u3955} label="3955(i)(1)" />.</li>
+    <li><strong>Dependents:</strong> the servicemember's termination also ends any obligation a dependent has under the lease <Src href={S.u3955} label="3955(a)(2)" />. A spouse or dependent may end the lease within one year after the servicemember dies in military service <Src href={S.u3955} label="3955(a)(3)" />, and there's a similar right after a catastrophic injury or illness <Src href={S.u3955} label="3955(a)(4)" />.</li>
+  </ul>
+
+  <h2>Notice, effective date and money</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Question</th><th>Federal rule</th></tr></thead>
+    <tbody>
+      <tr><td>How notice is given</td><td>Written notice plus a copy of the orders, by hand, private carrier, mail with return receipt, or electronic means such as an email address the landlord designated or a tenant portal <Src href={S.u3955} label="3955(c)" /></td></tr>
+      <tr><td>When it takes effect (monthly rent)</td><td>30 days after the first date the next rent payment is due after the notice is delivered <Src href={S.u3955} label="3955(d)(1)(A)" /></td></tr>
+      <tr><td>When it takes effect (other leases)</td><td>The last day of the month after the month in which notice is delivered <Src href={S.u3955} label="3955(d)(1)(A)" /></td></tr>
+      <tr><td>Stop movement orders</td><td>When the notice requirements are met <Src href={S.u3955} label="3955(d)(1)(B)" /></td></tr>
+      <tr><td>Rent owed</td><td>Unpaid rent before the effective date, prorated. No early-termination charge, but the tenant still owes taxes, summonses and other lease obligations, including reasonable charges for excess wear <Src href={S.u3955} label="3955(e)(1)" /></td></tr>
+      <tr><td>Rent paid in advance</td><td>Refunded within 30 days of the effective date <Src href={S.u3955} label="3955(f)" /></td></tr>
+      <tr><td>Holding the deposit for future rent</td><td>Knowingly holding the servicemember's belongings or security deposit to cover rent for the period after termination is a misdemeanor <Src href={S.u3955} label="3955(h)" /></td></tr>
+      <tr><td>Landlord relief</td><td>The landlord may ask a court, before the termination date, to modify the relief as justice and equity require <Src href={S.u3955} label="3955(g)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Evicting a servicemember</h2>
+  <p>Except by court order, a landlord may not evict a servicemember or their dependents during military service from a residence whose monthly rent is at or below the SCRA threshold <Src href={S.u3951} label="3951(a)(1)" />. The threshold started at $2,400 and is adjusted for housing inflation each year <Src href={S.u3951} label="3951(a)(2)" />. For 2026 it is $10,542.60 a month, effective January 1, 2026 <Src href={S.fr} label="Fed. Reg. 2026-04689" />. If the servicemember's ability to pay is materially affected by military service, the court must, on request, stay the case for 90 days (or another period the court finds just) or adjust the lease obligation <Src href={S.u3951} label="3951(b)(1)" />. Knowingly taking part in an eviction that violates the rule is a federal misdemeanor <Src href={S.u3951} label="3951(c)" />. Lockouts are illegal for every tenant anyway; see <a href="/landlord-lockout-utility-shutoff-self-help-eviction/">self-help eviction penalties</a>.</p>
+
+  <h2>State rules on top of the SCRA</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Who can end the lease</th><th>Notice and money</th></tr></thead>
+    <tbody>
+      <tr><td>Florida</td><td>Servicemembers with permanent change of station orders to move 35 miles or more; early or involuntary discharge; release from active duty when the rental is 35 miles or more from the home of record; orders into government quarters; temporary duty or state active duty orders 35 miles or more away for more than 60 days; or changed orders before move-in <Src href={S.fl682} label="Fla. Stat. 83.682(1)" /></td><td>Written notice effective at least 30 days after the landlord receives it, with the orders or a commanding officer's signed verification. Rent is prorated to the effective date, with no other rent or damages for the early termination, and nothing at all if the termination is 14 or more days before move-in <Src href={S.fl682} label="83.682(1),(2),(4)" /></td></tr>
+      <tr><td>Virginia</td><td>Armed Forces members and full-time National Guard members with permanent change of station orders, temporary duty orders over three months, discharge or release, orders to government quarters, or a stop movement order of 30 days or more <Src href={S.va} label="Va. 55.1-1235(A)" /></td><td>Written notice effective no sooner than 30 days after the next rent due date; the orders or a commanding officer's letter before the termination date. No liquidated damages <Src href={S.va} label="55.1-1235(B),(C)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Screening a servicemember's application in Florida</h2>
+  <p>If you require a rental application, you must finish processing a servicemember's application within 7 days and tell them in writing whether it's approved or denied, with the reason for any denial. If you don't deny it in time, you must lease the unit to them, as long as they meet all other terms of the application and lease <Src href={S.fl683} label="Fla. Stat. 83.683(1)" />. Florida landlords also may not discriminate against a servicemember in offering a unit or in the lease terms <Src href={S.fl67} label="83.67(3)" />. For turnaround times by provider, see <a href="/how-long-tenant-screening-takes/">how long tenant screening takes</a>.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/domestic-violence-early-lease-termination-by-state/">Early lease termination for domestic violence victims</a></li>
+    <li><a href="/how-long-tenant-screening-takes/">How long tenant screening takes</a></li>
+    <li><a href="/adverse-action-notice-tenant-screening/">Adverse action notices</a></li>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Security deposit return deadlines</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
