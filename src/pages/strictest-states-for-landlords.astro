@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import feeCaps from '../data/fee-caps.json';
+const fee = (code) => feeCaps.reviewed.find((e) => e.code === code).url;
+const U = {
+  maLate: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+  me6028: 'https://legislature.maine.gov/statutes/14/title14sec6028.html',
+  ct830: 'https://www.cga.ct.gov/current/pub/chap_830.htm',
+  co173: 'https://leg.colorado.gov/sites/default/files/2021a_173_signed.pdf',
+  nyag: 'https://ag.ny.gov/sites/default/files/tenants_rights.pdf',
+  nyagGuide: 'https://ag.ny.gov/publications/residential-tenants-rights-guide',
+  nc: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-46.html',
+  de5501: 'https://delcode.delaware.gov/title25/c055/index.html',
+  dc: 'https://code.dccouncil.gov/us/dc/council/code/sections/42-3505.31',
+  wa170: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.170',
+  ors: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  mn177: 'https://www.revisor.mn.gov/statutes/cite/504B.177',
+  va1204: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1204/',
+  ca827: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827',
+  ca1947: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12',
+  wa140: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.140',
+  wa700: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.700',
+  de5107: 'https://delcode.delaware.gov/title25/c051/sc01/index.html',
+  me6015: 'https://legislature.maine.gov/statutes/14/title14sec6015-2.html',
+  maInt: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+  nyInt: 'https://www.nysenate.gov/legislation/laws/GOB/7-103',
+  mn178: 'https://www.revisor.mn.gov/statutes/cite/504B.178',
+  ca1950: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5',
+  hi: 'https://www.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0044.htm',
+  wa280: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280',
+  va1226: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1226/',
+  fl83_49: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.49.html',
+  az1321: 'https://www.azleg.gov/ars/33/01321.htm',
+  wi: 'https://docs.legis.wisconsin.gov/code/admin_code/atcp/090/134/06',
+  ca1954: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954',
+  wa150: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.150',
+  mn211: 'https://www.revisor.mn.gov/statutes/cite/504B.211',
+  az1343: 'https://www.azleg.gov/ars/33/01343.htm',
+  fl83_53: 'https://www.flsenate.gov/Laws/Statutes/2025/83.53',
+  va1229: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1229/',
+};
+const CHECKS = [
+  { id: 'A', short: 'Late-fee grace', long: 'The statute bars any late fee until rent is at least 5 days late', guide: '/late-fee-limits-by-state/' },
+  { id: 'B', short: '60+ day rent notice', long: 'At least 60 days of written notice is required for some rent increases', guide: '/rent-increase-notice-requirements-by-state/' },
+  { id: 'C', short: 'Rent-increase cap', long: 'A statewide cap on how much rent can rise in a year', guide: '/rent-increase-notice-requirements-by-state/' },
+  { id: 'D', short: 'Deposit interest', long: 'Landlords must pay tenants interest on security deposits (some states exempt small owners or small buildings)', guide: '/security-deposit-interest-by-state/' },
+  { id: 'E', short: 'Deposit cap', long: 'Security deposit capped at one month\u2019s rent', guide: '/prepaid-rent-limits-by-state/' },
+  { id: 'F', short: 'Return in 21 days', long: 'Deposit returned, or an itemized list of deductions sent, within 21 days or less', guide: '/security-deposit-return-deadlines-by-state/' },
+  { id: 'G', short: '24-hour showing notice', long: 'At least 24 hours\u2019 notice before the landlord shows the unit to prospective tenants', guide: '/landlord-entry-to-show-rental-notice-by-state/' },
+  { id: 'H', short: 'Application-fee limit', long: 'Application or screening fee is banned, or capped at a stated amount or formula', guide: '/application-fee-caps-by-state/' },
+];
+// v: 'Y' meets the check, 'N' reviewed and the source we reviewed does not set that rule or sets a looser one, '-' not reviewed in our guides.
+const DATA = [
+  { st: 'California', c: {
+    B: ['Y', '90 days if an increase is more than 10%; 30 days otherwise', U.ca827, 'Civ. 827(b)'],
+    C: ['Y', '5% plus local cost-of-living change, or 10%, whichever is lower, over 12 months', U.ca1947, 'Civ. 1947.12'],
+    E: ['Y', 'One month\u2019s rent beyond the first month (two months for some small landlords)', U.ca1950, 'Civ. 1950.5'],
+    F: ['Y', 'Itemized statement within 21 days after move-out', U.ca1950, 'Civ. 1950.5(h)'],
+    G: ['Y', '24 hours is presumed reasonable notice', U.ca1954, 'Civ. 1954'],
+    H: ['Y', 'Actual cost, no more than $30 per applicant (adjusted for inflation)', fee('CA'), 'Civ. 1950.6'] } },
+  { st: 'New York', c: {
+    A: ['Y', 'Rent is late only if received more than 5 days after it is due', U.nyagGuide, 'NY AG guide'],
+    B: ['Y', '60 days after one to two years, 90 days after two years, for increases over 5% in non-regulated units', U.nyag, 'NY AG guide'],
+    C: ['N', 'The sources we reviewed set no statewide cap (rent-regulated units have their own rules)', U.nyag, 'NY AG guide'],
+    D: ['Y', 'Bank interest passes through, less a 1% fee; buildings of six or more units use an interest-bearing account', U.nyInt, 'GOL 7-103'],
+    E: ['Y', 'Deposit limited to one month\u2019s rent', U.nyag, 'NY AG guide'],
+    F: ['Y', '14 days, for units that are not rent-stabilized or rent-controlled', U.nyag, 'NY AG guide'],
+    H: ['Y', 'Background and credit check fees combined: the lesser of actual cost or $20', fee('NY'), 'RPL 238-a'] } },
+  { st: 'Massachusetts', c: {
+    A: ['Y', 'No late penalty until rent is 30 days late', U.maLate, 'c.186 s.15B(1)(c)'],
+    D: ['Y', '5% a year, or less if the bank paid less', U.maInt, 'c.186 s.15B(3)(b)'],
+    E: ['Y', 'Security deposit equal to the first month\u2019s rent', U.maLate, 'c.186 s.15B(1)(b)'],
+    F: ['N', '30 days', U.maLate, 'c.186 s.15B(4)'],
+    G: ['N', 'The statute lets a lease allow entry to show the unit but sets no notice period', U.maLate, 'c.186 s.15B(1)(a)'],
+    H: ['Y', 'Only the first month, last month, one month\u2019s deposit and a lock and key may be collected; an application fee is not on the list', fee('MA'), 'c.186 s.15B(1)(b)'] } },
+  { st: 'Washington', c: {
+    A: ['Y', 'No late fee for rent paid within 5 days of the due date', U.wa170, 'RCW 59.18.170'],
+    B: ['Y', '90 days\u2019 written notice', U.wa140, 'RCW 59.18.140'],
+    C: ['Y', 'The lesser of 7% plus inflation or 10% in 12 months', U.wa700, 'RCW 59.18.700'],
+    F: ['N', '30 days', U.wa280, 'RCW 59.18.280'],
+    G: ['Y', 'At least one day\u2019s notice to show the unit', U.wa150, 'RCW 59.18.150'],
+    H: ['N', 'Screening costs only, no dollar cap', fee('WA'), 'RCW 59.18.257'] } },
+  { st: 'Oregon', c: {
+    A: ['N', 'A late fee is allowed if rent isn\u2019t received by the 4th day', U.ors, 'ORS 90.260'],
+    B: ['Y', '90 days\u2019 written notice, and no increase in the first year', U.ors, 'ORS 90.323'],
+    C: ['Y', 'The lesser of 10% or 7% plus inflation', U.ors, 'ORS 90.324'],
+    F: ['N', 'Written accounting within 31 days', U.ors, 'ORS 90.300(12)'],
+    G: ['Y', 'At least 24 hours\u2019 actual notice', U.ors, 'ORS 90.322'],
+    H: ['N', 'Average actual screening cost, no dollar cap', fee('OR'), 'ORS 90.295'] } },
+  { st: 'Minnesota', c: {
+    A: ['N', 'The statute cited sets no grace period; the fee is capped at 8% of the overdue rent', U.mn177, 'Minn. 504B.177'],
+    D: ['Y', '1% a year, simple interest', U.mn178, 'Minn. 504B.178'],
+    F: ['Y', 'Three weeks', U.mn178, 'Minn. 504B.178 subd. 3'],
+    G: ['Y', 'Good-faith effort to give at least 24 hours\u2019 notice', U.mn211, 'Minn. 504B.211'],
+    H: ['N', 'No dollar cap in the section we reviewed', fee('MN'), 'Minn. 504B.173'] } },
+  { st: 'Maine', c: {
+    A: ['Y', 'Rent is late only if unpaid 15 days after the due date; fee capped at 4%', U.me6028, '14 M.R.S. 6028'],
+    B: ['Y', '75 days for an increase of 10% or more in 12 months (45 days otherwise)', U.me6015, '14 M.R.S. 6015'],
+    C: ['N', 'The statute we reviewed sets no cap', U.me6015, '14 M.R.S. 6015'],
+    H: ['Y', 'No application fee; only the actual cost of one screening', fee('ME'), '14 M.R.S. 6030-H'] } },
+  { st: 'Delaware', c: {
+    A: ['Y', 'No late fee within 5 days of the due date; fee capped at 5%', U.de5501, '25 Del. C. 5501(d)'],
+    B: ['Y', '60 days\u2019 written notice before the lease expires when renewing with a rent change', U.de5107, '25 Del. C. 5107(a)'],
+    C: ['N', 'The statute we reviewed sets no cap', U.de5107, '25 Del. C. 5107'],
+    H: ['Y', 'The greater of 10% of monthly rent or $50', fee('DE'), '25 Del. C. 5514(d)'] } },
+  { st: 'Virginia', c: {
+    A: ['N', 'The statute cited sets no grace period; the fee is capped at the lesser of 10% of rent or 10% of the balance', U.va1204, 'Va. 55.1-1204(E)'],
+    F: ['N', '45 days', U.va1226, 'Va. 55.1-1226(A)'],
+    G: ['N', 'Notice of intent to enter is required but the statute sets no minimum', U.va1229, 'Va. 55.1-1229(A)(4)'],
+    H: ['Y', '$50 plus the landlord\u2019s actual out-of-pocket screening costs', fee('VA'), 'Va. 55.1-1203(C)'] } },
+];
+const count = (d) => { const v = Object.values(d.c); return { met: v.filter((x) => x[0] === 'Y').length, rev: v.length }; };
+const ranked = DATA.map((d) => ({ ...d, ...count(d) })).sort((a, b) => b.met - a.met || a.rev - b.rev || a.st.localeCompare(b.st));
+let place = 0; let lastMet = null; let seen = 0;
+const rows = ranked.map((d) => { seen += 1; if (d.met !== lastMet) { place = seen; lastMet = d.met; } const tied = ranked.filter((x) => x.met === d.met).length > 1; return { ...d, place: (tied ? 'T-' : '') + place }; });
+const mark = (x) => (x ? (x[0] === 'Y' ? '\u2713' : '\u2717') : '\u2014');
+const title = 'Strictest States for Landlords: A Scorecard of 8 Documented Rules';
+const description = 'Nine states ranked by how many of eight landlord limits our state guides document, such as late-fee grace periods, rent-increase caps, deposit interest, deposit return deadlines and showing notice. California and New York meet six checks each. Method and a statute link for every cell.';
+const updated = '2026-12-11';
+const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: updated, datePublished: updated };
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Which states put the most limits on landlords? There is no official ranking, so we built a simple one from the rules our state-by-state guides already document, and we show every cell, its source and the method so you can check it or rebuild it.</p>
+
+  <div class="note"><strong>The short version.</strong> Of the nine states our guides cover on at least four of the eight checks below, California meets all six checks we reviewed for it and New York meets six of seven. Massachusetts and Washington each meet four of six. Maine, Delaware, Oregon and Minnesota each meet three. Virginia meets one of four. This is a count of documented rules, not a verdict on any state, and it leaves out states we haven't reviewed yet.</div>
+
+  <h2>The scorecard</h2>
+  <p>A check mark means the state meets the check. An X means we reviewed the state's rule and it is looser than the check, or the source we reviewed sets no such rule. A dash means our guides don't cover that check for that state yet, so it doesn't count for or against it.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Rank</th><th>State</th>{CHECKS.map((c) => <th title={c.long}>{c.id}</th>)}<th>Checks met</th></tr></thead>
+    <tbody>
+      {rows.map((d) => (
+        <tr><td>{d.place}</td><td><strong>{d.st}</strong></td>{CHECKS.map((c) => <td>{mark(d.c[c.id])}</td>)}<td>{d.met} of {d.rev}</td></tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p><strong>The eight checks:</strong></p>
+  <ul>
+    {CHECKS.map((c) => <li><strong>{c.id}. {c.short}.</strong> {c.long}. Details in our <a href={c.guide}>guide</a>.</li>)}
+  </ul>
+
+  <h2>Method</h2>
+  <ol>
+    <li><strong>Choose the checks.</strong> We took the eight landlord limits that our state-by-state guides document in a comparable way: late-fee grace periods, rent-increase notice and caps, deposit interest, deposit caps, deposit return deadlines, notice to show a unit, and application fees. The thresholds (5 days, 60 days, 21 days, 24 hours, one month) are round numbers we set before scoring.</li>
+    <li><strong>Fill each cell from the guide.</strong> Every cell comes from a statute or an official state guide that the linked Screening Atlas page already quotes. Where a guide shows a dash because the statute we reviewed sets no such rule, we score it as not meeting the check.</li>
+    <li><strong>Only rank states with enough data.</strong> A state needs at least four of the eight checks reviewed to be ranked. Connecticut, Maryland and every state with fewer reviewed checks are left out of the ranking (see below).</li>
+    <li><strong>Count and rank.</strong> The score is the number of checks met. States with the same number share a rank, listed with the fewer-checks-reviewed state first. We don't weight the checks, because there's no neutral way to say a deposit cap matters more than a showing notice.</li>
+  </ol>
+
+  <h2>What the scorecard is not</h2>
+  <ul>
+    <li><strong>Not all 50 states.</strong> Our guides cover some states in depth and others not at all, so a state missing here may well be strict too.</li>
+    <li><strong>Not a measure of local law.</strong> City rules, rent control, just-cause eviction laws and rent-stabilized housing are mostly outside what we've reviewed. A dash or an X can mean "not covered here," not "no rule exists."</li>
+    <li><strong>Not legal advice.</strong> Statutes change. Follow the source link on each cell and read the current text before you rely on it.</li>
+    <li><strong>Sensitive to the checks we chose.</strong> A different set of rules would move states up or down.</li>
+  </ul>
+
+  <h2>Cell by cell, with sources</h2>
+  {rows.map((d) => (
+    <div>
+      <h3>{d.st}: {d.met} of {d.rev} checks met</h3>
+      <ul>
+        {CHECKS.filter((c) => d.c[c.id]).map((c) => (
+          <li><strong>{c.id}. {c.short}: {d.c[c.id][0] === 'Y' ? 'meets' : 'does not meet'}.</strong> {d.c[c.id][1]}. <Src href={d.c[c.id][2]} label={d.c[c.id][3]} /></li>
+        ))}
+      </ul>
+    </div>
+  ))}
+
+  <h2>States with some data but not enough to rank</h2>
+  <ul>
+    <li><strong>Connecticut</strong> (3 checks reviewed): meets A (9-day grace period before a late fee <Src href={U.ct830} label="C.G.S. 47a-15a" />), D (deposit interest, 0.49% for 2026 <Src href="https://portal.ct.gov/dob/rental-security-deposits/rental-security-deposits/deposit-index-and-interest-rates" label="CT Dept. of Banking" />) and H (no application processing fee <Src href={fee('CT')} label="C.G.S. 47a-4d" />).</li>
+    <li><strong>Maryland</strong> (3 checks reviewed): meets D (deposit interest at the 1-year Treasury rate or 1.5%, whichever is greater <Src href="https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-203&enactments=false" label="Real Prop. 8-203" />) but not A (no grace period in the statute cited <Src href="https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-208&enactments=false" label="Real Prop. 8-208" />) or H (no flat cap <Src href={fee('MD')} label="Real Prop. 8-213" />).</li>
+    <li><strong>One or two checks reviewed:</strong> Arizona, Colorado, the District of Columbia, Florida, Hawaii, Illinois, Iowa, Michigan, Nevada, New Hampshire, North Carolina, Ohio, Rhode Island, Vermont and Wisconsin each show up in only one or two of the eight checks. See the linked guides for their rules.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/late-fee-limits-by-state/">Late fees on rent by state</a></li>
+    <li><a href="/rent-increase-notice-requirements-by-state/">Rent increase notice periods by state</a></li>
+    <li><a href="/security-deposit-interest-by-state/">Interest on security deposits by state</a></li>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Security deposit return deadlines</a></li>
+    <li><a href="/landlord-entry-to-show-rental-notice-by-state/">Notice to show a rental unit</a></li>
+    <li><a href="/prepaid-rent-limits-by-state/">Prepaid rent limits by state</a></li>
+    <li><a href="/application-fee-caps-by-state/">Application fee caps by state</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+  <p>Data compiled from our guides on December 11, 2026. The underlying pages were last checked between November 18 and December 10, 2026. You're welcome to cite or reuse the scorecard with a link back to this page. Screening Atlas is published by Atlas Guides; see how we handle <a href="/affiliate-disclosure/">affiliate links</a>.</p>
+</Base>
