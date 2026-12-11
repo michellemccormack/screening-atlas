@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
 const S = {
   ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942',
   ca5: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.5',
@@ -15,7 +16,7 @@ const S = {
   ma: 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section127L',
   va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1244.1/',
 };
-const updated = '2026-12-09';
+const updated = '2026-12-11';
 const title = 'Repair and Deduct: When a Tenant Can Fix It and Take It Out of Rent';
 const description = 'The notice a tenant must give, how long the landlord has to start the repair, and the dollar cap on what the tenant can deduct from rent, quoted from the repair-and-deduct statutes of 10 states: California, Washington, Oregon, Arizona, Nevada, Maine, Delaware, Hawaii, Massachusetts and Virginia.';
 const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
@@ -76,6 +77,9 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li>If you need to enter, give the notice your state requires; see <a href="/landlord-entry-to-show-rental-notice-by-state/">landlord entry notice by state</a>.</li>
     <li>If a tenant deducts anyway, compare the deduction to the state cap and ask for the receipts or statement the statute requires.</li>
   </ul>
+
+  <p>Want a written record of each repair request? <Aff id="homeme" href="https://www.home.me/r/screeningatlas" text="home.me" /> is maintenance software for landlords with 1 to 10 rentals. A tenant reports a problem, home.me asks the tenant a few questions to narrow down the likely cause, shows the clause in your lease that says who pays, gets quotes from your own contractor or local pros, and books the visit after you approve the price <Src href="https://www.home.me/" />. Plans are $14.99 a month for 1 rental (Starter), $34.99 for up to 3 (Growth) and $74.99 for up to 10 (Portfolio), and every repair you approve is paid to the contractor separately <Src href="https://www.home.me/" />. Check its own site for current features and pricing.</p>
+  <p class="meta">The home.me link is an affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
 
   <h2>Related</h2>
   <ul>

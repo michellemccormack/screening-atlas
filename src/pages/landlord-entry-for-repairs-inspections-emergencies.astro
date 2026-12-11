@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
 const S = {
   ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954',
   wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.150',
@@ -11,7 +12,7 @@ const S = {
   va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1229/',
   ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
 };
-const updated = '2026-12-10';
+const updated = '2026-12-11';
 const title = 'Landlord Entry for Repairs, Inspections and Emergencies: Notice Rules by State';
 const description = 'How much notice a landlord must give to enter an occupied rental for repairs, routine maintenance or an inspection, when no notice is needed (emergencies, tenant repair requests), allowed hours and penalties, in California, Washington, Oregon, Arizona, Florida, Minnesota, Virginia and Massachusetts. Linked to each statute.';
 const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
@@ -67,6 +68,9 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li>Stay inside the allowed hours: 7:30 a.m. to 8 p.m. for repairs in Florida, 8 a.m. to 8 p.m. in Minnesota, normal business hours in California.</li>
     <li>If you entered in an emergency while the tenant was out, leave or send the required written notice (Oregon within 24 hours; Minnesota a written disclosure in the unit).</li>
   </ol>
+
+  <p>Coordinating repair visits? <Aff id="homeme" href="https://www.home.me/r/screeningatlas" text="home.me" /> is maintenance software for landlords with 1 to 10 rentals. A tenant reports a problem, home.me asks the tenant a few questions to narrow down the likely cause, shows the clause in your lease that says who pays, gets quotes from your own contractor or local pros, and books the visit after you approve the price <Src href="https://www.home.me/" />. Plans are $14.99 a month for 1 rental (Starter), $34.99 for up to 3 (Growth) and $74.99 for up to 10 (Portfolio), and every repair you approve is paid to the contractor separately <Src href="https://www.home.me/" />. Check its own site for current features and pricing.</p>
+  <p class="meta">The home.me link is an affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
 
   <h2>Related</h2>
   <ul>
