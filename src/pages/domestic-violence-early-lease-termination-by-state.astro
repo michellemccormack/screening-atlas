@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.575',
+  or90: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.206',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1236/',
+  az: 'https://www.azleg.gov/ars/33/01318.htm',
+};
+const updated = '2026-12-11';
+const title = 'Early Lease Termination for Domestic Violence Victims: Notice, Documents and Rent Owed by State';
+const description = 'When a tenant who is a victim of domestic violence, sexual assault or stalking can end a lease early, what notice and documents the landlord can require, what rent is still owed, what happens to co-tenants, and confidentiality rules, in Washington, Oregon, Minnesota, Virginia and Arizona. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Many states let a tenant who is a victim of domestic violence, sexual assault or stalking end a lease early without an early-termination fee. For a landlord the practical questions are which documents you can ask for, how much notice you get, what rent is still owed, whether co-tenants stay bound, and what you're barred from disclosing. This page covers five states.</p>
+
+  <div class="note"><strong>The short version.</strong> The tenant gives written notice with a qualifying document: usually a protective order, a police or court record, or a signed statement from a qualified third party such as an advocate or health professional <Src href={S.wa} label="RCW 59.18.575(1)" /> <Src href={S.or90} label="ORS 90.453(1)(c)" /> <Src href={S.mn} label="Minn. 504B.206" />. Notice periods run from 14 days (Oregon) to 28 days (Virginia) <Src href={S.or90} label="ORS 90.453(2)(a)" /> <Src href={S.va} label="Va. 55.1-1236(B)" />. Oregon and Minnesota restrict what the landlord may disclose about the tenant <Src href={S.or90} label="ORS 90.453(6)" /> <Src href={S.mn} label="504B.206 subd. 2" />.</div>
+
+  <h2>Requirements by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Who qualifies and documents</th><th>Notice and timing</th><th>Rent and deposit</th></tr></thead>
+    <tbody>
+      <tr><td>Washington</td><td>Tenant or household member who was a victim of domestic violence, sexual assault, unlawful harassment or stalking and has a protection order, or a signed written record of a report to a qualified third party <Src href={S.wa} label="RCW 59.18.575(1)(a)" /></td><td>Written notice to the landlord; the request to end the lease must come within 90 days of the act or event behind the order or report <Src href={S.wa} label="59.18.575(1)(b)" /></td><td>Rent is generally owed for the month in which the tenant ends the lease, and nothing after that month <Src href={S.wa} label="59.18.575(2)(a)" />. Full deposit back despite any early-termination forfeiture clause, subject to the normal deduction rules <Src href={S.wa} label="59.18.575(2)(b)(i)" /></td></tr>
+      <tr><td>Oregon</td><td>Victim of domestic violence, sexual assault, bias crime or stalking, with a valid protective order, a police report, a conviction, or a statement signed by the tenant and a qualified third party in the statutory form <Src href={S.or90} label="ORS 90.453(1)(c),(3)" /></td><td>At least 14 days' written notice giving the release date and naming any immediate family members to be released. The tenant must be protected by an order, or the abuse must have happened within the 90 days before the notice <Src href={S.or90} label="90.453(2)" /></td><td>No liability for rent or damage after the release date, and no fee charged solely for ending the agreement <Src href={S.or90} label="90.453(4)" /></td></tr>
+      <tr><td>Minnesota</td><td>Tenant or authorized occupant who fears imminent violence after domestic abuse, criminal sexual conduct, sexual extortion or harassment, with a qualifying document: protection order, no-contact order, a signed court or law enforcement writing, or a qualified third party statement in the statutory form <Src href={S.mn} label="504B.206 subd. 1(a)" /> <Src href={S.mn} label="subd. 6" /></td><td>Signed, dated advance written notice stating the fear of imminent violence, the need to end the tenancy and the termination date, with instructions for any remaining belongings <Src href={S.mn} label="subd. 1(b),(c)" /></td><td>A sole tenant owes rent for the full month in which the tenancy ends and gives up claims to the security deposit, but owes no rent for the rest of the term <Src href={S.mn} label="subd. 3(a)" /></td></tr>
+      <tr><td>Virginia</td><td>Victim of family abuse, sexual abuse or criminal sexual assault, stalking or trafficking, with a protective order obtained during the lease, or a conviction, warrant, summons, information or indictment <Src href={S.va} label="Va. 55.1-1236(A)" /></td><td>Written notice effective 28 days after service, with a copy of the order or court document <Src href={S.va} label="55.1-1236(B)" /></td><td>Rent is due as usual through the effective date. No liquidated damages <Src href={S.va} label="55.1-1236(C),(D)" /></td></tr>
+      <tr><td>Arizona</td><td>Victim of domestic violence, or of sexual assault in the dwelling, with a copy of a protective order or a written law enforcement report <Src href={S.az} label="A.R.S. 33-1318(A)" /></td><td>Written notice requesting release with a mutually agreed release date within the next 30 days. The events must have happened within the 30 days before the notice, unless the landlord waives this <Src href={S.az} label="33-1318(A),(C)" /></td><td>Rent owed through the termination date plus earlier obligations; no early-termination penalties or fees. The deposit can't be kept because of the early termination, but can still cover damages <Src href={S.az} label="33-1318(A),(D)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Co-tenants on the same lease</h2>
+  <ul>
+    <li><strong>Washington:</strong> other tenants on the lease stay bound, except household members who are also victims <Src href={S.wa} label="RCW 59.18.575(2)(c)" />.</li>
+    <li><strong>Oregon:</strong> other tenants remain subject to the rental agreement, and the tenancy continues for them <Src href={S.or90} label="ORS 90.453(5), 90.456" />. A victim can also ask for the locks to be changed. If the perpetrator lives in the same unit, the tenant must first give the landlord a copy of a court order requiring the perpetrator to move out <Src href={S.or90} label="ORS 90.459" />.</li>
+    <li><strong>Minnesota:</strong> when one of several tenants ends the lease, the lease for all remaining tenants ends at the later of the end of that month or rent period. All tenants owe that month's rent, and any of them may reapply for a new lease <Src href={S.mn} label="504B.206 subd. 3(b)" />.</li>
+    <li><strong>Virginia:</strong> co-tenants remain responsible for rent for the rest of the term. If the perpetrator is the only tenant left, the landlord may terminate and seek actual damages from the perpetrator <Src href={S.va} label="Va. 55.1-1236(E)" />.</li>
+  </ul>
+
+  <h2>Confidentiality</h2>
+  <ul>
+    <li><strong>Oregon:</strong> information the tenant provides can't be disclosed to a third party unless the tenant consents in writing, it's needed in an eviction case, it goes to a qualified third party, or the law requires it <Src href={S.or90} label="ORS 90.453(6)" />.</li>
+    <li><strong>Minnesota:</strong> the landlord may not disclose the notice contents, the qualifying document, the tenant's new address or the tenant's status as a victim, or enter them in any shared database. The penalty is $2,000 in statutory damages plus attorney fees <Src href={S.mn} label="504B.206 subd. 2" />. The landlord may ask for the perpetrator's name to protect other tenants, but the tenant may decline, and disclosure can't be a condition of ending the lease <Src href={S.mn} label="subd. 1(d)" />.</li>
+    <li><strong>Arizona:</strong> the landlord may ask in writing for the name and address of the person named in the protective order or report, if the victim knows it <Src href={S.az} label="A.R.S. 33-1318(B)" />.</li>
+  </ul>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Check that the notice comes with one of the documents your state's statute lists. Don't ask for more than the statute requires.</li>
+    <li>Work out the end date and the last rent owed under your state's rule.</li>
+    <li>Don't charge an early-termination fee or liquidated damages.</li>
+    <li>Keep the documents confidential and out of any screening or tenant database.</li>
+    <li>Handle the deposit under the normal deadlines: <a href="/security-deposit-return-deadlines-by-state/">deposit return deadlines</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/renting-to-military-tenants-scra-lease-termination/">Military tenants: SCRA lease termination</a></li>
+    <li><a href="/roommates-one-security-deposit-refund/">Roommates and one deposit</a></li>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Security deposit return deadlines</a></li>
+    <li><a href="/lease-ends-month-to-month-holdover-rent/">When the lease ends</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

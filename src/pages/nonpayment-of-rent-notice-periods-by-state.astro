@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=1161',
+  cacourts: 'https://selfhelp.courts.ca.gov/eviction-landlord/notice-types',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.12.030',
+  or90: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.321',
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.56.html',
+  az: 'https://www.azleg.gov/ars/33/01368.htm',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1245/',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section11',
+};
+const updated = '2026-12-11';
+const title = 'Pay-or-Quit Notices for Unpaid Rent: Notice Periods and Required Contents by State';
+const description = 'How many days a tenant gets to pay overdue rent before a landlord can file for eviction, when the notice can be served, and what it must say, in California, Washington, Oregon, Minnesota, Florida, Arizona, Virginia and Massachusetts. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Before an eviction for unpaid rent, almost every state requires a written notice that gives the tenant a last chance to pay. The period runs from 3 days to 14 days, some states don't count weekends, and a notice that's served too early or leaves out required wording can get the case dismissed. This page covers eight states.</p>
+
+  <div class="note"><strong>The short version.</strong> Washington, Minnesota, Virginia and Massachusetts give 14 days <Src href={S.wa} label="RCW 59.12.030(3)" /> <Src href={S.mn} label="Minn. 504B.321 subd. 1a" /> <Src href={S.va} label="Va. 55.1-1245(F)" /> <Src href={S.ma} label="M.G.L. c.186 s.11" />. Oregon gives 10 or 13 days on a monthly tenancy, depending on when the notice is served <Src href={S.or90} label="ORS 90.394(2)" />. Arizona gives 5 days <Src href={S.az} label="A.R.S. 33-1368(B)" />. California and Florida give 3 days, not counting Saturdays, Sundays and court holidays <Src href={S.cacourts} label="CA Courts" /> <Src href={S.fl} label="Fla. Stat. 83.56(3)" />. Late fees are a separate question; see <a href="/late-fee-limits-by-state/">late fee limits by state</a>.</div>
+
+  <h2>Notice periods by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Period to pay</th><th>Earliest service and counting</th><th>Must include</th></tr></thead>
+    <tbody>
+      <tr><td>California</td><td>3 days <Src href={S.ca} label="CCP 1161(2)" /></td><td>Weekends and court holidays don't count <Src href={S.cacourts} label="CA Courts" />. The notice may be served any time within one year after the rent comes due <Src href={S.ca} label="CCP 1161(2)" /></td><td>The amount due; the name, phone number and address of the person to pay, and the days and hours they're available if payment can be made in person (or bank account or electronic payment details) <Src href={S.ca} label="CCP 1161(2)" />. Rent only: no late fees, utilities or damages <Src href={S.cacourts} label="CA Courts" /></td></tr>
+      <tr><td>Washington</td><td>14 days for residential tenancies under chapter 59.18 RCW <Src href={S.wa} label="RCW 59.12.030(3)" /></td><td>Any time after the rent becomes due <Src href={S.wa} label="59.12.030(3)" /></td><td>A written demand to pay the rent or surrender the premises <Src href={S.wa} label="59.12.030(3)" /></td></tr>
+      <tr><td>Oregon</td><td>72 hours (week-to-week); 10 days or 13 days (all other tenancies) <Src href={S.or90} label="ORS 90.394(1),(2)" /></td><td>Week-to-week: no sooner than the 5th day of the rental period. Others: the 10-day notice no sooner than the 8th day, the 13-day notice no sooner than the 5th day (the day rent is due counts as day one) <Src href={S.or90} label="90.394(1),(2)" /></td><td>The amount to pay and the date and time by which to pay it <Src href={S.or90} label="90.394(3)" />, plus a copy of the Judicial Department's rental-assistance notice <Src href={S.or90} label="ORS 90.395(2)" /></td></tr>
+      <tr><td>Minnesota</td><td>14 days, or longer if a local rule requires it <Src href={S.mn} label="504B.321 subd. 1a(c)" /></td><td>Delivered personally or by first-class mail to the rental address <Src href={S.mn} label="subd. 1a(b)" /></td><td>The total due, an itemized split of rent, late fees and other charges, who receives payment, and three statutory statements on legal help, rental assistance and the 14-day deadline <Src href={S.mn} label="subd. 1a(a)" />. Without it the court must dismiss the case <Src href={S.mn} label="subd. 1(d)" /></td></tr>
+      <tr><td>Florida</td><td>3 days <Src href={S.fl} label="Fla. Stat. 83.56(3)" /></td><td>Excludes Saturday, Sunday and court-observed holidays <Src href={S.fl} label="83.56(3)" /></td><td>A statement in substantially the form set out in the statute, with the amount owed and the deadline <Src href={S.fl} label="83.56(3)" />. Delivery by mail, hand delivery, email under s. 83.505 or, if the tenant is absent, leaving a copy at the residence; the requirement can't be waived in the lease <Src href={S.fl} label="83.56(4)" /></td></tr>
+      <tr><td>Arizona</td><td>5 days <Src href={S.az} label="A.R.S. 33-1368(B)" /></td><td>—</td><td>Notice of nonpayment and of the landlord's intent to terminate if rent isn't paid in that time. Before the case is filed, paying past-due rent and a reasonable late fee from a written lease reinstates the lease <Src href={S.az} label="33-1368(B)" /></td></tr>
+      <tr><td>Virginia</td><td>14 days <Src href={S.va} label="Va. 55.1-1245(F)" /></td><td>—</td><td>Notice of nonpayment and of the landlord's intent to terminate if rent isn't paid within 14 days. For a bounced check or rejected transfer, the notice may require payment by cash, cashier's check, certified check or completed electronic transfer <Src href={S.va} label="55.1-1245(F)" /></td></tr>
+      <tr><td>Massachusetts</td><td>14 days' notice to quit (written lease) <Src href={S.ma} label="M.G.L. c.186 s.11" /></td><td>—</td><td>Written notice to quit. The tenant can still cure by paying all rent due, with interest and costs, on or before the day the answer is due in the eviction case <Src href={S.ma} label="c.186 s.11" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute we reviewed doesn't set a separate earliest-service rule.</p>
+
+  <h2>Before you serve</h2>
+  <ol>
+    <li>Confirm the rent is actually late under the lease, including any grace period. See <a href="/late-fee-limits-by-state/">late fee limits and grace periods</a>.</li>
+    <li>Use your state's wording. Minnesota, Florida and Oregon prescribe content or forms in the statute <Src href={S.mn} label="Minn. 504B.321 subd. 1a" /> <Src href={S.fl} label="Fla. 83.56(3)" /> <Src href={S.or90} label="ORS 90.394(3), 90.395" />.</li>
+    <li>In California, put only rent in the notice, not late fees or utilities <Src href={S.cacourts} label="CA Courts" />.</li>
+    <li>Count the days correctly and don't file until the period has fully run.</li>
+    <li>Don't lock the tenant out or cut utilities while you wait. That's a separate violation with its own penalties; see <a href="/landlord-lockout-utility-shutoff-self-help-eviction/">self-help eviction penalties</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/landlord-lockout-utility-shutoff-self-help-eviction/">Lockouts and utility shutoffs: self-help eviction penalties</a></li>
+    <li><a href="/late-fee-limits-by-state/">Late fees on rent by state</a></li>
+    <li><a href="/reporting-unpaid-rent-to-credit-bureaus/">Reporting unpaid rent to credit bureaus</a></li>
+    <li><a href="/sealed-eviction-records-what-landlords-can-use/">Sealed eviction records</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

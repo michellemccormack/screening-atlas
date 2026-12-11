@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  nyc: 'https://www.nyc.gov/site/hpd/services-and-information/heat-and-hot-water-information.page',
+  chi: 'https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2676208',
+  ma: 'https://search.boston.gov/sites/default/files/file/2023/12/2023%20San%20Code.pdf',
+  madph: 'https://www.mass.gov/doc/guidance-on-housing-code-temperature-requirements-0/download',
+  phl: 'https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-271944',
+  phlli: 'https://www.phila.gov/2026-12-04-its-heat-season-philly/',
+  or90: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.070',
+};
+const updated = '2026-12-11';
+const title = 'Minimum Heat Requirements for Rentals: Temperatures, Hours and Heat Season Dates';
+const description = 'The minimum indoor temperatures, day and night hours and heat season dates landlords must meet in New York City, Chicago, Massachusetts and Philadelphia, the fines in NYC, and how no-heat repair deadlines work in states without a temperature rule. Linked to each code section.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">"How warm does my landlord have to keep it?" has a number only where a housing code sets one. Big-city and state sanitary codes set day and night minimums and a heat season. Many state landlord-tenant acts only require working heating facilities and a fast repair. This page covers four codes with numbers and two states without.</p>
+
+  <div class="note"><strong>The short version.</strong> The common daytime minimum is 68°F. Night minimums are 62°F in New York City, 64°F in Massachusetts and 66°F in Chicago <Src href={S.nyc} label="NYC HPD" /> <Src href={S.ma} label="105 CMR 410.180(A)" /> <Src href={S.chi} label="Chicago 14X-8-802.2.2" />. Heat season starts September 15 (Massachusetts, Chicago) or October 1 (New York City, Philadelphia) and ends between April 30 and June 1 <Src href={S.ma} label="410.180(A)" /> <Src href={S.chi} label="14X-8-802.2.2" /> <Src href={S.nyc} label="NYC HPD" /> <Src href={S.phl} label="Phila. PM-602.3" />.</div>
+
+  <h2>Temperature rules compared</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Place</th><th>Heat season</th><th>Day minimum</th><th>Night minimum</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>New York City</td><td>October 1 to May 31 <Src href={S.nyc} label="NYC HPD" /></td><td>68°F, 6 a.m. to 10 p.m., when it's below 55°F outside <Src href={S.nyc} label="NYC HPD" /></td><td>62°F, 10 p.m. to 6 a.m., whatever the outside temperature <Src href={S.nyc} label="NYC HPD" /></td><td>Hot water at a constant 120°F or more, all year <Src href={S.nyc} label="NYC HPD" /></td></tr>
+      <tr><td>Chicago</td><td>September 15 to June 1 <Src href={S.chi} label="14X-8-802.2.2" /></td><td>68°F, 8:30 a.m. to 10:30 p.m. <Src href={S.chi} label="14X-8-802.2.2" /></td><td>66°F, 10:30 p.m. to 8:30 a.m. <Src href={S.chi} label="14X-8-802.2.2" /></td><td>Applies where a common heating plant serves more than one unit. In buildings where the same system heats and cools, the minimum is 64°F during set transition periods in fall and spring <Src href={S.chi} label="14X-8-802.2.2" /></td></tr>
+      <tr><td>Massachusetts (statewide, including Boston)</td><td>September 15 to May 31 <Src href={S.ma} label="105 CMR 410.180(A)" /></td><td>68°F, 7 a.m. to 11 p.m. <Src href={S.ma} label="410.180(A)(1)" /></td><td>64°F, 11:01 p.m. to 6:59 a.m. <Src href={S.ma} label="410.180(A)(2)" /></td><td>The heating system may not push any room above 78°F <Src href={S.ma} label="410.180(B)" />. A local board of health may end the season as early as May 15 or start it as late as September 30 <Src href={S.ma} label="410.180(D)" /> <Src href={S.madph} label="DPH guidance" /></td></tr>
+      <tr><td>Philadelphia</td><td>October 1 to April 30, plus May and September days when it's below 60°F outside <Src href={S.phl} label="PM-602.3" /></td><td>68°F <Src href={S.phl} label="PM-602.2, 602.3" /></td><td>—</td><td>Applies to owners of two-family and multifamily dwellings and rooming houses, unless each unit has its own heating under the occupant's sole control <Src href={S.phl} label="PM-602.3" /> <Src href={S.phlli} label="Phila. L&amp;I" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the code section we reviewed doesn't set a separate night minimum.</p>
+
+  <h2>Turning off the heat or running AC during heat season</h2>
+  <p>The minimums are floors, not orders to run the boiler. Chicago's code says it doesn't stop an owner from turning off heat or turning on cooling during the season, as long as the minimum temperatures are kept <Src href={S.chi} label="14X-8-802.2.2" />. Massachusetts' Department of Public Health says the same about its heat season <Src href={S.madph} label="DPH guidance" />.</p>
+
+  <h2>Who pays for the fuel</h2>
+  <p>In Chicago, the owner may require the occupant to pay for the energy that runs the heating equipment, but the owner is still responsible for providing working equipment <Src href={S.chi} label="14X-8-802.2.1" />. Splitting a shared heating bill among tenants is a separate set of rules; see <a href="/billing-tenants-for-utilities-rubs-submeters/">billing tenants for utilities</a>.</p>
+
+  <h2>Fines in New York City</h2>
+  <p>HPD treats inadequate heat as an immediately hazardous Class C violation. Daily penalties are $250 to $500 for a first violation and $500 to $1,000 for a repeat violation at the same building within two consecutive calendar years or heat seasons <Src href={S.nyc} label="NYC HPD" />.</p>
+
+  <h2>States without a temperature number</h2>
+  <ul>
+    <li><strong>Oregon:</strong> a unit isn't habitable without adequate heating facilities that met the law when installed and are kept in good working order <Src href={S.or90} label="ORS 90.320(1)(d)" />.</li>
+    <li><strong>Washington:</strong> once the tenant gives written notice, the landlord must begin repairs within 24 hours when a defect cuts off heat, hot or cold water or electricity, unless circumstances are beyond the landlord's control <Src href={S.wa} label="RCW 59.18.070(1)" />. See <a href="/tenant-repair-and-deduct-rules-by-state/">repair and deduct rules</a> for what a tenant may do if you don't.</li>
+  </ul>
+  <p>Shutting off heat on purpose to push a tenant out is a different violation; see <a href="/landlord-lockout-utility-shutoff-self-help-eviction/">lockouts and utility shutoffs</a>.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/landlord-lockout-utility-shutoff-self-help-eviction/">Lockouts and utility shutoffs</a></li>
+    <li><a href="/tenant-repair-and-deduct-rules-by-state/">Repair and deduct by state</a></li>
+    <li><a href="/smoke-and-carbon-monoxide-alarm-landlord-duties/">Smoke and CO alarm duties</a></li>
+    <li><a href="/landlord-entry-for-repairs-inspections-emergencies/">Entry for repairs and inspections</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

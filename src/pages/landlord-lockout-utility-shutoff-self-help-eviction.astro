@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=789.3',
+  caag: 'https://www.oag.ca.gov/system/files/media/2022-dle-05.pdf',
+  wa290: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.290',
+  wa300: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.300',
+  or90: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  mn375: 'https://www.revisor.mn.gov/statutes/cite/504B.375',
+  mn231: 'https://www.revisor.mn.gov/statutes/cite/504B.231',
+  mn221: 'https://www.revisor.mn.gov/statutes/cite/504B.221',
+  mn225: 'https://www.revisor.mn.gov/statutes/cite/504B.225',
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.67.html',
+  az: 'https://www.azleg.gov/ars/33/01367.htm',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1243.1/',
+  ma14: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section14',
+  ma18: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter184/Section18',
+};
+const updated = '2026-12-11';
+const title = 'Changing the Locks or Shutting Off Utilities on a Tenant: Self-Help Eviction Penalties by State';
+const description = 'Why a landlord can\'t lock out a tenant, cut the utilities or remove doors to force a move, even for unpaid rent, and what the tenant can recover in California, Washington, Oregon, Minnesota, Florida, Arizona, Virginia and Massachusetts. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant who stops paying, ignores a notice or stays after the lease ends still can't be removed by the landlord personally. Every state below requires a court case, and changing the locks, shutting off utilities or taking out doors to force a move-out exposes the landlord to statutory damages that often exceed the rent owed. This page covers eight states.</p>
+
+  <div class="note"><strong>The short version.</strong> Possession comes back through the court, not the locksmith. Washington makes it unlawful to remove or exclude a tenant "except under a court order so authorizing" <Src href={S.wa290} label="RCW 59.18.290(1)" />, and Massachusetts bars recovering possession other than through an eviction action or another proceeding authorized by law <Src href={S.ma18} label="M.G.L. c.184 s.18" />. California's Attorney General told police and sheriffs in 2022 that a tenant can be removed only after a court judgment and writ of possession, and then only by the sheriff or marshal, even if the tenant owes rent <Src href={S.caag} label="Cal. AG bulletin 2022-DLE-05" />. Penalties range from two months' rent (Arizona, Oregon) to $5,000 or four months' rent (Virginia).</div>
+
+  <h2>What counts as a self-help eviction</h2>
+  <p>The statutes list the same tactics again and again:</p>
+  <ul>
+    <li><strong>Changing the locks or using a bootlock</strong>: California <Src href={S.ca} label="Cal. Civ. 789.3(b)(1)" />, Florida <Src href={S.fl} label="Fla. Stat. 83.67(2)" />.</li>
+    <li><strong>Cutting off utilities</strong> such as water, heat, electricity or gas: California <Src href={S.ca} label="789.3(a)" />, Washington <Src href={S.wa300} label="RCW 59.18.300" />, Florida (whether or not the landlord controls or pays for the service) <Src href={S.fl} label="83.67(1)" />, Minnesota <Src href={S.mn221} label="Minn. 504B.221" />.</li>
+    <li><strong>Removing outside doors, windows or locks</strong>: California <Src href={S.ca} label="789.3(b)(2)" />, Florida (except for maintenance, repair or replacement) <Src href={S.fl} label="83.67(5)" />, Minnesota <Src href={S.mn375} label="Minn. 504B.375 subd. 1(a)" />.</li>
+    <li><strong>Removing the tenant's belongings</strong>: California, without the tenant's prior written consent or the abandoned-property procedure <Src href={S.ca} label="789.3(b)(3)" />; Florida, unless after surrender, abandonment, the last tenant's death or a lawful eviction <Src href={S.fl} label="83.67(5)" />. See <a href="/tenant-left-belongings-after-move-out-by-state/">belongings left after move-out</a> for the lawful procedures.</li>
+  </ul>
+
+  <h2>Penalties and tenant remedies by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What's prohibited</th><th>What the tenant can recover</th></tr></thead>
+    <tbody>
+      <tr><td>California</td><td>Utility interruption, lock changes, removing doors or windows, or removing belongings, done willfully with intent to end the occupancy <Src href={S.ca} label="Civ. 789.3(a),(b)" /></td><td>Actual damages plus up to $100 for each day or part of a day the violation continues, with at least $250 per separate cause of action; the prevailing party gets reasonable attorney's fees <Src href={S.ca} label="789.3(c),(d)" /></td></tr>
+      <tr><td>Washington</td><td>Removing or excluding the tenant without a court order <Src href={S.wa290} label="RCW 59.18.290(1)" />; intentionally cutting utilities except for a reasonable time to make necessary repairs <Src href={S.wa300} label="59.18.300" /></td><td>Lockout: recover possession or end the lease, plus actual damages; prevailing party gets costs and attorney's fees <Src href={S.wa290} label="59.18.290(1)" />. Utilities: actual damages plus up to $100 per day without service, and fees <Src href={S.wa300} label="59.18.300" /></td></tr>
+      <tr><td>Oregon</td><td>Unlawfully removing or excluding the tenant, seriously attempting or threatening to, or willfully cutting heat, running water, hot water, electricity or another essential service <Src href={S.or90} label="ORS 90.375" /></td><td>An injunction to get back in, or end the lease and recover up to two months' rent or twice actual damages, whichever is greater; deposits and prepaid rent come back if the lease ends <Src href={S.or90} label="ORS 90.375" /></td></tr>
+      <tr><td>Minnesota</td><td>Actual or constructive removal, including cutting utilities or removing doors, windows or locks <Src href={S.mn375} label="504B.375 subd. 1(a)" /></td><td>A court order putting the tenant back in, carried out immediately by the sheriff <Src href={S.mn375} label="504B.375 subd. 1(c),(e)" />. Bad-faith ouster: treble damages or $500, whichever is greater, plus attorney's fees <Src href={S.mn231} label="504B.231" />. Utility interruption: treble damages or $500, with exceptions for repairs and prompt restoration <Src href={S.mn221} label="504B.221" />. Intentional ouster is also a misdemeanor <Src href={S.mn225} label="504B.225" /></td></tr>
+      <tr><td>Florida</td><td>Interrupting utilities, blocking access (including lock changes or bootlocks), removing doors, locks, roof, walls or windows, or removing belongings outside the listed exceptions <Src href={S.fl} label="Fla. Stat. 83.67(1),(2),(5)" /></td><td>Actual and consequential damages or three months' rent, whichever is greater, plus costs and attorney's fees; repeated violations get separate awards <Src href={S.fl} label="83.67(6)" /></td></tr>
+      <tr><td>Arizona</td><td>Unlawfully removing or excluding the tenant, or willfully cutting electric, gas, water or another essential service <Src href={S.az} label="A.R.S. 33-1367" /></td><td>Recover possession or end the lease, and up to two months' rent or twice actual damages, whichever is greater; recoverable deposit returned if the lease ends <Src href={S.az} label="33-1367" /></td></tr>
+      <tr><td>Virginia</td><td>Willfully and without court authority excluding the tenant, interrupting an essential service, or making the premises unsafe <Src href={S.va} label="Va. 55.1-1243.1(A)" /></td><td>Court order restoring possession or service; first hearing within five calendar days. At the full hearing: actual damages, plus statutory damages of $5,000 or four months' rent, whichever is greater, plus attorney fees <Src href={S.va} label="55.1-1243.1(B)-(D)" /></td></tr>
+      <tr><td>Massachusetts</td><td>Willfully failing to furnish required utilities or services, interfering with quiet enjoyment, or trying to regain possession by force without judicial process <Src href={S.ma14} label="M.G.L. c.186 s.14" /> <Src href={S.ma18} label="c.184 s.18" /></td><td>Actual and consequential damages or three months' rent, whichever is greater, plus costs and attorney's fees. Also a criminal fine of $25 to $300 or up to six months in jail <Src href={S.ma14} label="c.186 s.14" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Utility shutoffs for repairs</h2>
+  <p>Some statutes allow short shutoffs for repair work. Washington allows "an interruption of utility services for a reasonable time in order to make necessary repairs" <Src href={S.wa300} label="RCW 59.18.300" />. Minnesota limits the tenant to actual damages if the interruption was for repairs or safety and service was restored, or a good-faith effort was made, within a reasonable time <Src href={S.mn221} label="504B.221(a)(3)" />. Massachusetts doesn't void lease clauses covering interruptions during necessary repairs or from natural causes beyond the landlord's control <Src href={S.ma14} label="c.186 s.14" />. If you need to enter to do the work, follow the notice rules on <a href="/landlord-entry-for-repairs-inspections-emergencies/">entry for repairs and inspections</a>.</p>
+
+  <h2>What to do instead</h2>
+  <ol>
+    <li>Serve the notice your state requires for the problem: nonpayment, a lease violation or the end of the tenancy. For unpaid rent, see <a href="/nonpayment-of-rent-notice-periods-by-state/">pay-or-quit notice periods by state</a>.</li>
+    <li>If the tenant doesn't pay or leave by the deadline, file the eviction case in court.</li>
+    <li>After a judgment, have the sheriff or other officer carry out the writ. In California only the sheriff or marshal may do this <Src href={S.caag} label="Cal. AG bulletin 2022-DLE-05" />.</li>
+    <li>Keep paying any utilities the lease makes your responsibility until the tenant is out.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/nonpayment-of-rent-notice-periods-by-state/">Pay-or-quit notice periods by state</a></li>
+    <li><a href="/tenant-left-belongings-after-move-out-by-state/">Belongings left after move-out</a></li>
+    <li><a href="/retaliation-rent-increase-after-tenant-complaint/">Retaliation after a tenant complaint</a></li>
+    <li><a href="/eviction-records-official-court-portals/">Eviction records and official court portals</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
