@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const updated = '2026-12-11';
+const title = "Security Deposit Interest Calculator: What a Landlord Owes in 9 States";
+const description = "Free calculator: pick a state, enter the deposit and dates, and see the interest owed under the statute in MA, CT, NY, MN, MD, IL, NH, OH and FL. States with no requirement say so. Each result cites the statute.";
+const url = 'https://screeningatlas.com/security-deposit-interest-calculator/';
+const embedUrl = 'https://screeningatlas.com/embed/security-deposit-interest-calculator/';
+const iframe = '<iframe src="' + embedUrl + '" title="Security deposit interest calculator" width="100%" height="900" style="border:1px solid #e3e6ea;border-radius:8px;max-width:680px" loading="lazy"></iframe>\n<p style="font-size:14px">Calculator by <a href="' + url + '">Screening Atlas</a></p>';
+const share = 'Free security deposit interest calculator: pick a state, enter the deposit and dates, and see the interest a landlord owes under the statute in MA, CT, NY, MN, MD, IL, NH, OH and FL, with the law cited. ' + url;
+const schema = [
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Security Deposit Interest Calculator","url":url,"description":description,"applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"dateModified":updated,"publisher":{"@type":"Organization","name":"Atlas Guides"}},
+];
+const S = {
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+  ct: 'https://www.cga.ct.gov/current/pub/chap_831.htm',
+  ctdob: 'https://portal.ct.gov/dob/rental-security-deposits/rental-security-deposits/deposit-index-and-interest-rates',
+  ny: 'https://www.nysenate.gov/legislation/laws/GOB/7-103',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.178',
+  md: 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-203&enactments=false',
+  il: 'https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2203&ChapterID=62',
+  nh6: 'https://gc.nh.gov/rsa/html/LV/540-A/540-A-6.htm',
+  nh5: 'https://gc.nh.gov/rsa/html/LV/540-A/540-A-5.htm',
+  oh: 'https://codes.ohio.gov/ohio-revised-code/section-5321.16',
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.49.html',
+};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <link rel="stylesheet" href="/css/deposit-interest-calculator.css" />
+  <h1>Security deposit interest calculator</h1>
+  <p class="lede">Pick the state, enter the deposit and the dates, and see the interest the statute requires the landlord to pay. Where a state has no requirement on your facts, it says so. Every result lists the statutes it used. It runs in your browser and sends nothing anywhere.</p>
+
+  <div id="sdic-root"></div>
+  <noscript><p class="warnbox">The calculator needs JavaScript. The same rules, in a table, are on <a href="/security-deposit-interest-by-state/">security deposit interest by state</a>.</p></noscript>
+
+  <h2>What this calculator covers</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>How it calculates</th><th>Statute</th></tr></thead>
+    <tbody>
+      <tr><td>Massachusetts</td><td>5% a year, or the lesser amount the bank paid, on deposits held a year or longer</td><td><Src href={S.ma} label="c.186 s.15B(3)(b)" /></td></tr>
+      <tr><td>Connecticut</td><td>The Department of Banking's deposit index for each calendar year (2012 to 2027), as a minimum</td><td><Src href={S.ct} label="47a-21(i)" /> <Src href={S.ctdob} label="CT DOB index" /></td></tr>
+      <tr><td>New York</td><td>The interest the bank pays, less 1% a year the landlord may keep; you enter the rate</td><td><Src href={S.ny} label="GOL 7-103(2)" /></td></tr>
+      <tr><td>Minnesota</td><td>1% a year, simple, from the first day of the month after the deposit was paid; under $1 is excluded</td><td><Src href={S.mn} label="504B.178 subd. 2" /></td></tr>
+      <tr><td>Maryland</td><td>The greater of 1.5% and the 1-year Treasury rate, simple, in whole months, on deposits of $50 or more held 6 months or longer</td><td><Src href={S.md} label="8-203(e)" /></td></tr>
+      <tr><td>Illinois</td><td>The passbook rate the statute names (you enter it), buildings of 25 or more units, deposits held over 6 months</td><td><Src href={S.il} label="765 ILCS 715/1, 715/2" /></td></tr>
+      <tr><td>New Hampshire</td><td>The regular savings rate at the holding institution (you enter it), deposits held a year or longer, with the small-owner exemptions</td><td><Src href={S.nh6} label="540-A:6, IV" /> <Src href={S.nh5} label="540-A:5, I" /></td></tr>
+      <tr><td>Ohio</td><td>5% a year on the part of the deposit above the greater of $50 or one month's rent, if the tenant stays six months or more</td><td><Src href={S.oh} label="R.C. 5321.16(A)" /></td></tr>
+      <tr><td>Florida</td><td>No interest if the landlord uses a non-interest-bearing account; otherwise 5% simple, or 75% of the account's average rate, as the landlord elects</td><td><Src href={S.fl} label="83.49(1)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>States left out, and why</h2>
+  <p>The other states are in the menu, but the calculator tells you it doesn't cover them. We have checked only the nine statutes above, so we can't say whether any other state or city requires interest. A "not covered" answer is not a "no interest owed" answer. Cities can add their own rules, and so can lease terms.</p>
+
+  <h2>Limits of an estimate</h2>
+  <ul>
+    <li>It uses simple interest by the day (days held over 365) unless the statute says otherwise, and it doesn't compound.</li>
+    <li>Where the statute ties the rate to a bank (New York, Illinois, New Hampshire, Florida's 75% option), it uses the rate you type in. Your landlord's bank statements show what was actually paid.</li>
+    <li>It doesn't model late-rent months (Connecticut), partial-year Treasury changes (Maryland), prepaid last month's rent, or any deductions the landlord may lawfully take from the deposit. See <a href="/security-deposit-return-deadlines-by-state/">return deadlines</a> and <a href="/security-deposit-cleaning-repainting-wear-and-tear/">deductions</a> for those.</li>
+    <li><strong>Not legal advice.</strong> It's a general estimate from the published statutes, not a legal opinion about your situation.</li>
+  </ul>
+
+  <h2>Embed this calculator on your site</h2>
+  <p>Free to use on any website. Copy this snippet; it includes a credit link back to this page.</p>
+  <textarea id="embed-snippet" readonly rows="5" style="width:100%;max-width:680px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:8px" set:text={iframe}></textarea>
+  <p><button type="button" class="btn" id="copy-embed">Copy embed code</button> <span class="meta" id="copy-embed-msg" aria-live="polite"></span></p>
+  <h3>Short description to share</h3>
+  <textarea id="share-text" readonly rows="3" style="width:100%;max-width:680px;font:15px/1.4 inherit;padding:8px" set:text={share}></textarea>
+  <p><button type="button" class="btn" id="copy-share">Copy description</button> <span class="meta" id="copy-share-msg" aria-live="polite"></span></p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/security-deposit-interest-by-state/">Security deposit interest rules by state</a>, with every statute linked</li>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Security deposit return deadlines by state</a></li>
+    <li><a href="/prepaid-rent-limits-by-state/">Prepaid rent and last month's rent limits</a></li>
+    <li><a href="/roommates-one-security-deposit-refund/">Roommates and one security deposit</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+
+  <script is:inline src="/js/deposit-interest-calc.js"></script>
+  <script is:inline>
+  (function(){
+    function wire(btn, ta, msg){ var b=document.getElementById(btn), t=document.getElementById(ta), m=document.getElementById(msg); if(!b||!t) return;
+      b.addEventListener('click', function(){ t.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} if(navigator.clipboard&&!ok){ navigator.clipboard.writeText(t.value).then(function(){m.textContent='Copied.';}); } else { m.textContent= ok?'Copied.':'Press Ctrl+C to copy.'; } }); }
+    wire('copy-embed','embed-snippet','copy-embed-msg'); wire('copy-share','share-text','copy-share-msg');
+  })();
+  </script>
+</Base>
