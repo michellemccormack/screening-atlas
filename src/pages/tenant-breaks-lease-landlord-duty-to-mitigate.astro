@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1951.2',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.310',
+  or90: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  az: 'https://www.azleg.gov/ars/33/01370.htm',
+  ak: 'https://www.akleg.gov/statutesPDF/Title-34.pdf',
+  fl: 'https://www.flsenate.gov/Laws/Statutes/2025/83.595',
+  tx: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.91.htm',
+  de: 'https://delcode.delaware.gov/title25/c055/index.html',
+  ny: 'https://ag.ny.gov/publications/residential-tenants-rights-guide',
+  chi: 'https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2639231',
+};
+const updated = '2026-12-12';
+const title = 'Tenant Broke the Lease Early: The Landlord\'s Duty to Re-Rent and What the Tenant Still Owes';
+const description = 'When a tenant moves out before the lease ends, most states require the landlord to try to re-rent the unit, and the tenant owes only the gap. The duty to mitigate, what the tenant still owes, and lease clauses that try to waive it, quoted from the statutes of California, Washington, Oregon, Arizona, Alaska, Florida, Texas, Delaware and New York, plus Chicago.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant with eight months left on the lease hands back the keys. Can you leave the unit empty and bill the tenant for all eight months? In most of the states below, no: you have to make a reasonable effort to re-rent, and the tenant owes the rent until a new tenant starts, plus any shortfall and re-renting costs. The details differ, so here is what each statute says.</p>
+
+  <div class="note"><strong>The short version.</strong> Washington, Oregon, Arizona, Alaska, Texas and Delaware all put a duty to mitigate in the statute <Src href={S.wa} label="RCW 59.18.310(1)" /> <Src href={S.or90} label="ORS 90.410(3)" /> <Src href={S.az} label="A.R.S. 33-1370(C)" /> <Src href={S.ak} label="AS 34.03.230(c)" /> <Src href={S.tx} label="Tex. Prop. 91.006" /> <Src href={S.de} label="25 Del. C. 5507(d)" />. Texas voids lease clauses that waive it <Src href={S.tx} label="91.006(b)" />, and New York bars leases that exempt the landlord from mitigating <Src href={S.ny} label="NY AG guide" />. Florida is different: the landlord can choose among four remedies, including doing nothing and collecting rent as it comes due <Src href={S.fl} label="Fla. Stat. 83.595" />.</div>
+
+  <h2>Duty to re-rent and what the tenant owes, by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Duty to re-rent</th><th>What the tenant still owes</th></tr></thead>
+    <tbody>
+      <tr id="ca"><td>California</td><td>When a tenant breaches and abandons, the lease terminates, and the landlord's recovery of future rent is reduced by the rental loss the tenant proves "could have been reasonably avoided" <Src href={S.ca} label="Civ. 1951.2(a)" /></td><td>Unpaid rent already earned, plus the rent lost after termination minus what could reasonably have been avoided, plus other damages caused by the breach. Trying to mitigate doesn't waive the landlord's right to these damages <Src href={S.ca} label="1951.2(a),(d)" /></td></tr>
+      <tr id="wa"><td>Washington</td><td>On learning of the abandonment, the landlord "shall make a reasonable effort to mitigate the damages" <Src href={S.wa} label="RCW 59.18.310(1)" /></td><td>Month-to-month: rent for 30 days from when the landlord learns of the abandonment or when the next rent would have been due, whichever comes first. Longer term: the lesser of the rent for the rest of the term, or rent during the time reasonably needed to re-rent, plus any drop in rent and actual re-renting costs, court costs and reasonable attorneys' fees <Src href={S.wa} label="59.18.310(1)(a),(b)" /></td></tr>
+      <tr id="or"><td>Oregon</td><td>The landlord "shall make reasonable efforts to rent it for a fair rental" <Src href={S.or90} label="ORS 90.410(3)" />. Every aggrieved party has a duty to mitigate <Src href={S.or90} label="ORS 90.125(1)" /></td><td>The lease ends when the new tenancy begins. If the landlord doesn't try to re-rent, or accepts the abandonment as a surrender, the lease is treated as ended when the landlord knew or should have known of the abandonment <Src href={S.or90} label="90.410(3)" /></td></tr>
+      <tr id="az"><td>Arizona</td><td>The landlord "shall make reasonable efforts to rent the dwelling unit at a fair rental" <Src href={S.az} label="A.R.S. 33-1370(C)" /></td><td>The lease ends when a new tenancy begins. If the landlord doesn't use reasonable efforts, the lease is treated as ended on the date the landlord had notice of the abandonment <Src href={S.az} label="33-1370(C)" /></td></tr>
+      <tr id="ak"><td>Alaska</td><td>The landlord "shall make reasonable efforts to rent it at a fair rental value" <Src href={S.ak} label="AS 34.03.230(c)" />, and the aggrieved party has a duty to mitigate <Src href={S.ak} label="34.03.320" /></td><td>Same structure as Oregon and Arizona: the agreement ends when the new tenancy begins, or on the date the landlord had notice of the abandonment if the landlord doesn't try to re-rent <Src href={S.ak} label="34.03.230(c)" /></td></tr>
+      <tr id="tx"><td>Texas</td><td>"A landlord has a duty to mitigate damages if a tenant abandons the leased premises in violation of the lease" <Src href={S.tx} label="Prop. 91.006(a)" /></td><td>—</td></tr>
+      <tr id="de"><td>Delaware</td><td>"In any event, the landlord has a duty to mitigate damages" <Src href={S.de} label="25 Del. C. 5507(d)(2)" /></td><td>The lesser of (1) the rent for the rest of the term plus the cost of repairing damage beyond normal wear and tear, or (2) rent during the time reasonably needed to re-rent, plus any drop in rent, re-renting expenses, repairs and a reasonable commission <Src href={S.de} label="5507(d)" /></td></tr>
+      <tr id="fl"><td>Florida</td><td>Only if the landlord retakes possession for the tenant's account: then the landlord must use "good faith in attempting to relet," meaning at least the same efforts used for the first rental or for similar units <Src href={S.fl} label="Fla. Stat. 83.595(2)" /></td><td>Depends on the landlord's choice: end the lease and the tenant's liability; re-rent and charge the difference; stand by and collect rent as it comes due; or charge liquidated damages or an early termination fee agreed in advance (see below) <Src href={S.fl} label="83.595(1)-(4)" /></td></tr>
+      <tr id="ny"><td>New York</td><td>A lease can't exempt the landlord from mitigating the damages of a tenant who leaves before the lease expires <Src href={S.ny} label="NY AG guide, RPL 227-e" /></td><td>—</td></tr>
+      <tr id="chi"><td>Chicago</td><td>The landlord "shall make a good faith effort to re-rent" at a fair rental, meaning the rent charged for comparable units in the building or neighborhood, and must accept a reasonable sublease proposed by the tenant without extra fees <Src href={S.chi} label="Chicago 5-12-120" /></td><td>If re-rented, the difference between the old rent and the new rent for the rest of the term. If a good-faith effort fails, the rent for the rest of the term. Either way, reasonable advertising costs <Src href={S.chi} label="5-12-120" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Early termination fees and liquidated damages</h2>
+  <ul>
+    <li><strong>Florida</strong> lets a lease set liquidated damages or an early termination fee of no more than two months' rent, with no more than 60 days' notice required for an early termination. The tenant must accept it by signing a separate addendum, and the landlord can also collect rent through the end of the month in which it retakes possession, plus damage charges <Src href={S.fl} label="Fla. Stat. 83.595(4)" />.</li>
+    <li><strong>Texas</strong> voids any lease provision that waives the duty to mitigate or exempts the landlord from it <Src href={S.tx} label="Prop. 91.006(b)" />.</li>
+    <li>Flat per-item charges in a lease are a different question: <a href="/preset-damage-charges-in-a-lease/">preset damage charges</a>.</li>
+  </ul>
+
+  <h2>Taking back the keys isn't accepting a surrender (Oregon)</h2>
+  <p>In Oregon, getting the keys back, or trying to re-rent the unit, does not by itself mean the landlord accepted the tenant's surrender, and reasonable efforts to mitigate include getting the unit ready to rent <Src href={S.or90} label="ORS 90.148" />.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Confirm the unit is actually abandoned, and handle anything left behind under your state's rules: <a href="/tenant-left-belongings-after-move-out-by-state/">belongings left after move-out</a>.</li>
+    <li>List the unit promptly at a fair market rent, the same way you'd market any vacancy, and keep the ads, showings and applications as a record.</li>
+    <li>Screen replacement applicants the way you normally would, for example with <Aff id="smartmove" href="https://smartmove.pxf.io/c/6593174/1515180/17713" text="TransUnion SmartMove" />, and don't turn away a qualified applicant just to keep billing the old tenant.</li>
+    <li>Bill the old tenant only for what your statute allows, and account for the deposit on time: <a href="/security-deposit-return-deadlines-by-state/">deposit return deadlines</a>.</li>
+    <li>If the tenant is ending the lease for a protected reason, different rules apply: <a href="/domestic-violence-early-lease-termination-by-state/">domestic violence</a> and <a href="/renting-to-military-tenants-scra-lease-termination/">military orders</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/subletting-landlord-consent-rules-by-state/">Subletting and lease assignment rules</a></li>
+    <li><a href="/tenant-damage-beyond-security-deposit-small-claims-limits/">Damage beyond the deposit and small claims limits</a></li>
+    <li><a href="/lease-ends-month-to-month-holdover-rent/">When the lease ends</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

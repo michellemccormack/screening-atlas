@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  ny: 'https://ag.ny.gov/publications/residential-tenants-rights-guide',
+  de: 'https://delcode.delaware.gov/title25/c055/index.html',
+  tx: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.91.htm',
+  ak: 'https://www.akleg.gov/statutesPDF/Title-34.pdf',
+  chi: 'https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2639231',
+  fha: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3604.htm',
+};
+const updated = '2026-12-12';
+const title = 'Can a Landlord Refuse a Sublet? Sublease and Lease Assignment Consent Rules by State';
+const description = 'When a tenant can sublet or assign a lease, when the landlord\'s consent may be withheld, the deadlines for answering a sublet request, and what a no-subletting clause does, from the statutes of New York, Delaware, Texas and Alaska and the Chicago ordinance.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant asks to sublet for six months, or wants to hand the lease to a friend and move out. Whether you can say no, how fast you have to answer, and whether a "no subletting" clause holds up depends on where the unit is. In some places the lease controls; in others the law requires consent unless you have a good reason, and silence counts as yes.</p>
+
+  <div class="note"><strong>The short version.</strong> In Texas a tenant may not sublet without the landlord's prior consent <Src href={S.tx} label="Tex. Prop. 91.005" />. In Delaware a lease may require consent to sublet, but consent can't be unreasonably withheld, and the landlord has to show it was reasonable <Src href={S.de} label="25 Del. C. 5508(b),(c)" />. Alaska lists the only grounds for refusing and treats no answer within 14 days as consent <Src href={S.ak} label="AS 34.03.060(d),(f)" />. New York gives tenants in buildings with four or more units a right to sublet with consent that can't be unreasonably withheld, and no answer within 30 days is consent <Src href={S.ny} label="NY AG guide, RPL 226-b" />.</div>
+
+  <p><strong>Sublet or assignment?</strong> A sublet transfers less than the tenant's whole interest, usually for a while; an assignment transfers the entire lease, and the tenant moves out for good <Src href={S.ny} label="NY AG guide" />. Several of the rules below treat the two differently.</p>
+
+  <h2>Consent rules by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Jurisdiction</th><th>Default rule</th><th>Can the landlord refuse?</th><th>Deadline and remedy</th></tr></thead>
+    <tbody>
+      <tr id="tx"><td>Texas</td><td>"During the term of a lease, the tenant may not rent the leasehold to any other person without the prior consent of the landlord" <Src href={S.tx} label="Prop. 91.005" /></td><td>The statute requires consent but sets no reasonableness standard <Src href={S.tx} label="91.005" /></td><td>—</td></tr>
+      <tr id="de"><td>Delaware</td><td>Unless otherwise agreed in writing, the tenant may sublet or assign <Src href={S.de} label="5508(a)" /></td><td>The lease may restrict or prohibit assignment "in any manner." It may restrict subletting only by requiring the landlord's consent, which "shall not be unreasonably withheld"; the landlord bears the burden of showing reasonableness <Src href={S.de} label="5508(b),(c)" /></td><td>—</td></tr>
+      <tr id="ak"><td>Alaska</td><td>Unless otherwise agreed in writing, no sublet or assignment without the landlord's consent <Src href={S.ak} label="AS 34.03.060(a)" /></td><td>Only on the listed grounds, given in a signed written rejection: insufficient credit or financial responsibility, household size, number of people under 18, unwillingness to take the existing lease terms, pets, commercial activity, or a previous landlord's signed account of abuse of other premises. No further restrictions are enforceable <Src href={S.ak} label="34.03.060(b),(d)" /></td><td>The prospective occupant makes a signed written offer with name, age, address, employment, household size, two credit references and three years of landlords. The landlord has 14 days to reject in writing. No rejection in 14 days is conclusively consent; a rejection without a listed ground lets the tenant treat it as consent or end the lease on 30 days' notice <Src href={S.ak} label="34.03.060(c)-(f)" /></td></tr>
+      <tr id="ny"><td>New York</td><td>Buildings with four or more apartments: the tenant has a right to sublet with the landlord's advance consent, and a lease clause restricting that right is void. Buildings with three or fewer apartments: no right to sublet <Src href={S.ny} label="NY AG guide, RPL 226-b(2)" /></td><td>Four or more units: only on reasonable grounds. If the landlord refuses unreasonably, the tenant may sublet anyway. Three or fewer units: the landlord doesn't have to agree, but an unreasonable refusal lets the tenant out of the lease on 30 days' notice <Src href={S.ny} label="NY AG guide" /></td><td>The tenant's request goes by certified mail with the sublease length, the subtenant's name and addresses, the reason, the tenant's address during the sublet, any co-tenant's or guarantor's consent, and a copy of the proposed sublease. The landlord must answer within 30 days of the request (or of its request for more information); no answer is consent <Src href={S.ny} label="NY AG guide, RPL 226-b(2)" /></td></tr>
+      <tr id="chi"><td>Chicago</td><td>If the tenant ends the lease early, the landlord must try in good faith to re-rent <Src href={S.chi} label="Chicago 5-12-120" /></td><td>The landlord "shall accept a reasonable sublease proposed by the tenant without an assessment of additional fees or charges" <Src href={S.chi} label="5-12-120" /></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Assignments are more restricted (New York)</h2>
+  <p>A New York tenant may not assign the lease without the landlord's written consent, and the landlord may withhold consent without cause. If the landlord unreasonably refuses, the tenant is released from the lease within 30 days of the request; if the refusal is reasonable, the tenant stays bound <Src href={S.ny} label="NY AG guide, RPL 226-b(1)" />. When the landlord consents to a sublet, the original tenant stays liable for the lease obligations, including all future rent <Src href={S.ny} label="NY AG guide" />. Rent-stabilized units have their own sublet limits, including a cap of two years of subletting in any four-year period <Src href={S.ny} label="NY AG guide, 9 NYCRR 2525.6" />.</p>
+
+  <h2>Screening the proposed subtenant</h2>
+  <ul>
+    <li>Where refusal has to be reasonable, a consistent, written screening standard is your best record. Alaska expressly allows rejecting for insufficient credit standing or financial responsibility <Src href={S.ak} label="AS 34.03.060(d)(1)" />. Run the same check you use for applicants, for example <Aff id="smartmove" href="https://smartmove.pxf.io/c/6593174/1515180/17713" text="TransUnion SmartMove" />, and see <a href="/written-tenant-screening-criteria-by-state/">written screening criteria</a>.</li>
+    <li>Alaska's list includes household size and the number of people under 18 <Src href={S.ak} label="AS 34.03.060(d)(2),(3)" />, but the federal Fair Housing Act separately bars discrimination based on familial status <Src href={S.fha} label="42 U.S.C. 3604" />. Occupancy limits are covered here: <a href="/guests-vs-occupants-occupancy-limits-rentals/">guests, occupants and occupancy limits</a>.</li>
+    <li>Fee caps on screening charges can still apply to a subtenant who fills out an application: <a href="/application-fee-caps-by-state/">application fee caps</a>.</li>
+  </ul>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Read the lease's sublet and assignment clause, then check whether your state or city overrides it.</li>
+    <li>Calendar the response deadline the day a request arrives: 14 days in Alaska, 30 days in New York.</li>
+    <li>Answer in writing, and if you refuse, state a reason your law accepts.</li>
+    <li>If you consent, put it in writing, including who stays liable for the rent.</li>
+    <li>If the tenant moves out instead, see <a href="/tenant-breaks-lease-landlord-duty-to-mitigate/">the duty to re-rent</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/tenant-breaks-lease-landlord-duty-to-mitigate/">Tenant broke the lease: duty to re-rent</a></li>
+    <li><a href="/guests-vs-occupants-occupancy-limits-rentals/">Guests vs. occupants</a></li>
+    <li><a href="/renting-a-room-in-your-own-home-landlord-rules/">Renting a room in your own home</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
