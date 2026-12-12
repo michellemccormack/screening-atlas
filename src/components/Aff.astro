@@ -12,12 +12,14 @@ const approved = new Set([
   'ezlandlordforms',
   'rentcast',
   'homeme',
+  'rentcaddie',
 ]);
 // Rentec Direct asked for ?utm_source=screeningatlas on every Rentec link.
 const tracking = {
   rentec: 'https://www.rentecdirect.com/?utm_source=screeningatlas',
   rentcast: 'https://rentcast.io?via=michelle-b59d2b',
   homeme: 'https://www.home.me/r/screeningatlas',
+  rentcaddie: 'https://www.rentcaddie.com/join/nhSJ8z7LXW7zbA88lLJs',
 };
 const { id, href, text } = Astro.props;
 const isApproved = approved.has(id);
