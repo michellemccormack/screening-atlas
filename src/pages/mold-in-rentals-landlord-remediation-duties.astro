@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  va1220: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1220/',
+  va1215: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1215/',
+  va1227: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1227/',
+  va1231: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1231/',
+  va1200: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1200/',
+  cahsc: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17920.3',
+  caciv: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1',
+  nyc: 'https://www.nyc.gov/site/hpd/services-and-information/indoor-allergen-hazards-mold-and-pests.page',
+  tx: 'https://statutes.capitol.texas.gov/Docs/OC/htm/OC.1958.htm',
+  epa: 'https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home',
+};
+const updated = '2026-12-12';
+const title = 'Mold in a Rental: What a Landlord Must Do After a Tenant Reports It';
+const description = 'Landlord duties once a tenant reports mold: Virginia\'s remediation, reinspection and relocation rules, California\'s visible-mold substandard-housing rule, New York City\'s Local Law 55 work practices and licensed-contractor threshold, Texas mold licensing exemptions for small landlords, and EPA\'s 10-square-foot guideline. Linked to each source.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant texts a photo of black spots on the bathroom ceiling, or says the bedroom wall smells. Most states don't have a mold statute; mold falls under the general duty to keep a unit habitable. A few places spell out exactly what a landlord has to do, how fast, and who may do the work. This page covers those rules. Disclosure rules at move-in are on <a href="/required-lease-disclosures-by-state/">required lease disclosures</a>.</p>
+
+  <div class="note"><strong>The short version.</strong> Virginia requires a landlord to "promptly remediate" visible mold to professional standards and reinspect <Src href={S.va1220} label="Va. 55.1-1220(A)(5)" />. In California, visible mold growth found by a health or code enforcement officer, to an extent that endangers the occupants' health or safety, makes a building substandard, which makes the unit untenantable <Src href={S.cahsc} label="H&S 17920.3(a)(13)" /> <Src href={S.caciv} label="Civ. 1941.1(a)" />. New York City requires owners of buildings with three or more units to fix the moisture source and follow set work practices, and buildings with 10 or more units need licensed contractors for more than 10 square feet of mold <Src href={S.nyc} label="NYC HPD" />.</div>
+
+  <h2>Rules by jurisdiction</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Jurisdiction</th><th>Landlord duty</th><th>Who may do the work, and other rules</th></tr></thead>
+    <tbody>
+      <tr id="va"><td>Virginia</td><td>Keep the premises from accumulating moisture and growing mold, and respond promptly to a tenant's notice. Where there is visible mold, promptly remediate and reinspect to confirm no visible mold remains, and give the tenant a summary of the remediation (the full package on request) <Src href={S.va1220} label="55.1-1220(A)(5)" /></td><td>"Professional standards" means work consistent with EPA, HUD or ACGIH guidance, IICRC standards, or an industrial hygienist's protocol <Src href={S.va1200} label="55.1-1200" />. If the mold materially affects health or safety, the landlord may require the tenant to move out temporarily for up to 30 days, to a comparable unit or hotel room at no cost to the tenant. Rent stays due during the relocation <Src href={S.va1231} label="55.1-1231" /></td></tr>
+      <tr id="ca"><td>California</td><td>A building with "visible mold growth, as determined by a health officer or a code enforcement officer," to an extent that endangers the health or safety of the occupants, is substandard, except minor mold on surfaces that collect moisture in normal use; "dampness of habitable rooms" is listed too <Src href={S.cahsc} label="H&S 17920.3(a)(11),(13)" />. A unit described in 17920.3 is untenantable for purposes of the landlord's repair duty <Src href={S.caciv} label="Civ. 1941.1(a)" /></td><td>The tenant's repair remedies apply: <a href="/tenant-repair-and-deduct-rules-by-state/">repair and deduct</a>.</td></tr>
+      <tr id="nyc"><td>New York City</td><td>Owners of buildings with three or more apartments must keep units free of mold and pests, including safely fixing the conditions that cause them, inspect units every year, respond to complaints, and make sure vacant apartments are free of mold before a new tenant moves in <Src href={S.nyc} label="NYC HPD, Local Law 55" /></td><td>With 10 or more units and more than 10 square feet of mold, the owner must hire a state-licensed mold assessor and a separate licensed remediator. Otherwise the owner may do the work but must follow the safe work practices: fix leaks, isolate the area, limit dust, clean with soap or detergent and water, discard what can't be cleaned, and leave the area dry and visibly free of mold <Src href={S.nyc} label="NYC HPD" /></td></tr>
+      <tr id="tx"><td>Texas</td><td>Licensing law for mold assessors and remediators <Src href={S.tx} label="Occ. Code ch. 1958" /></td><td>An owner, or the owner's managing agent or employee, doesn't need a license to assess or remediate mold on a residential property the owner owns with fewer than 10 units, unless the agent or employee does mold work for the public. No license is needed to remediate an area of less than 25 contiguous square feet <Src href={S.tx} label="Occ. Code 1958.102(c),(e)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Mold found at move-in (Virginia)</h2>
+  <p>The move-in inspection report must say whether there is visible mold. If it does, the tenant can choose not to take or keep possession. If the tenant stays, the landlord must remediate within five business days, reinspect, and issue a new report stating there is no visible mold <Src href={S.va1215} label="Va. 55.1-1215" />. The tenant, in turn, must use reasonable efforts to prevent moisture and mold and promptly tell the landlord about moisture or visible mold <Src href={S.va1227} label="55.1-1227(A)(10)" />. Relocation costs are the landlord's unless the mold resulted from the tenant's failure to meet that duty <Src href={S.va1231} label="55.1-1231" />.</p>
+
+  <h2>How big is too big to clean yourself?</h2>
+  <p>EPA's homeowner guide says a moldy area of less than about 10 square feet (roughly 3 by 3 feet) can usually be handled by yourself; for more than 10 square feet or heavy water damage, it points to its guide for larger buildings <Src href={S.epa} label="EPA" />. Local law can be stricter, as in New York City and Texas above.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Answer the tenant's report in writing and schedule an inspection, using your state's notice rules for entry: <a href="/landlord-entry-for-repairs-inspections-emergencies/">entry for repairs</a>.</li>
+    <li>Find and fix the moisture source (leak, ventilation, plumbing), not just the visible growth.</li>
+    <li>Check whether your jurisdiction requires a licensed contractor for the size of the job.</li>
+    <li>Keep photos, invoices and the reinspection result, and give the tenant what your law requires (Virginia: a remediation summary).</li>
+    <li>Don't respond to a mold complaint with a rent increase or nonrenewal: <a href="/retaliation-rent-increase-after-tenant-complaint/">retaliation rules</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/required-lease-disclosures-by-state/">Required lease disclosures (mold in WA and VA)</a></li>
+    <li><a href="/tenant-repair-and-deduct-rules-by-state/">Tenant repair-and-deduct rules</a></li>
+    <li><a href="/minimum-heat-requirements-rentals/">Minimum heat requirements</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

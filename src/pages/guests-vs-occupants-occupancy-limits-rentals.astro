@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  hud: 'https://www.govinfo.gov/content/pkg/FR-1998-12-18/html/98-33568.htm',
+  fha: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3604.htm',
+  ny: 'https://ag.ny.gov/publications/residential-tenants-rights-guide',
+  or90: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1200/',
+};
+const updated = '2026-12-12';
+const title = 'Guests vs. Unauthorized Occupants: Occupancy Limits and Adding People to a Rental';
+const description = 'When a tenant\'s guest becomes an occupant, how far a landlord can limit who lives in the unit, HUD\'s two-persons-per-bedroom guideline, New York\'s roommate law, Oregon\'s temporary occupancy agreements and Virginia\'s definitions of guest and authorized occupant. Linked to each source.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">The lease has one name on it, and now a partner, a sibling or a friend seems to live there. Is that a guest or a new occupant? Can you require them to apply, cap the number of people, or ban roommates? The answer comes partly from the lease and partly from fair housing law and a few state statutes. None of the laws below sets a number of nights after which a guest becomes an occupant; that line usually comes from the lease.</p>
+
+  <div class="note"><strong>The short version.</strong> HUD treats a policy of two persons per bedroom as generally reasonable, but rebuttable, depending on bedroom size, the unit's size and layout, and other factors <Src href={S.hud} label="63 FR 70256" />. New York bars leases that restrict a tenant to living with immediate family only: a sole tenant may add one other occupant and that person's dependent children <Src href={S.ny} label="NY AG guide, RPL 235-f" />. Oregon lets the landlord, tenant and a new person sign a temporary occupancy agreement, and limits screening to conduct and criminal record <Src href={S.or90} label="ORS 90.275" />.</div>
+
+  <h2>Who is a guest, an occupant or a tenant (Virginia's definitions)</h2>
+  <ul>
+    <li>A <strong>guest or invitee</strong> has the tenant's permission to visit, but not to occupy the premises <Src href={S.va} label="Va. 55.1-1200" />.</li>
+    <li>An <strong>authorized occupant</strong> is entitled to live in the unit with the landlord's consent but hasn't signed the rental agreement, so doesn't carry a tenant's financial obligations <Src href={S.va} label="Va. 55.1-1200" />.</li>
+  </ul>
+  <p>Other states draw the lines differently, but the three categories are a useful way to write a lease clause: who can visit, who can live there with your consent, and who is on the hook for rent.</p>
+
+  <h2>Rules that limit what a landlord can do</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Source</th><th>Rule</th><th>What it means for landlords</th></tr></thead>
+    <tbody>
+      <tr id="hud"><td>Federal (HUD occupancy guidance)</td><td>"An occupancy policy of two persons in a bedroom, as a general rule, is reasonable under the Fair Housing Act," but reasonableness is rebuttable. HUD looks at the size of the bedrooms and unit, the age of children, the unit's configuration, state and local law, and other circumstances <Src href={S.hud} label="63 FR 70256-70257" /></td><td>An occupancy cap that unreasonably limits or excludes families with children can be a familial status violation <Src href={S.hud} label="63 FR 70257" /> <Src href={S.fha} label="42 U.S.C. 3604" />. Base limits on bedrooms and square footage, not on who the people are.</td></tr>
+      <tr id="ny"><td>New York</td><td>A landlord may not restrict occupancy to the tenant named in the lease, or to that tenant and immediate family. A sole tenant may share with immediate family, one additional occupant and that occupant's dependent children, if the tenant or spouse lives there as a primary residence. With two or more tenants on the lease, a tenant who moves out may be replaced by another occupant <Src href={S.ny} label="NY AG guide, RPL 235-f" /></td><td>The tenant must tell the landlord the occupant's name within 30 days of move-in or of the landlord's request. If the named tenant moves out, the occupant has no right to stay without the landlord's express consent. Landlords may still limit total occupants to meet legal overcrowding standards <Src href={S.ny} label="NY AG guide" /></td></tr>
+      <tr id="or"><td>Oregon</td><td>Landlord, tenant and proposed occupant may sign a written temporary occupancy agreement. The temporary occupant isn't a tenant and doesn't have a tenant's rights <Src href={S.or90} label="ORS 90.275(1),(2)" /></td><td>Before signing, the landlord may screen the temporary occupant for conduct or criminal record, but not for credit history or income. The tenant can end the agreement any time; the landlord only for a material violation. A tenancy can't consist only of temporary occupants, and the agreement can't be used to evade landlord duties <Src href={S.or90} label="90.275(3),(5),(11)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>When a guest moves in</h2>
+  <ul>
+    <li><strong>Check the lease first.</strong> Your lease's guest clause and list of occupants is usually what you enforce; the statutes above limit how far that clause can go.</li>
+    <li><strong>Screening the new person.</strong> If you want the new adult added as a tenant, they apply like anyone else, under your state's fee and screening rules: <a href="/application-fee-caps-by-state/">application fee caps</a> and <a href="/written-tenant-screening-criteria-by-state/">written screening criteria</a>. In Oregon, a temporary occupant can't be screened for credit or income <Src href={S.or90} label="ORS 90.275(5)" />.</li>
+    <li><strong>Subletting is different.</strong> A tenant who rents part of the unit to someone else may be subletting: <a href="/subletting-landlord-consent-rules-by-state/">sublet and assignment consent rules</a>.</li>
+    <li><strong>House rules.</strong> Rules on guests and common areas must be adopted the way your state requires: <a href="/house-rules-for-tenants-when-enforceable/">when house rules are enforceable</a>.</li>
+  </ul>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Name every occupant in the lease, and say how long a guest may stay before needing your written consent.</li>
+    <li>Set occupancy limits by bedrooms and unit size, and apply them the same way to every household.</li>
+    <li>In New York, don't use a "named tenant and immediate family only" clause; ask for the occupant's name instead.</li>
+    <li>In Oregon, use a temporary occupancy agreement that includes the terms ORS 90.275(6) requires if you want a new person to live there without becoming a tenant <Src href={S.or90} label="ORS 90.275(6)" />.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/subletting-landlord-consent-rules-by-state/">Subletting and assignment consent rules</a></li>
+    <li><a href="/house-rules-for-tenants-when-enforceable/">House rules for tenants</a></li>
+    <li><a href="/renting-a-room-in-your-own-home-landlord-rules/">Renting a room in your own home</a></li>
+    <li><a href="/rental-listing-fair-housing-advertising-rules/">Fair housing advertising rules</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
