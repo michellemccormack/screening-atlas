@@ -13,6 +13,7 @@ const approved = new Set([
   'rentcast',
   'homeme',
   'rentcaddie',
+  'keyring',
 ]);
 // Rentec Direct asked for ?utm_source=screeningatlas on every Rentec link.
 const tracking = {
@@ -20,6 +21,7 @@ const tracking = {
   rentcast: 'https://rentcast.io?via=michelle-b59d2b',
   homeme: 'https://www.home.me/r/screeningatlas',
   rentcaddie: 'https://www.rentcaddie.com/join/nhSJ8z7LXW7zbA88lLJs',
+  keyring: 'https://www.keyringpm.com?via=michelle',
 };
 const { id, href, text } = Astro.props;
 const isApproved = approved.has(id);
