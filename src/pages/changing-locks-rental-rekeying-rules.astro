@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  tx: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm',
+  de: 'https://delcode.delaware.gov/title25/c055/index.html',
+  nyag: 'https://ag.ny.gov/sites/default/files/tenants_rights.pdf',
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.51.html',
+  wa060: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.060',
+  wa585: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.585',
+  ct: 'https://www.cga.ct.gov/current/pub/chap_830.htm#sec_47a-7b',
+};
+const updated = '2026-12-13';
+const title = 'Changing the Locks in a Rental: Rekeying Between Tenants and When a Tenant Can Add a Lock';
+const description = 'Whether a landlord must rekey after a tenant moves out, who pays, whether a tenant can change or add a lock without permission, and lock changes under a protective order, in Texas, Delaware, New York, Florida, Washington and Connecticut. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Two lock questions come up constantly: does the landlord have to rekey before the next tenant moves in, and can a tenant put on a new lock without asking? The answers come from a handful of state statutes, and they point in different directions. Texas bars a tenant from rekeying without permission; Delaware lets a tenant install a new lock if the landlord gets a key. This page covers six states.</p>
+
+  <div class="note"><strong>The short version.</strong> Texas requires the landlord to rekey key, card and combination locks at the landlord's expense within 7 days after each tenant turnover <Src href={S.tx} label="Tex. Prop. 92.156(a)" />. Delaware lets a tenant install a new lock at the tenant's cost after notifying the landlord in writing and supplying a key <Src href={S.de} label="25 Del. C. 5509(a)" />. In New York multiple dwellings, a tenant may add a lock of their own and must hand over a duplicate key on request <Src href={S.nyag} label="NY AG guide (MDL 51-c)" />. Changing the locks to keep a tenant out is a different thing: it's an illegal lockout, covered on <a href="/landlord-lockout-utility-shutoff-self-help-eviction/">lockouts and utility shutoffs</a>.</div>
+
+  <h2>Lock rules by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Landlord's lock duties</th><th>Tenant changing or adding a lock</th></tr></thead>
+    <tbody>
+      <tr><td>Texas</td><td>Required devices on every unit while a tenant is in possession, at the landlord's expense: window latches, a doorknob lock or keyed dead bolt, a keyless bolting device and door viewer on exterior doors, and sliding-door pin locks and bars or handle latches <Src href={S.tx} label="Tex. Prop. 92.153(a),(c),(d)" />. Rekey within 7 days after each tenant turnover <Src href={S.tx} label="92.156(a)" /></td><td>Not without the landlord's permission, except under the statute's repair-and-deduct remedy. Devices installed or rekeyed become fixtures <Src href={S.tx} label="92.163" /></td></tr>
+      <tr><td>Delaware</td><td>—</td><td>Allowed at the tenant's cost if the tenant notifies the landlord in writing and supplies a key, the new lock fits the existing system, and installing it doesn't damage the door <Src href={S.de} label="25 Del. C. 5509(a)" /></td></tr>
+      <tr><td>New York</td><td>Provide a peephole in each apartment entrance door; in New York City multiple dwellings, also a chain door guard <Src href={S.nyag} label="NY AG guide (MDL 51-a)" /></td><td>In multiple dwellings, a tenant may add a lock up to three inches in circumference to the entrance door and must give the landlord a duplicate key on request. A lease clause charging extra for it is void <Src href={S.nyag} label="NY AG guide (MDL 51-c)" /></td></tr>
+      <tr><td>Florida</td><td>Unless otherwise agreed in writing, landlords of units other than single-family homes and duplexes must make reasonable provision for locks and keys <Src href={S.fl} label="Fla. Stat. 83.51(2)(a)2" /></td><td>—</td></tr>
+      <tr><td>Washington</td><td>Provide reasonably adequate locks and furnish keys; maintain and safeguard master and duplicate keys with reasonable care <Src href={S.wa060} label="RCW 59.18.060(6),(7)" /></td><td>A tenant with a court order granting possession to the exclusion of a cotenant can ask for a lock change at the tenant's expense <Src href={S.wa585} label="RCW 59.18.585(1)" /></td></tr>
+      <tr><td>Connecticut</td><td>Lock change on request for a tenant named as a protected person in a protective or restraining order (see below) <Src href={S.ct} label="C.G.S. 47a-7b(a)" /></td><td>Allowed if the landlord doesn't act in time under the protective-order procedure; key to the landlord within 2 business days <Src href={S.ct} label="47a-7b(b)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute reviewed doesn't address that item.</p>
+
+  <h2>Who pays for rekeying in Texas?</h2>
+  <ul>
+    <li><strong>Turnover rekey:</strong> the landlord <Src href={S.tx} label="92.156(a)" />. If a tenant moves out in breach of a written lease, the landlord may deduct the reasonable rekey cost from the deposit only if the lease has an underlined or bold clause allowing it <Src href={S.tx} label="92.156(e)" />.</li>
+    <li><strong>Extra rekeying the tenant asks for:</strong> the tenant, as many times as the tenant asks <Src href={S.tx} label="92.156(b)" />.</li>
+    <li><strong>Rekeying for the landlord's master key:</strong> the landlord <Src href={S.tx} label="92.156(c)" />.</li>
+    <li><strong>The cap:</strong> when the tenant pays, the charge can't exceed what a third-party contractor charges for materials, labor, taxes and extra keys; if the landlord's own employees do the work, reasonable overhead but no profit <Src href={S.tx} label="92.162(d)" />. Repairs from normal wear and tear can't be charged to the tenant <Src href={S.tx} label="92.162(a)" />.</li>
+  </ul>
+  <p>The turnover rule doesn't cover closet or other interior doors <Src href={S.tx} label="92.156(d)" />. A tenant's requests are presumed handled in a reasonable time if done within 7 days, or within 72 hours if the tenant reports an unauthorized entry or attempt in the unit, or one in the complex or a violent crime there in the past two months <Src href={S.tx} label="92.161(a),(c)" />.</p>
+
+  <h2>What can a Texas tenant do if the landlord doesn't rekey?</h2>
+  <p>If the landlord fails to install required devices or rekey after turnover, the tenant may rekey and deduct the reasonable cost from the next rent payment; end the lease if the landlord doesn't comply by the third day after a written request (a lease clause meeting the statute's requirements can extend that to the seventh day, except after a reported break-in or violent crime); or sue. A suit filed after a written request that goes unanswered for three days can recover actual damages, punitive damages if there are actual damages, a civil penalty of one month's rent plus $500, court costs and attorney's fees <Src href={S.tx} label="92.164(a)-(c)" />. The landlord has a defense if the tenant was behind on rent when making the request or giving the notice <Src href={S.tx} label="92.1641" />.</p>
+
+  <h2>Can a tenant change the locks after a protective order?</h2>
+  <ul>
+    <li><strong>Connecticut:</strong> a tenant named as a protected person in an order requiring the other person to stay away can give the landlord a copy and ask for a lock change. The landlord must say within 6 hours whether it will change the locks or let the tenant do it, and if the landlord does it, it must be done within 48 hours <Src href={S.ct} label="47a-7b(a)" />. The landlord may charge the actual reasonable cost, may not use nonpayment of that fee as grounds for eviction, and may reprogram a digital lock instead <Src href={S.ct} label="47a-7b(c),(d)" />. No key goes to the restrained tenant, who stays liable under the lease, and the protected tenant can't be charged extra rent, deposit or fees because of the exclusion <Src href={S.ct} label="47a-7b(e),(f)" />.</li>
+    <li><strong>Washington:</strong> with a copy of the court order, the landlord must change or rekey the lock at the tenant's expense and not give new keys to the excluded person; the landlord is held harmless for damages that result directly from the lock change <Src href={S.wa585} label="RCW 59.18.585" />.</li>
+  </ul>
+  <p>Oregon's victim lock-change rule is on <a href="/domestic-violence-early-lease-termination-by-state/">early lease termination for abuse victims</a>.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Rekey or change exterior locks between tenants. It's mandatory in Texas within 7 days, and a written record of the date helps anywhere.</li>
+    <li>Keep master and duplicate keys secured and logged.</li>
+    <li>Put your lock policy in the lease: whether tenants may add locks, the duty to give you a key, and who pays for extra rekeying, within what your state allows.</li>
+    <li>Never change the locks to remove a tenant. Use the court process on <a href="/nonpayment-of-rent-notice-periods-by-state/">pay-or-quit notices</a> and <a href="/landlord-lockout-utility-shutoff-self-help-eviction/">lockouts</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/landlord-lockout-utility-shutoff-self-help-eviction/">Lockouts and utility shutoffs</a></li>
+    <li><a href="/domestic-violence-early-lease-termination-by-state/">Lease termination for abuse victims</a></li>
+    <li><a href="/landlord-entry-for-repairs-inspections-emergencies/">Landlord entry for repairs and inspections</a></li>
+    <li><a href="/tenant-repair-and-deduct-rules-by-state/">Tenant repair-and-deduct rules</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
