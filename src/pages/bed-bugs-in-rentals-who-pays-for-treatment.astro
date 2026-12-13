@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ct: 'https://www.cga.ct.gov/current/pub/chap_830.htm#sec_47a-7a',
+  me: 'https://legislature.maine.gov/statutes/14/title14sec6021-A.html',
+  az: 'https://www.azleg.gov/ars/33/01319.htm',
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.51.html',
+  nh: 'https://gc.nh.gov/rsa/html/III/48-A/48-A-14.htm',
+};
+const updated = '2026-12-13';
+const title = 'Bed Bugs in a Rental: Who Pays for Treatment, and How Fast the Landlord Must Act';
+const description = 'Inspection deadlines, who hires and pays the exterminator, what the tenant must do to prepare, and the penalties for ignoring a bed bug report in Connecticut, Maine, Arizona, Florida and New Hampshire. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant reports bites and small dark spots on the mattress. Who pays the exterminator: the owner or the tenant? A few states answer that in a statute written specifically for bed bugs. This page covers five of them, from Connecticut's detailed deadlines to Arizona's shorter list of duties.</p>
+
+  <div class="note"><strong>The short version.</strong> Connecticut puts inspection and treatment costs on the landlord, but the tenant pays to prepare the unit and is liable for treatments caused by a knowing, unreasonable refusal to cooperate <Src href={S.ct} label="C.G.S. 47a-7a(b)" />. Maine requires an inspection within 5 days of a report and a call to a licensed pest control agent within 10 days of finding bed bugs <Src href={S.me} label="14 M.R.S. 6021-A(2)" />. In both states a landlord who ignores the statute owes $250 or actual damages, whichever is greater, plus attorney's fees <Src href={S.ct} label="47a-7a(d)(1)" /> <Src href={S.me} label="6021-A(4)(B)" />. Florida makes extermination of bed bugs part of the landlord's maintenance duty for most buildings other than single-family homes and duplexes, unless the parties agree otherwise in writing <Src href={S.fl} label="Fla. Stat. 83.51(2)(a)1" />.</div>
+
+  <h2>Bed bug rules by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>After a tenant reports bed bugs</th><th>Who pays</th><th>Before renting a unit</th></tr></thead>
+    <tbody>
+      <tr><td>Connecticut</td><td>Inspect within 5 business days, including contiguous units the landlord owns; if the landlord inspects personally, written results to the tenant within 2 days. If bed bugs are found, start treatment within 5 business days <Src href={S.ct} label="C.G.S. 47a-7a(b)(1)" /></td><td>Landlord pays for inspection and treatment; tenant pays to prepare the unit, and is liable for treatments caused by a knowing, unreasonable failure to comply <Src href={S.ct} label="47a-7a(b)(1),(2)(B)" /></td><td>Can't offer a unit known or reasonably suspected to be infested. Must disclose whether the unit or a contiguous unit is currently infested, and on request the last date it was inspected and found clear <Src href={S.ct} label="47a-7a(c)" /></td></tr>
+      <tr><td>Maine</td><td>Inspect within 5 days of written or oral notice; within 10 days of finding bed bugs, contact a pest control agent, who must carry current liability insurance <Src href={S.me} label="14 M.R.S. 6021-A(2)(A)-(C)" /></td><td>The landlord hires the pest control agent. A tenant whose unreasonable failure to comply causes extra treatments pays for them <Src href={S.me} label="6021-A(2)(C), (3)(C)" /></td><td>Can't offer a unit known or suspected to be infested. Must disclose current infestation or treatment in adjacent units, and on request the last clear inspection date <Src href={S.me} label="6021-A(2)(D),(E)" /></td></tr>
+      <tr><td>Arizona</td><td>The tenant must notify the landlord in writing or electronically <Src href={S.az} label="A.R.S. 33-1319(B)(2)" /></td><td>—</td><td>Give bed bug educational materials to new and existing tenants, and don't sign a lease for a unit you know has a current infestation <Src href={S.az} label="33-1319(A)" /></td></tr>
+      <tr><td>Florida</td><td>Reasonable provision for extermination. If the tenant must leave for treatment: 7 days' written notice, no more than 4 days out, and rent is abated <Src href={S.fl} label="Fla. Stat. 83.51(2)(a)1" /></td><td>Part of the landlord's maintenance duty unless otherwise agreed in writing. Not the landlord's responsibility if the tenant's own negligence caused the condition <Src href={S.fl} label="83.51(2)(a), (4)" /></td><td>—</td></tr>
+      <tr><td>New Hampshire</td><td>In towns without their own housing code, a unit may not be kept infested with bed bugs unless the landlord runs a periodic inspection and remediation program <Src href={S.nh} label="RSA 48-A:14, I-a" /></td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute reviewed doesn't address that item.</p>
+
+  <h2>Which rentals do these rules cover?</h2>
+  <ul>
+    <li><strong>Connecticut</strong> applies its bed bug section to dwelling units other than a single-family unattached unit <Src href={S.ct} label="47a-7a(a)(7)" />.</li>
+    <li><strong>Arizona</strong> excludes the landlord and tenant of a single-family residence <Src href={S.az} label="33-1319(D)" />.</li>
+    <li><strong>Florida's</strong> extermination duty applies to units other than single-family homes and duplexes <Src href={S.fl} label="83.51(2)(a)" />.</li>
+    <li><strong>New Hampshire's</strong> standard applies in municipalities that haven't adopted their own housing ordinances, codes or bylaws under chapter 48-A. "Remediation" means action that substantially reduces bed bugs in the unit for at least 60 days <Src href={S.nh} label="RSA 48-A:14" />.</li>
+  </ul>
+
+  <h2>What does the tenant have to do?</h2>
+  <ul>
+    <li><strong>Report it.</strong> Connecticut and Maine require prompt notice when the tenant knows of or suspects bed bugs <Src href={S.ct} label="CT 47a-7a(b)(1)" /> <Src href={S.me} label="ME 6021-A(3)(A)" />. Arizona requires written or electronic notice <Src href={S.az} label="AZ 33-1319(B)(2)" />.</li>
+    <li><strong>Let the inspector in.</strong> After reasonable notice, the tenant can't unreasonably refuse access. In both Connecticut and Maine the first inspection may cover bedding and upholstered furniture, and other belongings may be checked when that's reasonable or bed bugs are found <Src href={S.ct} label="CT 47a-7a(b)(2)(A),(B)" /> <Src href={S.me} label="ME 6021-A(3)(B)" />.</li>
+    <li><strong>Prepare the unit and follow the treatment plan.</strong> Connecticut makes preparation costs the tenant's <Src href={S.ct} label="47a-7a(b)(2)(B)" />, and infested belongings can't be removed from the unit until treatment is complete or the landlord approves <Src href={S.ct} label="47a-7a(b)(2)(C)" />.</li>
+    <li><strong>Don't bring infested items in.</strong> Arizona bars a tenant from knowingly moving infested materials into the unit <Src href={S.az} label="33-1319(B)(1)" />.</li>
+  </ul>
+
+  <h2>Can the landlord charge a tenant who can't do the prep work?</h2>
+  <p>In Connecticut and Maine the landlord must offer reasonable help to a tenant who can't comply with preparation measures (Connecticut says "not physically able"), disclose what it may cost, and may charge a reasonable amount on a repayment schedule of no more than six months unless both sides agree to extend it <Src href={S.ct} label="CT 47a-7a(b)(3)(A)" /> <Src href={S.me} label="ME 6021-A(2)(F)" />. In Connecticut, a tenant who doesn't agree to the charge still gets the unit treated, missed payments can't be the basis for an eviction, and any balance can come out of the security deposit at move-out <Src href={S.ct} label="47a-7a(b)(3)(A),(B)" />. Neither state requires the landlord to provide alternative lodging or replace the tenant's belongings <Src href={S.ct} label="47a-7a(b)(3)(C)" /> <Src href={S.me} label="6021-A(2)(F)" />.</p>
+
+  <h2>What if the tenant refuses access or won't cooperate?</h2>
+  <p>Both states let the landlord go to court. A judge can order access, authorize treatment, require the tenant to follow specific measures, or assess costs and damages for the refusal. Any access order must be served on the tenant at least 24 hours before entry <Src href={S.ct} label="CT 47a-7a(d)(2)" /> <Src href={S.me} label="ME 6021-A(4)(C)" />. In Connecticut, the court entry fee for this action is the same as a small claims case <Src href={S.ct} label="47a-7a(d)(2)" />. For ordinary entry notice, see <a href="/landlord-entry-for-repairs-inspections-emergencies/">entry for repairs and inspections</a>.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Log the date and method of the tenant's report. Connecticut's 5-business-day and Maine's 5-day inspection clocks start when you're notified.</li>
+    <li>Inspect the unit, and in Connecticut every contiguous unit you own.</li>
+    <li>Hire a licensed pest control agent, or in Connecticut follow the self-treatment steps exactly: vacuum first and get a qualified inspector's follow-up inspection within 5 business days <Src href={S.ct} label="47a-7a(b)(1)" />.</li>
+    <li>Give the tenant written entry notice and the preparation instructions, and offer help if the tenant can't do the work.</li>
+    <li>Before you re-rent, check your state's disclosure rules. California's bed bug notice is covered on <a href="/required-lease-disclosures-by-state/">required lease disclosures by state</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/mold-in-rentals-landlord-remediation-duties/">Mold after a tenant reports it</a></li>
+    <li><a href="/tenant-repair-and-deduct-rules-by-state/">Tenant repair-and-deduct rules</a></li>
+    <li><a href="/landlord-entry-for-repairs-inspections-emergencies/">Landlord entry for repairs and inspections</a></li>
+    <li><a href="/required-lease-disclosures-by-state/">Required lease disclosures by state</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

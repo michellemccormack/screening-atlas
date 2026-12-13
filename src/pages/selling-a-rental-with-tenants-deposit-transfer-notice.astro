@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.49.html',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.178',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.270',
+  wa650: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.650',
+  va1216: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1216/',
+  va1226: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1226/',
+  az: 'https://www.azleg.gov/ars/33/01322.htm',
+  or90: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+};
+const updated = '2026-12-13';
+const title = 'Selling a Rental With Tenants in It: Moving the Security Deposit and Telling Tenants Who the New Owner Is';
+const description = 'What happens to the security deposit when a rental property is sold, who is liable for returning it, the notice tenants must get about the new owner, and when a sale lets a landlord end the tenancy, in Massachusetts, Florida, Minnesota, Washington, Virginia, Arizona and Oregon. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">You're selling a building with tenants in it, or you just bought one. The deposit statutes in many states say exactly what has to happen to the tenants' money at closing and what the tenants must be told. Get it wrong and the buyer can end up owing a deposit the seller never handed over. This page covers seven states.</p>
+
+  <div class="note"><strong>The short version.</strong> The deposit follows the building. Massachusetts, Florida, Minnesota and Washington require the seller to transfer deposits to the new owner and the tenant to be told <Src href={S.ma} label="M.G.L. c.186 s.15B(5)" /> <Src href={S.fl} label="Fla. Stat. 83.49(7)" /> <Src href={S.mn} label="Minn. 504B.178 subd. 5" /> <Src href={S.wa} label="RCW 59.18.270" />. In Virginia, whoever owns the property when the tenancy ends must return any deposit owed, whether or not the seller passed it on <Src href={S.va1226} label="Va. 55.1-1226" />. Virginia also requires the landlord to tell tenants about a sale and give the buyer's name, address and phone number <Src href={S.va1216} label="Va. 55.1-1216(B)" />.</div>
+
+  <h2>Deposit transfer and tenant notice by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What happens to the deposit</th><th>Notice to the tenant</th><th>If the seller doesn't transfer it</th></tr></thead>
+    <tbody>
+      <tr><td>Massachusetts</td><td>The seller transfers the deposit with accrued interest to the successor, who becomes liable for it from the date of transfer. Granting a mortgage is not a transfer <Src href={S.ma} label="c.186 s.15B(5)" /></td><td>The new owner must notify the tenant in writing within 45 days that it holds the deposit, with the owner's and any agent's name, business address and business phone <Src href={S.ma} label="15B(5)" /></td><td>The successor assumes liability for the deposit anyway. If the tenant still lives there, it may satisfy that by giving rent-free occupancy worth the deposit <Src href={S.ma} label="15B(5)" /></td></tr>
+      <tr><td>Florida</td><td>Deposits and advance rent go to the new owner or agent with earned interest and an accounting for each tenant. On transfer and a written receipt, the seller is released <Src href={S.fl} label="Fla. Stat. 83.49(7)" /></td><td>—</td><td>A new owner is presumed to have received the deposit, but that presumption is limited to one month's rent <Src href={S.fl} label="83.49(7)" /></td></tr>
+      <tr><td>Minnesota</td><td>Within 60 days (or sooner, if the successor must return the deposit first), the seller either transfers the deposit with interest to the successor or returns it to the tenant <Src href={S.mn} label="504B.178 subd. 5" /></td><td>After a transfer, the tenant is told the transferee's name and address <Src href={S.mn} label="subd. 5(1)" /></td><td>The successor has all the landlord's deposit rights and obligations. If the tenant doesn't object within 20 days to a written notice of the amount transferred, the successor's obligation is capped at that amount; the notice must include a stamped envelope addressed to the successor <Src href={S.mn} label="subd. 6" /></td></tr>
+      <tr><td>Washington</td><td>Deposits move at the same time into an equivalent trust account of the successor landlord <Src href={S.wa} label="RCW 59.18.270" /></td><td>The successor promptly notifies the tenant of the transfer and of the new depository's name, address and location <Src href={S.wa} label="59.18.270" /></td><td>—</td></tr>
+      <tr><td>Virginia</td><td>—</td><td>On a sale, the landlord notifies the tenant and gives the purchaser's name, address and a phone number where the purchaser can be reached <Src href={S.va1216} label="Va. 55.1-1216(B)" /></td><td>The owner when the tenancy ends must return any deposit owed, whether or not it was transferred and regardless of any contract between the old and new owners <Src href={S.va1226} label="55.1-1226" /></td></tr>
+      <tr><td>Arizona</td><td>—</td><td>The owner and manager names and addresses given at move-in must be kept current, and the rule is enforceable against a successor landlord <Src href={S.az} label="A.R.S. 33-1322(A),(C)" /></td><td>—</td></tr>
+      <tr><td>Oregon</td><td>—</td><td>Same as Arizona: owner and manager disclosures must be kept current and bind a successor <Src href={S.or90} label="ORS 90.305(1),(2)" /></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute reviewed doesn't address that item.</p>
+
+  <h2>What if the landlord never tells tenants about the sale?</h2>
+  <p>In Virginia and Arizona, a person who doesn't keep the required owner and manager information current becomes the landlord's agent for receiving notices and service of process <Src href={S.va1216} label="Va. 55.1-1216(D)" /> <Src href={S.az} label="A.R.S. 33-1322(D)" />. In Arizona that person also becomes responsible for performing the landlord's obligations and making the rent collected available for that purpose <Src href={S.az} label="33-1322(D)(2)" />.</p>
+
+  <h2>Can a sale end the tenancy?</h2>
+  <p>None of the deposit statutes above ends the lease because of a sale. Two states' termination statutes spell out when a sale is a valid reason to end a tenancy:</p>
+  <ul>
+    <li><strong>Oregon</strong>, after the first year of occupancy: the landlord can end a month-to-month tenancy, or a fixed term at its end, after accepting an offer from a buyer who intends in good faith to live in the unit as a primary residence. That takes at least 90 days' written notice with written evidence of the offer, or at least 60 days if the landlord also pays one extra month's rent <Src href={S.or90} label="ORS 90.427(3)(c), (4)(c), (5)(a)(D), (5)(b)" />. The notice must state the reason and supporting facts, and the landlord must pay one month's rent with the notice, though that payment doesn't apply to landlords with an ownership interest in four or fewer units <Src href={S.or90} label="90.427(6)" />.</li>
+    <li><strong>Washington</strong>: an owner who "elects to sell" a single-family residence can end the tenancy with at least 90 days' written notice. "Elects to sell" means listing it for sale at a reasonable price within 30 days after the tenant leaves, and taking it off the market or re-renting it within 90 days creates a presumption that the owner never meant to sell <Src href={S.wa650} label="RCW 59.18.650(2)(e)" />. That is the version in effect until January 1, 2028.</li>
+  </ul>
+
+  <h2>Can the buyer show the unit during the sale?</h2>
+  <p>Showings to prospective buyers follow your state's entry-notice rules. Oregon allows an agreement for entry without notice to show the unit to a buyer only if it's signed while the landlord is actively trying to sell, is in a writing separate from the lease, and is supported by separate consideration <Src href={S.or90} label="ORS 90.322(1)(d)" />. For notice periods elsewhere, see <a href="/landlord-entry-to-show-rental-notice-by-state/">entry to show a rental</a>.</p>
+
+  <h2>Closing checklist for seller and buyer</h2>
+  <ol>
+    <li>Put a deposit schedule in the closing documents: each tenant, the amount, interest owed and where it's held.</li>
+    <li>Move the money at closing and have the buyer sign a receipt. Florida releases the seller only on transfer with a written receipt <Src href={S.fl} label="83.49(7)" />.</li>
+    <li>Send tenants written notice of the new owner: name, address and phone, and where the deposit is held. Massachusetts gives the buyer 45 days <Src href={S.ma} label="15B(5)" />.</li>
+    <li>Buyers in Minnesota: send the 20-day notice of the deposit amount with a stamped envelope to lock in the amount you assume <Src href={S.mn} label="subd. 6" />.</li>
+    <li>Update the rent payment details and the owner and manager disclosure your state requires.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Security deposit return deadlines</a></li>
+    <li><a href="/security-deposit-interest-by-state/">Interest on security deposits</a></li>
+    <li><a href="/landlord-entry-to-show-rental-notice-by-state/">Entry to show a rental</a></li>
+    <li><a href="/when-a-tenant-dies-lease-and-belongings/">When a tenant dies</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

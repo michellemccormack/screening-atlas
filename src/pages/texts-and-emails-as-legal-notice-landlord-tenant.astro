@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  fl505: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.505.html',
+  fl56: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.56.html',
+  fl49: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.49.html',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1202/',
+  or90: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  tx: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm',
+  wa070: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.070',
+  az: 'https://www.azleg.gov/ars/33/01319.htm',
+};
+const updated = '2026-12-13';
+const title = 'Do Texts and Emails Count as Legal Notice Between Landlord and Tenant?';
+const description = 'When an email can replace a mailed or hand-delivered notice, the signed addendum some states require, eviction and deposit notices by email, and whether a texted repair request counts, in Florida, Oregon, Virginia, Texas, Washington and Arizona. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Most landlords and tenants talk by text and email. But a pay-or-quit notice, a deposit claim or a repair request often has to be "written notice" delivered a particular way, and a casual message may not count. Some states have written email rules into their landlord-tenant laws, usually requiring a signed agreement first. This page covers six states.</p>
+
+  <div class="note"><strong>The short version.</strong> Florida and Oregon allow notices by email only after both sides sign an addendum in the form the statute sets out <Src href={S.fl505} label="Fla. Stat. 83.505(1)" /> <Src href={S.or90} label="ORS 90.155(1)(d)" />. Virginia allows electronic notices if the rental agreement provides for them, but any tenant can insist on paper <Src href={S.va} label="Va. 55.1-1202(A)" />. None of the statutes reviewed mentions text messages as a delivery method.</div>
+
+  <h2>Email notice rules by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>When email notice is allowed</th><th>Proof and timing</th><th>Termination notices</th></tr></thead>
+    <tbody>
+      <tr><td>Florida</td><td>Only if both parties sign an addendum agreeing to electronic delivery, each gives an email address, and the addendum says conspicuously that the election is voluntary and can be revoked or updated. The statute supplies the form <Src href={S.fl505} label="Fla. Stat. 83.505(1)" /></td><td>Delivered when sent, unless it bounces back as undeliverable. The sender must keep a copy and evidence of transmission <Src href={S.fl505} label="83.505(4),(5)" /></td><td>The 3-day nonpayment notice and other notices under 83.56 may be emailed under 83.505 <Src href={S.fl56} label="83.56(4)" /></td></tr>
+      <tr><td>Oregon</td><td>Only under a written addendum that lists both parties' email addresses, is signed after the tenancy begins and the tenant has moved in, allows either side to opt out or change addresses on 3 days' written notice, and includes the statutory warning <Src href={S.or90} label="ORS 90.155(1)(d)" /></td><td>—</td><td>A termination notice may be emailed only if it's also sent by first class mail <Src href={S.or90} label="90.155(5)" /></td></tr>
+      <tr><td>Virginia</td><td>If the rental agreement provides for it; any tenant who asks can elect paper instead <Src href={S.va} label="Va. 55.1-1202(A)" /></td><td>The sender keeps proof, such as an electronic delivery receipt, a fax confirmation or the sender's certificate of service <Src href={S.va} label="55.1-1202(A)" /></td><td>—</td></tr>
+      <tr><td>Texas</td><td>A repair notice must be in writing only if the lease is written and requires it <Src href={S.tx} label="Tex. Prop. 92.052(d)" />; the same applies to lock and security device requests, but only if the requirement is underlined or bold in the lease <Src href={S.tx} label="92.159" /></td><td>—</td><td>—</td></tr>
+      <tr><td>Washington</td><td>Repair deadlines run from written notice to the landlord's designated person or the rent collector <Src href={S.wa070} label="RCW 59.18.070" /></td><td>—</td><td>—</td></tr>
+      <tr><td>Arizona</td><td>A tenant who knows of bed bugs must notify the landlord in writing or electronically <Src href={S.az} label="A.R.S. 33-1319(B)(2)" /></td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute reviewed doesn't address that item.</p>
+
+  <h2>Can a landlord send a security deposit claim by email?</h2>
+  <p>In Florida, yes, if the parties signed the 83.505 addendum. The notice of intent to claim the deposit goes by certified mail to the tenant's last known mailing address or by email under 83.505, within 30 days after the tenancy ends. Missing that 30-day window forfeits the right to claim against the deposit <Src href={S.fl49} label="Fla. Stat. 83.49(3)(a)" />. Other states' deadlines are on <a href="/security-deposit-return-deadlines-by-state/">deposit return deadlines</a>.</p>
+
+  <h2>Can either side stop accepting email notices?</h2>
+  <p>Florida: a party can revoke by written notice, effective on delivery, and earlier emailed notices stay valid <Src href={S.fl505} label="83.505(2)" />. Oregon: the addendum must let either side end email service or change its address on at least 3 days' written notice <Src href={S.or90} label="90.155(1)(d)(D)" />. Virginia: a tenant can ask to send and receive paper notices <Src href={S.va} label="55.1-1202(A)" />.</p>
+
+  <h2>Does email replace the other methods?</h2>
+  <p>No. Florida's email section doesn't stop notices from being served any other way the law allows <Src href={S.fl505} label="83.505(6)" />. Oregon lets landlords and tenants use other ways of notifying each other only in addition to a listed service method such as personal delivery or first class mail, and a notice served by mail adds three days to the deadline <Src href={S.or90} label="ORS 90.155(1)-(3)" />. A text can be a useful heads-up, but in these states the formal notice still has to go by an approved method.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>If you want email notices in Florida or Oregon, use the statutory addendum wording, and in Oregon have it signed after move-in.</li>
+    <li>Keep a copy of every emailed notice and proof it was sent. Florida and Virginia require it.</li>
+    <li>For eviction notices, follow the statute's delivery rules exactly: <a href="/nonpayment-of-rent-notice-periods-by-state/">pay-or-quit notice periods</a> lists them by state.</li>
+    <li>Treat a texted repair request as notice in practice, and log it. Some deadlines, such as Washington's, run from written notice.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/nonpayment-of-rent-notice-periods-by-state/">Pay-or-quit notice periods by state</a></li>
+    <li><a href="/landlord-appliance-repair-duties/">Appliance repair duties</a></li>
+    <li><a href="/rent-increase-notice-requirements-by-state/">Rent increase notice requirements</a></li>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Security deposit return deadlines</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
