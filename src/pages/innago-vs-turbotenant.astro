@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+import AffCTA from '../components/AffCTA.astro';
+const S = {
+  innFaq: 'https://innago.com/faq/',
+  innPrice: 'https://innago.com/pricing/',
+  innCredit: 'https://innago.com/tenant-credit-reporting/',
+  ttPrice: 'https://www.turbotenant.com/pricing/',
+  ttCost: 'https://support.turbotenant.com/en/articles/6362365-what-s-the-difference-between-a-rental-application-and-a-screening-report',
+  ttScreen: 'https://www.turbotenant.com/tenant-screening/',
+  ttTiming: 'https://support.turbotenant.com/en/articles/4522996-how-long-do-rent-payments-take-to-process',
+  ttRR: 'https://support.turbotenant.com/en/articles/6308470-how-does-rent-reporting-work-for-landlords',
+};
+const innHref = 'https://innago.com/best-rental-management-software-mbl/?utm_source=Manual&utm_medium=Affiliate+Program&utm_campaign=11111111&utm_id=screeningatlas';
+const updated = '2026-12-14';
+const title = 'Innago vs TurboTenant: Screening Cost, Rent Collection Fees and Rent Reporting';
+const description = 'Innago and TurboTenant side by side for small landlords: software price, what the applicant pays for screening, ACH and card fees, payout days and rent reporting, from each company\'s own pricing and help pages (checked Dec 14, 2026).';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Both platforms let a landlord with a few units list, screen and collect rent without a monthly bill. The differences are in the per-transaction fees, what the applicant pays for a report, how fast rent lands in your account, and whether you'd ever pay for an upgrade. Everything below is from each company's own pages as of December 14, 2026.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>Innago</strong> has one free tier with no paid plans: Innago says there is "no minimum unit count, no tiered pricing, and no 'starter' plan" <Src href={S.innFaq} label="Innago" />. Tenants pay $2 per ACH payment, 2.99% per card payment and $30 to $35 for a screening report <Src href={S.innFaq} label="Innago" />. <strong>TurboTenant</strong> is free too, with optional Essentials (from $12.42/month) and Pro (from $16.58/month) plans <Src href={S.ttPrice} label="TurboTenant" />. Its applicants pay $55 per screening on the Free plan or $45 on Essentials or Pro <Src href={S.ttCost} label="TurboTenant" />, and ACH costs $2 a payment on Free and Essentials, typically waived on Pro <Src href={S.ttTiming} label="TurboTenant" />.</div>
+
+  <h2>Side by side</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th><Aff id="innago" href={innHref} text="Innago" /></th><th><Aff id="turbotenant" href="https://www.turbotenant.com/" text="TurboTenant" /></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Software price</strong></td><td>$0; "no monthly subscription fee, setup fee, or contract" <Src href={S.innFaq} /></td><td>Free $0; Essentials starting at $12.42/month; Pro $16.58/month <Src href={S.ttPrice} /></td></tr>
+      <tr><td><strong>Screening price per applicant</strong></td><td>$30 to $35; income verification adds $10 <Src href={S.innFaq} /></td><td>$55 on Free; $45 on Essentials or Pro <Src href={S.ttCost} /></td></tr>
+      <tr><td><strong>Who pays for screening</strong></td><td>The applicant by default <Src href={S.innFaq} /></td><td>The renter by default; the landlord can choose to cover it <Src href={S.ttCost} /></td></tr>
+      <tr><td><strong>What the report includes</strong></td><td>Credit report, criminal background check and eviction history, from a third-party provider Innago says is "usually Experian" <Src href={S.innFaq} /></td><td>TransUnion credit report with score, nationwide criminal background check and eviction check covering all 50 states <Src href={S.ttScreen} /></td></tr>
+      <tr><td><strong>Income verification</strong></td><td>Optional, adds $10 to the applicant's fee <Src href={S.innFaq} /></td><td>Listed with Pro ("Verify income and avoid fraud") <Src href={S.ttPrice} /></td></tr>
+      <tr><td><strong>Rent by ACH</strong></td><td>$2 per payment <Src href={S.innFaq} /></td><td>$2 per payment on Free and Essentials; typically waived on Pro <Src href={S.ttTiming} /></td></tr>
+      <tr><td><strong>Rent by card</strong></td><td>2.99% <Src href={S.innFaq} /></td><td>3.49% convenience fee <Src href={S.ttTiming} /></td></tr>
+      <tr><td><strong>Who pays payment fees</strong></td><td>Tenants by default; the landlord can absorb them <Src href={S.innFaq} /></td><td>On Free and Essentials the landlord chooses to cover the ACH fee (deducted from the deposit) or pass it to the renter <Src href={S.ttTiming} /></td></tr>
+      <tr><td><strong>Days to your bank</strong></td><td>Usually 1 to 2 business days; first payment, a new funding source or a payment after a failed one is held 3 business days <Src href={S.innFaq} /></td><td>ACH 5 to 7 business days; 2 to 4 with Essentials or Pro for eligible payments under $10,000; card 1 to 3 business days <Src href={S.ttTiming} /></td></tr>
+      <tr><td><strong>Rent reporting</strong></td><td>To all 3 major bureaus for tenants who pay through Innago; past payments can be captured <Src href={S.innCredit} /></td><td>Tenant-paid, $4.99/month standard, to TransUnion and Experian (not Equifax); on-time payments only, nothing retroactive <Src href={S.ttRR} /></td></tr>
+    </tbody>
+  </table></div>
+  <p>Innago's rent reporting page doesn't list a price, so none is shown here.</p>
+
+  <h2>Which costs your applicant less?</h2>
+  <p>Innago's $30 to $35 report <Src href={S.innFaq} label="Innago" /> is $10 to $25 less than TurboTenant's $45 or $55 <Src href={S.ttCost} label="TurboTenant" />. That matters in places that cap what you can charge an applicant; see <a href="/application-fee-caps-by-state/">application fee caps by state</a>. On TurboTenant, paying for Essentials or Pro lowers the applicant's fee to $45 but doesn't waive it <Src href={S.ttCost} label="TurboTenant" />.</p>
+
+  <h2>Which costs your tenant less each month?</h2>
+  <p>By ACH, it's $2 a payment on Innago and on TurboTenant's Free and Essentials plans <Src href={S.innFaq} label="Innago" /> <Src href={S.ttTiming} label="TurboTenant" />. TurboTenant Pro typically waives it <Src href={S.ttTiming} label="TurboTenant" />. By card, on a $1,500 rent, Innago's 2.99% is $44.85 and TurboTenant's 3.49% is $52.35 (arithmetic from the published rates).</p>
+
+  <h2>Which pays you faster?</h2>
+  <p>Innago says funds usually arrive within one to two business days, with a 3-business-day hold on a tenant's first payment, a new funding source, or a payment after a failed one <Src href={S.innFaq} label="Innago" />. On TurboTenant's Free plan, standard ACH takes 5 to 7 business days; Essentials or Pro shortens eligible payments to 2 to 4 <Src href={S.ttTiming} label="TurboTenant" />.</p>
+
+  <h2>Which should you choose?</h2>
+  <ul>
+    <li><strong>You want $0 with no upsell and the cheapest applicant report:</strong> Innago.</li>
+    <li><strong>You want a TransUnion report plus income verification and fraud detection:</strong> TurboTenant. It says its income and fraud checks are powered by Snappt <Src href={S.ttScreen} label="TurboTenant" />, and its pricing page lists income verification with Pro <Src href={S.ttPrice} label="TurboTenant" />.</li>
+    <li><strong>Your tenants want rent reporting to all three bureaus:</strong> Innago reports to all three <Src href={S.innCredit} label="Innago" />; TurboTenant reports to two <Src href={S.ttRR} label="TurboTenant" />. Details on <a href="/rent-reporting-services-compared/">rent reporting services compared</a>.</li>
+  </ul>
+  <AffCTA ids={["innago"]}>Want to try the free option?</AffCTA>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/innago-free-landlord-software-fees/">Is Innago really free?</a></li>
+    <li><a href="/turbotenant-vs-rentredi/">TurboTenant vs RentRedi</a></li>
+    <li><a href="/rent-collection-app-fees/">Rent collection app fees compared</a></li>
+    <li><a href="/tenant-screening-report-comparison/">Tenant screening reports compared</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+  <p class="meta">The Innago links are affiliate links; the TurboTenant link is an ordinary link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+</Base>

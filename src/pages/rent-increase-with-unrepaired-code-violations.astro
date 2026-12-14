@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.4',
+  dc: 'https://code.dccouncil.gov/us/dc/council/code/sections/42-3502.08',
+  ny: 'https://hcr.ny.gov/system/files/documents/2023/11/fact-sheet-14-11-2023.pdf',
+  sea: 'https://www.seattle.gov/construction-and-inspections/codes/common-code-questions/housing-cost-increases',
+};
+const updated = '2026-12-14';
+const title = 'Can a Landlord Raise the Rent While Repairs Are Outstanding? Code-Violation Rules';
+const description = "Where the law blocks a rent increase on a unit with uncorrected code violations: California Civil Code 1942.4, D.C.'s rent stabilization rule, New York rent reduction orders for rent-stabilized apartments, and Seattle's housing-cost rule. What triggers each, and the tenant's remedy. Linked to each source.";
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">"How is my landlord allowed to raise the rent every year when the dishwasher has been broken since 2023?" Some places do tie rent increases to the condition of the unit, but the rules below apply only after a government inspector or agency has found a problem. This page covers four of them and what each requires.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>California:</strong> no rent increase notice, rent demand or 3-day notice while a housing inspector's written notice of substandard conditions has gone unabated for 35 days without good cause <Src href={S.ca} label="Cal. Civ. 1942.4(a)" />. <strong>D.C. (rent-stabilized units):</strong> no increase above base rent unless the unit and common areas are in substantial compliance with the housing regulations <Src href={S.dc} label="D.C. Code 42-3502.08(a)(1)(A)" />. <strong>New York (rent-stabilized):</strong> a DHCR rent reduction order for decreased services bars further increases until DHCR issues a rent restoration order <Src href={S.ny} label="DHCR Fact Sheet #14" />. <strong>Seattle:</strong> no increase in rent or other monthly housing costs once the city determines the unit fails its rental inspection checklist <Src href={S.sea} label="Seattle SDCI (SMC 22.206.180)" />.</div>
+
+  <h2>Rent increase bans tied to code violations</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Place</th><th>What triggers the ban</th><th>What's barred</th><th>Tenant's remedy</th></tr></thead>
+    <tbody>
+      <tr id="ca"><td>California (statewide)</td><td>All of these: the unit substantially lacks a habitability standard in Civ. 1941.1 or is substandard under the Health and Safety Code; a housing enforcement officer inspected and notified the landlord in writing; the conditions stay unabated 35 days after that notice without good cause; and the tenant didn't cause them <Src href={S.ca} label="Civ. 1942.4(a)(1)-(4)" /></td><td>Demanding or collecting rent, issuing a notice of rent increase, or serving a 3-day notice to pay rent or quit <Src href={S.ca} label="1942.4(a)" /></td><td>Actual damages plus special damages of $100 to $5,000, with attorney's fees and costs to the prevailing party; small claims court if within its limit; the court may order repairs <Src href={S.ca} label="1942.4(b),(c),(e)" /></td></tr>
+      <tr id="dc"><td>District of Columbia (rent stabilization program)</td><td>The unit and common elements aren't in substantial compliance with the housing regulations, unless the tenant caused it. Evidence is limited to Department of Buildings violation notices and other proof the Rental Housing Commission accepts by rule <Src href={S.dc} label="42-3502.08(a)(1)(A)" /></td><td>Any increase above base rent <Src href={S.dc} label="42-3502.08(a)(1)" /></td><td>Where violations are excessive and prolonged and uncorrected, the Rent Administrator may roll rents back until they're abated <Src href={S.dc} label="42-3502.08(a)(2)" /></td></tr>
+      <tr id="ny"><td>New York (rent-stabilized apartments)</td><td>DHCR finds, on a tenant complaint, that the owner failed to maintain required services and issues a rent reduction order <Src href={S.ny} label="DHCR FS #14" /></td><td>Further rent increases, until DHCR issues a rent restoration order. The rent is generally reduced by the most recent lease guideline adjustment <Src href={S.ny} label="DHCR FS #14" /></td><td>The reduction runs from the first day of the month after DHCR serves the complaint on the owner. Restoration requires every service in the order to be fixed <Src href={S.ny} label="DHCR FS #14" /></td></tr>
+      <tr id="sea"><td>Seattle</td><td>The city's Department of Construction and Inspections determines the unit doesn't comply with the Rental Registration and Inspection Ordinance checklist <Src href={S.sea} label="Seattle SDCI" /></td><td>Increases in rent and other periodic or monthly housing costs, such as storage, parking or utilities <Src href={S.sea} label="Seattle SDCI" /></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the source reviewed doesn't state that item.</p>
+
+  <h2>Does a tenant's complaint alone stop an increase?</h2>
+  <p>Not under these rules. Each one turns on an official finding: a housing officer's written notice and 35 days in California <Src href={S.ca} label="Civ. 1942.4(a)(2),(3)" />, violation notices or other accepted proof in D.C. <Src href={S.dc} label="42-3502.08(a)(1)(A)" />, a DHCR order in New York <Src href={S.ny} label="DHCR FS #14" />, and a city determination in Seattle <Src href={S.sea} label="Seattle SDCI" />. DHCR recommends that a tenant first contact the owner in writing and file a complaint if that doesn't fix the problem <Src href={S.ny} label="DHCR FS #14" />.</p>
+  <p>A complaint can still matter in another way. In many states, a rent increase soon after a tenant complains to the landlord or a code agency is presumed to be retaliation. Those windows are on <a href="/retaliation-rent-increase-after-tenant-complaint/">rent increases after a tenant complaint</a>.</p>
+
+  <h2>What about D.C. units that pass inspection?</h2>
+  <p>D.C. treats a building as in substantial compliance if all substantial violations cited at the last inspection before the increase were abated within 45 days (or the time the Department of Buildings allowed) and the abatement was certified; tenants get 10 days' notice and a chance to contest a certification <Src href={S.dc} label="42-3502.08(b)(1)" />. A tenant who refuses without good cause to let the inspector or the landlord's repair crew in, after at least 5 days' written notice, waives the right to challenge the increase on those grounds <Src href={S.dc} label="42-3502.08(c)" />.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Fix anything cited by a code inspector before sending a rent increase notice. In California, an unabated notice can also block collecting rent and serving a 3-day notice <Src href={S.ca} label="1942.4(a)" />.</li>
+    <li>Keep the inspector's notice and proof of the repair date.</li>
+    <li>In Seattle, give the 180 days' written notice the city requires for any housing cost increase <Src href={S.sea} label="Seattle SDCI" />.</li>
+    <li>Check your state's notice period too: <a href="/rent-increase-notice-requirements-by-state/">rent increase notice requirements by state</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/retaliation-rent-increase-after-tenant-complaint/">Rent increases after a tenant complaint</a></li>
+    <li><a href="/rent-increase-notice-requirements-by-state/">Rent increase notice requirements</a></li>
+    <li><a href="/landlord-appliance-repair-duties/">Appliance repair duties</a></li>
+    <li><a href="/tenant-repair-and-deduct-rules-by-state/">Tenant repair-and-deduct rules</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

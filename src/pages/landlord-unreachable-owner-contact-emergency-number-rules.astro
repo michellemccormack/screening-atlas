@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  tx: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.060',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  az: 'https://www.azleg.gov/ars/33/01322.htm',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.181',
+  oh18: 'https://codes.ohio.gov/ohio-revised-code/section-5321.18',
+  oh07: 'https://codes.ohio.gov/ohio-revised-code/section-5321.07',
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.50.html',
+};
+const updated = '2026-12-14';
+const title = "Landlord Not Responding? Owner Contact, Emergency Number and Notice Rules by State";
+const description = "Which states make a landlord give tenants the owner's or manager's name and address and an emergency phone number, what happens when they don't, and who counts as the landlord's agent for notices, in Texas, Washington, Oregon, Arizona, Minnesota, Ohio and Florida. Linked to each statute.";
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant sends text after text about a repair and gets nothing back. Before any repair remedy can work, the tenant needs to know who the landlord legally is and where a written notice has to go. Many states require landlords to hand over that information at move-in, a few require an emergency phone number, and several say what happens when a landlord doesn't: the person collecting rent becomes the landlord's agent for notices, or the landlord can't sue for rent until it's disclosed. This page covers seven states.</p>
+
+  <div class="note"><strong>The short version.</strong> Texas requires every landlord to give tenants a phone number for reporting emergencies, answered 24 hours a day where there's an on-site office <Src href={S.tx} label="Tex. Prop. 92.020" />, and to disclose the record owner and any off-site management company within 7 days of a request <Src href={S.tx} label="92.201" />. Washington, Oregon, Arizona, Minnesota, Ohio and Florida require the landlord's or manager's name and address in writing, usually at or before the start of the tenancy. If a landlord skips it, Oregon, Arizona and Minnesota (and Washington, for out-of-state landlords) make the manager or the person who collects rent the landlord's agent for notices <Src href={S.or} label="ORS 90.305(3)" /> <Src href={S.az} label="A.R.S. 33-1322(D)" /> <Src href={S.mn} label="Minn. 504B.181 subd. 3" /> <Src href={S.wa} label="RCW 59.18.060(16)" />.</div>
+
+  <h2>Owner and manager disclosure by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What must be disclosed, and when</th><th>If the landlord doesn't</th></tr></thead>
+    <tbody>
+      <tr id="tx"><td>Texas</td><td>Name and address of the holder of record title, and the name and street address of any off-site management company. Given in writing within 7 days after a tenant's request, posted, or included in the lease or written rules <Src href={S.tx} label="Tex. Prop. 92.201(a),(b)" /></td><td>After a written notice giving 7 more days, the tenant can get a court order, discovery costs, one month's rent plus $100, court costs and attorney's fees, and can end the lease without going to court <Src href={S.tx} label="92.202, 92.205(a)" />. The landlord has a defense if the tenant owes rent when giving the notice, except for bad-faith false information <Src href={S.tx} label="92.206" /></td></tr>
+      <tr id="wa"><td>Washington</td><td>Name and address of the landlord, on the rental agreement or posted on the premises. Changes go to the tenant in writing immediately. An out-of-state landlord must also name an in-county agent for notices and service <Src href={S.wa} label="RCW 59.18.060(16)" /></td><td>If an out-of-state landlord names no in-county agent, the person rent is paid to is the agent <Src href={S.wa} label="RCW 59.18.060(16)" /></td></tr>
+      <tr id="or"><td>Oregon</td><td>Name and address of the manager, and of an owner or a person authorized to receive notices and service, in writing at or before the start of the tenancy; kept current <Src href={S.or} label="ORS 90.305(1),(2)" /></td><td>A person authorized to manage the premises or to enter into rental agreements who fails to disclose becomes the landlord's agent for service and for notices and demands <Src href={S.or} label="ORS 90.305(3)" /></td></tr>
+      <tr id="az"><td>Arizona</td><td>Name and address of the manager, and of an owner or a person authorized to receive notices and service, in writing at or before the start of the tenancy; kept current and given again on request <Src href={S.az} label="A.R.S. 33-1322(A),(C)" /></td><td>The person who fails to comply becomes the landlord's agent for notices and service, and for performing the landlord's obligations using the rent collected <Src href={S.az} label="33-1322(D)" /></td></tr>
+      <tr id="mn"><td>Minnesota</td><td>Name and address of the manager, and of the landlord or an agent for notices and service, in the lease or in writing before the tenancy starts, and posted in a conspicuous place on the premises <Src href={S.mn} label="Minn. 504B.181 subd. 1-2" /></td><td>A caretaker, manager or the person rent is paid to is the agent for notices <Src href={S.mn} label="subd. 3" />. No action for rent or possession unless the information was disclosed or known to the tenant at least 30 days before the case is filed <Src href={S.mn} label="subd. 4" /></td></tr>
+      <tr id="oh"><td>Ohio</td><td>Name and address of the owner and any agent in every written rental agreement; for an oral agreement, a written notice at the start of occupancy <Src href={S.oh18} label="ORC 5321.18(A),(B)" /></td><td>The landlord waives the written notices that the tenant's rent-deposit remedy normally requires <Src href={S.oh18} label="5321.18(C)" /></td></tr>
+      <tr id="fl"><td>Florida</td><td>Name and address of the landlord or a person authorized to receive notices, in writing at or before the start of the tenancy; changes delivered to the residence or by email under 83.505 <Src href={S.fl} label="Fla. Stat. 83.50" /></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute reviewed doesn't address that item.</p>
+
+  <h2>Does a landlord have to give an emergency phone number?</h2>
+  <p>In Texas, yes. A landlord with an on-site management or superintendent's office must give tenants a number answered 24 hours a day for reporting emergencies about conditions that materially affect an ordinary tenant's health or safety, and post it outside the office <Src href={S.tx} label="Tex. Prop. 92.020(a),(b)" />. Every other Texas landlord must still give tenants a number for reporting those emergencies <Src href={S.tx} label="92.020(d)" />. None of the other six statutes on this page requires an emergency phone number.</p>
+
+  <h2>Where should a tenant send a repair notice?</h2>
+  <ul>
+    <li>To the name and address the landlord disclosed under the statutes above.</li>
+    <li>If none was given: in Oregon and Arizona, the manager or person authorized to sign leases who failed to disclose becomes the landlord's agent for notices <Src href={S.or} label="ORS 90.305(3)" /> <Src href={S.az} label="A.R.S. 33-1322(D)" />; in Minnesota, a caretaker, manager or the person rent is paid to <Src href={S.mn} label="Minn. 504B.181 subd. 3" />; in Washington, the person rent is paid to when an out-of-state landlord named no agent <Src href={S.wa} label="RCW 59.18.060(16)" />.</li>
+    <li>In Texas, a managing or leasing agent is the landlord's agent for disclosure notices and for government notices about code violations, and if the landlord's name and Texas business address weren't given in writing, so is the person who collects the rent <Src href={S.tx} label="Tex. Prop. 92.207" />.</li>
+    <li>In Ohio, the tenant's repair notice goes to the person or place where rent is normally paid <Src href={S.oh07} label="ORC 5321.07(A)" />.</li>
+  </ul>
+  <p>Texts may not count as written notice. Which states accept email, and on what conditions, is on <a href="/texts-and-emails-as-legal-notice-landlord-tenant/">texts and emails as legal notice</a>.</p>
+
+  <h2>What can a tenant do when the landlord doesn't answer?</h2>
+  <p>The remedies depend on the state and usually start with a written notice. Ohio is one example: after written notice, if the landlord doesn't fix the problem within a reasonable time or 30 days, whichever is sooner, a tenant who is current on rent may deposit rent with the court clerk or ask the court to order repairs and reduce the rent <Src href={S.oh07} label="ORC 5321.07(B)" />. That remedy doesn't apply to a landlord with three or fewer units who says so in writing, or to student tenants <Src href={S.oh07} label="5321.07(C),(D)" />. Other states' repair remedies are on <a href="/tenant-repair-and-deduct-rules-by-state/">tenant repair-and-deduct rules</a>.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Put the owner's and manager's names and addresses, and an address for notices, in every lease.</li>
+    <li>In Texas, give every tenant an emergency number, answered 24 hours a day if you have an on-site office.</li>
+    <li>When the owner or manager changes, send tenants the new information in writing. Washington, Oregon and Arizona require it to be kept current <Src href={S.wa} label="RCW 59.18.060(16)" /> <Src href={S.or} label="ORS 90.305(2)" /> <Src href={S.az} label="A.R.S. 33-1322(C)" />.</li>
+    <li>In Minnesota, post the notice on the premises too. A missing disclosure can block a later case for rent or possession <Src href={S.mn} label="504B.181 subd. 4" />.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/texts-and-emails-as-legal-notice-landlord-tenant/">Texts and emails as legal notice</a></li>
+    <li><a href="/required-lease-disclosures-by-state/">Required lease disclosures by state</a></li>
+    <li><a href="/selling-a-rental-with-tenants-deposit-transfer-notice/">Selling a rental with tenants: notice of the new owner</a></li>
+    <li><a href="/landlord-appliance-repair-duties/">Appliance repair duties</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

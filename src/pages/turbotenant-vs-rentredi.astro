@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  ttPrice: 'https://www.turbotenant.com/pricing/',
+  ttCost: 'https://support.turbotenant.com/en/articles/6362365-what-s-the-difference-between-a-rental-application-and-a-screening-report',
+  ttScreen: 'https://www.turbotenant.com/tenant-screening/',
+  ttTiming: 'https://support.turbotenant.com/en/articles/4522996-how-long-do-rent-payments-take-to-process',
+  ttRR: 'https://support.turbotenant.com/en/articles/6308470-how-does-rent-reporting-work-for-landlords',
+  rrPrice: 'https://rentredi.com/pricing/',
+  rrScreen: 'https://help.rentredi.com/en/articles/3781770-how-tenant-screening-works',
+  rrFees: 'https://help.rentredi.com/en/articles/4474091-convenience-fees-for-rent-payments',
+  rrPayFaq: 'https://help.rentredi.com/en/articles/8473991-rentredi-payments-faqs',
+  rrRR: 'https://help.rentredi.com/en/articles/4923149-report-rent-to-credit-bureaus',
+  rrLL: 'https://help.rentredi.com/en/articles/8280939-landlord-paid-credit-boosting',
+};
+const updated = '2026-12-14';
+const title = 'TurboTenant vs RentRedi: Price, Screening Fees, Rent Payment Fees and Payout Times';
+const description = 'TurboTenant and RentRedi compared for small landlords: free plan vs flat subscription, what applicants pay for screening, ACH and card fees, days to payout and rent reporting to the credit bureaus, from each company\'s own pricing and help pages (checked Dec 14, 2026).';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">The basic trade: TurboTenant has a $0 plan and charges more per transaction, while RentRedi charges every landlord a subscription and charges less per transaction. Which one costs less depends on how many applicants and rent payments you have. All figures are from each company's own pricing and help pages as of December 14, 2026.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>TurboTenant</strong>: software $0 on Free, Essentials from $12.42/month, Pro $16.58/month <Src href={S.ttPrice} label="TurboTenant" />; applicants pay $55 (Free) or $45 (Essentials or Pro) for screening <Src href={S.ttCost} label="TurboTenant" />; ACH $2 per payment except on Pro, where it's typically waived <Src href={S.ttTiming} label="TurboTenant" />. <strong>RentRedi</strong>: one plan with every feature, $12/month billed annually, $20/month on the 6-month plan or $29.95 month to month <Src href={S.rrPrice} label="RentRedi" />; applicants pay $39.99, or $49.99 with income verification <Src href={S.rrPrice} label="RentRedi" />; ACH $1 per payment <Src href={S.rrFees} label="RentRedi" />.</div>
+
+  <h2>Side by side</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th><Aff id="turbotenant" href="https://www.turbotenant.com/" text="TurboTenant" /></th><th><Aff id="rentredi" href="https://rentredi.com/" text="RentRedi" /></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Software price</strong></td><td>Free $0; Essentials starting at $12.42/month; Pro $16.58/month <Src href={S.ttPrice} /></td><td>$12/month billed annually, $20/month billed every 6 months, $29.95 billed monthly; same features on all three; 30-day money-back guarantee <Src href={S.rrPrice} /></td></tr>
+      <tr><td><strong>Screening price per applicant</strong></td><td>$55 on Free; $45 on Essentials or Pro <Src href={S.ttCost} /></td><td>$39.99 credit, criminal and eviction; $49.99 with Plaid income verification <Src href={S.rrPrice} /></td></tr>
+      <tr><td><strong>Who pays for screening</strong></td><td>Renter by default; the landlord can choose to cover it <Src href={S.ttCost} /></td><td>Tenant-paid <Src href={S.rrPrice} /></td></tr>
+      <tr><td><strong>Credit bureau</strong></td><td>TransUnion <Src href={S.ttScreen} /></td><td>TransUnion, with ResidentScore <Src href={S.rrScreen} /></td></tr>
+      <tr><td><strong>Eviction and criminal search</strong></td><td>Eviction check covering all 50 states and D.C. (over 27 million records); criminal check of over 300 million records <Src href={S.ttScreen} /></td><td>Eviction database of more than 27 million records across all 50 states and D.C.; over 370 million state and national criminal records <Src href={S.rrScreen} /></td></tr>
+      <tr><td><strong>Rent by ACH</strong></td><td>$2 per payment on Free and Essentials; typically waived on Pro <Src href={S.ttTiming} /></td><td>$1.00 per payment <Src href={S.rrFees} /></td></tr>
+      <tr><td><strong>Rent by card</strong></td><td>3.49% <Src href={S.ttTiming} /></td><td>3.1% + $0.30; debit cards are charged the card rate <Src href={S.rrFees} /></td></tr>
+      <tr><td><strong>Who pays payment fees</strong></td><td>On Free and Essentials, the landlord chooses to cover the ACH fee (deducted from the deposit) or pass it to the renter <Src href={S.ttTiming} /></td><td>Tenant by default; the landlord can cover the ACH fee, the card fee or both, deducted from the payment <Src href={S.rrFees} /></td></tr>
+      <tr><td><strong>Days to your bank</strong></td><td>ACH 5 to 7 business days; 2 to 4 with Essentials or Pro for eligible payments under $10,000; card 1 to 3 business days <Src href={S.ttTiming} /></td><td>Typically 2 to 3 business days; funds usually pulled the same day if paid before 2 PM ET <Src href={S.rrPayFaq} /></td></tr>
+      <tr><td><strong>Rent reporting</strong></td><td>Tenant-paid, $4.99/month standard; TransUnion and Experian, not Equifax; on-time payments only; no past payments <Src href={S.ttRR} /></td><td>TransUnion, Equifax and Experian; $3.99 to $5.99/month by plan <Src href={S.rrRR} />. Landlord can pay instead: $5.99/month per enrolled unit, plus $5.99 per past payment reported (up to 24 months) if chosen <Src href={S.rrLL} /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Which is cheaper for a landlord with one or two units?</h2>
+  <p>If you pass fees to tenants, TurboTenant's Free plan costs you $0 <Src href={S.ttPrice} label="TurboTenant" />, while RentRedi costs at least $144 a year on the annual plan ($12 × 12, from its pricing page) <Src href={S.rrPrice} label="RentRedi" />. If you absorb the ACH fee yourself, RentRedi saves $1 per payment against TurboTenant Free ($1 vs $2) <Src href={S.rrFees} label="RentRedi" /> <Src href={S.ttTiming} label="TurboTenant" />. One tenant paying by ACH for 12 months is $12 a year, so the per-payment saving alone doesn't cover RentRedi's subscription at that size.</p>
+
+  <h2>Which is cheaper for your applicants?</h2>
+  <p>RentRedi's $39.99 report <Src href={S.rrPrice} label="RentRedi" /> is $5.01 less than TurboTenant's $45 on Essentials or Pro and $15.01 less than $55 on Free <Src href={S.ttCost} label="TurboTenant" />. Both pull TransUnion credit <Src href={S.ttScreen} label="TurboTenant" /> <Src href={S.rrScreen} label="RentRedi" />. If your state caps screening fees, check <a href="/application-fee-caps-by-state/">application fee caps by state</a> before passing either price through.</p>
+
+  <h2>Which pays rent out faster?</h2>
+  <p>RentRedi says payments typically take 2 to 3 business days <Src href={S.rrPayFaq} label="RentRedi" />. TurboTenant's standard ACH takes 5 to 7 business days on the Free plan; Essentials or Pro gets eligible payments under $10,000 in 2 to 4 <Src href={S.ttTiming} label="TurboTenant" />.</p>
+
+  <h2>Rent reporting: which helps tenants more?</h2>
+  <p>RentRedi reports to all three bureaus <Src href={S.rrRR} label="RentRedi" />; TurboTenant reports to TransUnion and Experian only <Src href={S.ttRR} label="TurboTenant" />. RentRedi also lets the landlord pay for reporting and for up to 24 months of past payments <Src href={S.rrLL} label="RentRedi" />, while TurboTenant's reporting is tenant-paid and can't be added retroactively <Src href={S.ttRR} label="TurboTenant" />. Other options are on <a href="/rent-reporting-services-compared/">rent reporting services compared</a>.</p>
+
+  <h2>Which should you choose?</h2>
+  <ul>
+    <li><strong>You want to pay nothing and pass fees to tenants:</strong> TurboTenant Free.</li>
+    <li><strong>You want lower per-payment and screening fees and faster payouts, and will pay a subscription:</strong> RentRedi.</li>
+    <li><strong>You'd pay for TurboTenant Essentials or Pro anyway:</strong> compare its $12.42 to $16.58 a month <Src href={S.ttPrice} label="TurboTenant" /> with RentRedi's $12 to $29.95 <Src href={S.rrPrice} label="RentRedi" />, then add your own payment volume.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/innago-vs-turbotenant/">Innago vs TurboTenant</a></li>
+    <li><a href="/rentec-direct-vs-turbotenant-tenant-screening/">Rentec Direct vs TurboTenant</a></li>
+    <li><a href="/rent-collection-app-fees/">Rent collection app fees compared</a></li>
+    <li><a href="/tenant-screening-report-comparison/">Tenant screening reports compared</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+  <p class="meta">The TurboTenant and RentRedi links are ordinary links, not affiliate links. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+</Base>
