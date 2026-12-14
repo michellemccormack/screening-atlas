@@ -4,23 +4,53 @@ import Src from '../components/Src.astro';
 const S = {
   expArt: 'https://www.experian.com/rentbureau/rental-payment.html',
   exp: 'https://www.experian.com/rental-property-solutions/rentbureau',
+  expRh: 'https://www.experian.com/rental-property-solutions/rentbureau/rental-history',
+  expCfpb: 'https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/consumer-reporting-companies/companies-list/experian-rent-bureau/',
   lnx: 'https://consumer.risk.lexisnexis.com/',
   sr: 'https://saferentsolutions.com/consumer-support/',
+  dojSr: 'https://www.justice.gov/crt/media/1310736/dl?inline=',
+  rp: 'https://www.realpage.com/support/consumer/',
+  ap: 'https://www.appfolio.com/consumer',
+  sm: 'https://www.mysmartmove.com/transunion-smartmove-frequently-asked-questions/tenant-frequently-asked-questions',
+  smCfpb: 'https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/consumer-reporting-companies/companies-list/trans-union-smart-move/',
   cfpbCsv: 'https://files.consumerfinance.gov/f/documents/cfpb-consumer-reporting-companies_list_2025.csv',
+  cfpbReview: 'https://www.consumerfinance.gov/rules-policy/tenant-background-checks/review-your-rental-background-check/',
+  cfpbDenied: 'https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-my-rental-application-is-denied-because-of-a-tenant-screening-report-en-2105/',
   a: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681a.htm',
   j: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681j.htm',
   i: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm',
+  c: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681c.htm',
 };
-const updated = '2026-12-06';
+const updated = '2026-12-14';
 const title = "Rental History Report: How to Get Your Free Copy (2026)";
-const description = "How to get your rental history report in 2026: what Experian RentBureau, SafeRent and LexisNexis keep, what it includes, and how to request a free copy.";
-const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+const description = "How to get your rental history report in 2026: request free copies from Experian RentBureau, LexisNexis, SafeRent, RealPage and AppFolio, check court records, and dispute errors.";
+const faq = [
+  { q: "How do I get my rental history?", a: "Request your own file from the companies that keep rental history. Experian says you can request a copy of your RentBureau Consumer Profile by completing a request form and mailing it in, or by calling 1-877-704-4519, and names LexisNexis and CoreLogic as the other major companies that provide tenant history reports. A company that keeps nationwide files on tenant history must give you one free disclosure every 12 months on request." },
+  { q: "How can I check my rental history for free?", a: "Ask each rental history company for your free annual disclosure. Experian RentBureau, SafeRent Solutions and the other tenant screening companies on the CFPB's list are marked as offering a free report. If you know which company a prospective landlord uses, ask that one first so you see the same report the landlord will see." },
+  { q: "How do I get a free copy of my rental report?", a: "For Experian RentBureau, mail the request form to P.O. Box 26, Allen, TX 75013, or call 877-704-4519. For SafeRent Solutions, email its Consumer File Disclosure Request Form to Consumer@SafeRentSolutions.com or call (888) 333-2413 if you screened with a SafeRent client. LexisNexis lets you request a Consumer Disclosure Report online, by mail with its printable form, or by phone." },
+  { q: "Can I get a free Experian RentBureau report?", a: "Yes. The CFPB says Experian RentBureau will provide one free report every 12 months if you request it. You can request it by mailing in the request form or by calling 877-704-4519." },
+  { q: "Does rental history show up on a credit report?", a: "Sometimes. The CFPB says Experian includes some positive rent data it receives from Experian RentBureau in its standard credit reports, and Experian says that positive rental payment history is shared only with the Experian credit bureau, not TransUnion or Equifax. Unpaid rent sent to collections can appear on credit reports under separate rules." },
+  { q: "Is a rental history report the same as an eviction record?", a: "No. A rental history report is built mainly from rent payment data reported by landlords, property managers and rent reporting services, such as leases, late payments and rental debts. Evictions come from court records. SafeRent, for example, keeps reportable housing court data in its own database. Check both." },
+  { q: "Can landlords check rental history?", a: "Yes. Experian says property managers and landlords use RentBureau profiles to screen rental applicants, and a landlord can also contact your previous landlord directly. If a landlord turns you down or charges you more because of a report, it must tell you and give you the reporting company's contact details." },
+  { q: "What if my rental history report is wrong?", a: "Dispute it with the company that reported it, in writing, with copies of supporting documents such as your lease, rent ledger or proof of payment. The company must reinvestigate free of charge, generally within 30 days, and must delete or correct information that is inaccurate, incomplete or can't be verified." },
+];
+const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+const schema = [{ "@context": "https://schema.org", "@type": "Article", headline: title, description: description, dateModified: updated }, faqSchema];
 ---
 <Base title={title} noSuffix description={description} updated={updated} schema={schema}>
   <h1>{title}</h1>
   <p class="lede">A "rental history report" is the record of where you've rented and how you paid: leases, on-time and late payments, unpaid balances sent to collections. It isn't the same as a credit report, and most renters have never seen theirs. This page covers who keeps rental history, what's in it, and how to get your own copy for free before a landlord pulls it.</p>
 
-  <div class="note"><strong>The short version.</strong> Experian RentBureau calls itself "the largest and most widely used rental payment database" <Src href={S.exp} label="Experian" />, and Experian names LexisNexis and SafeRent Solutions as the other major providers of rental history reports <Src href={S.expArt} label="Experian" />. A company that keeps nationwide files on "residential or tenant history" must give you one free file disclosure every 12 months when you ask <Src href={S.a} label="15 U.S.C. 1681a(x)" /> <Src href={S.j} label="1681j(a)(1)" />. For RentBureau, call 877-704-4519 or mail its request form <Src href={S.expArt} label="Experian" />.</div>
+  <div class="note"><strong>The short version.</strong> Experian RentBureau calls itself "the largest and most widely used rental payment database" <Src href={S.exp} label="Experian" />, and Experian names LexisNexis and CoreLogic as the other major companies that provide tenant history reports <Src href={S.expRh} label="Experian" />. A company that keeps nationwide files on "residential or tenant history" must give you one free file disclosure every 12 months when you ask <Src href={S.a} label="15 U.S.C. 1681a(x)" /> <Src href={S.j} label="1681j(a)(1)" />. For RentBureau, call 877-704-4519 or mail its request form <Src href={S.expArt} label="Experian" />.</div>
+
+  <h2>Step by step: how to check your rental history for free</h2>
+  <ol>
+    <li><strong>Ask which company the landlord uses.</strong> Experian recommends connecting with your prospective landlord to find out which reporting agency it uses if you want to see the exact report being accessed <Src href={S.expRh} label="Experian" />.</li>
+    <li><strong>Request your Experian RentBureau profile</strong> by mailing in the request form or calling 1-877-704-4519 <Src href={S.expRh} label="Experian" />.</li>
+    <li><strong>Request your files from the other rental history and screening companies</strong> in the table below, especially any company named by a landlord you applied with.</li>
+    <li><strong>Check eviction court records too,</strong> because evictions come from the courts, not from rent payment data. See <a href="/check-your-eviction-record-free/">how to check your own eviction record for free</a> and the <a href="/eviction-records-official-court-portals/">official court portals by state</a>.</li>
+    <li><strong>Review each report</strong> for leases, payments or balances that aren't yours or are wrong, and <a href="#dispute">dispute errors</a> in writing.</li>
+  </ol>
 
   <h2>What does a rental history report include?</h2>
   <p>Experian says a RentBureau profile typically includes <Src href={S.expArt} label="Experian" />:</p>
@@ -32,30 +62,42 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li>Rental-related collections activity</li>
   </ul>
   <p>The data comes from property managers, landlords and third-party rent reporting services, and property managers and landlords use the resulting profiles to screen applicants <Src href={S.expArt} label="Experian" />. Not every landlord reports; if yours doesn't, Experian says you won't see any benefit from RentBureau <Src href={S.expArt} label="Experian" />.</p>
-  <p>Eviction cases are a separate source: court records. SafeRent, for example, keeps "reportable housing court data" in its own database <Src href={S.sr} label="SafeRent" />. To check those, see <a href="/check-your-eviction-record-free/">how to check your own eviction record for free</a>.</p>
+  <p>Screening companies combine rental history with other records. AppFolio, for example, says its reports may include credit information, rental history, and publicly available landlord-tenant and criminal records, and that it gets rental history from Experian RentBureau <Src href={S.ap} label="AppFolio" />. Eviction cases are a separate source: court records. SafeRent, for example, keeps "reportable housing court data" in its own database <Src href={S.sr} label="SafeRent" />.</p>
 
   <h2>Does rental history show up on my credit report?</h2>
   <p>Sometimes, and only on one bureau's report for RentBureau data. The CFPB's list says Experian "includes some positive rent data it receives from Experian RentBureau in its standard credit reports" <Src href={S.cfpbCsv} label="CFPB list, Jan 2025" />. Experian says that positive rental payment history is shared only with the Experian credit bureau and isn't furnished to TransUnion or Equifax, so only scores based on your Experian report reflect it <Src href={S.expArt} label="Experian" />. Rent reporting services can report to one or more bureaus; compare them on <a href="/rent-reporting-services-compared/">rent reporting services compared</a>. Unpaid rent that goes to collections follows different rules; see <a href="/reporting-unpaid-rent-to-credit-bureaus/">reporting unpaid rent to credit bureaus</a>.</p>
 
   <h2>How do I get my rental history report for free?</h2>
+  <p>A company that compiles and maintains files on consumers nationwide relating to "residential or tenant history" is a nationwide specialty consumer reporting agency <Src href={S.a} label="15 U.S.C. 1681a(x)" />. It must give you your disclosure once during any 12-month period on request, without charge <Src href={S.j} label="1681j(a)(1)" />, no later than 15 days after receiving the request <Src href={S.j} label="1681j(a)(2)" />.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Company</th><th>How to request</th><th>Free report (CFPB list)</th></tr></thead>
     <tbody>
-      <tr><td>Experian RentBureau</td><td>Mail the request form or call 877-704-4519 <Src href={S.expArt} label="Experian" />. Mailing address on the CFPB list: P.O. Box 26, Allen, TX 75013 <Src href={S.cfpbCsv} label="CFPB" /></td><td>Yes <Src href={S.cfpbCsv} label="CFPB" /></td></tr>
-      <tr><td>SafeRent Solutions</td><td>Consumer File Disclosure Request Form by email, or call (888) 333-2413 if you've screened with a SafeRent client <Src href={S.sr} label="SafeRent" />. Details on our <a href="/saferent-on-credit-report-what-it-means/">SafeRent page</a></td><td>Yes <Src href={S.cfpbCsv} label="CFPB" /></td></tr>
-      <tr><td>LexisNexis Risk Solutions</td><td>Request a Consumer Disclosure Report online, by mail with the printable form, or by phone; LexisNexis says the FACT Act entitles you to one free copy of your applicable consumer report from certain consumer reporting agencies in a 12-month period <Src href={S.lnx} label="LexisNexis" /></td><td>Yes <Src href={S.cfpbCsv} label="CFPB" /></td></tr>
+      <tr><td>Experian RentBureau</td><td>Complete a request form and mail it in, or call 1-877-704-4519 <Src href={S.expRh} label="Experian" />. Mailing address on the CFPB list: P.O. Box 26, Allen, TX 75013. The CFPB says it provides one free report every 12 months on request <Src href={S.expCfpb} label="CFPB" /></td><td>Yes <Src href={S.cfpbCsv} label="CFPB" /></td></tr>
+      <tr><td>SafeRent Solutions (formerly CoreLogic Rental Property Solutions)</td><td>If you haven't screened with a SafeRent client, complete the Consumer File Disclosure Request Form and email it with supporting documentation to Consumer@SafeRentSolutions.com; if you have, you can also call (888) 333-2413. Sent within three business days <Src href={S.sr} label="SafeRent" />. Mail: P.O. Box 3890, Coppell, TX 75019 <Src href={S.cfpbCsv} label="CFPB" />. A U.S. Department of Justice court filing notes SafeRent "was formerly known as CoreLogic Rental Property Solutions, LLC" <Src href={S.dojSr} label="DOJ" />. Details on our <a href="/saferent-on-credit-report-what-it-means/">SafeRent page</a></td><td>Yes <Src href={S.cfpbCsv} label="CFPB" /></td></tr>
+      <tr><td>LexisNexis Risk Solutions</td><td>Request a Consumer Disclosure Report online, by mail with the printable form, or by phone; LexisNexis says the FACT Act entitles you to one free copy of your applicable consumer report from certain consumer reporting agencies in a 12-month period <Src href={S.lnx} label="LexisNexis" /></td><td>Yes (listed under supplementary reports) <Src href={S.cfpbCsv} label="CFPB" /></td></tr>
+      <tr><td>RealPage (LeasingDesk)</td><td>Provide at least two of: copy of state ID, last four digits of SSN, date of birth, last 3 addresses, plus a statement requesting a copy and the apartment community and its city and state. Fax 1-800-866-8736 or mail LeasingDesk Screening Consumer Relations, 2201 Lakeside Blvd., Richardson, TX 75082; phone 1-866-934-1124 <Src href={S.rp} label="RealPage" /></td><td>Yes <Src href={S.cfpbCsv} label="CFPB" /></td></tr>
+      <tr><td>AppFolio</td><td>Request a copy of your screening report with a copy of government ID and your name, current address, date of birth, SSN and phone. Phone (866) 359-3630, fax (866) 496-8077, mail Screening Consumer Relations, 70 Castilian Drive, Goleta, CA 93117 <Src href={S.ap} label="AppFolio" /></td><td>Yes <Src href={S.cfpbCsv} label="CFPB" /></td></tr>
+      <tr><td>TransUnion SmartMove</td><td>For a copy of your criminal and/or eviction report, call 1-866-775-0961 to verify your identity <Src href={S.sm} label="SmartMove" />. The CFPB says the company will provide the tenant and income reports you authorized to landlords if you request them; phone 800-230-9376 (Option 4) <Src href={S.smCfpb} label="CFPB" /></td><td>Yes <Src href={S.cfpbCsv} label="CFPB" /></td></tr>
     </tbody>
   </table></div>
-  <p>Experian suggests asking a prospective landlord which reporting agency it uses, so you can check the same report it will see <Src href={S.expArt} label="Experian" />. If a landlord turns you down because of a report, you can get a free copy from that company if you ask within 60 days of the adverse action notice <Src href={S.j} label="1681j(b)" />.</p>
+  <p>Experian suggests asking a prospective landlord which reporting agency it uses, so you can check the same report it will see <Src href={S.expArt} label="Experian" />. If a landlord turns you down because of a report, you can get a free copy from that company if you ask within 60 days of the adverse action notice <Src href={S.j} label="1681j(b)" />. The notice must give the company's name, address and phone number <Src href={S.cfpbDenied} label="CFPB" />.</p>
 
-  <h2>What if my rental history is wrong?</h2>
-  <p>For RentBureau, fill out its dispute form and mail it with supporting documents to Experian, P.O. Box 26, Allen, TX 75013, or call 877-704-4519 <Src href={S.expArt} label="Experian" />. Any consumer reporting agency must reinvestigate a dispute free of charge and finish within 30 days of receiving it <Src href={S.i} label="15 U.S.C. 1681i(a)(1)" />. Useful evidence: your lease, a rent ledger from the landlord, and bank or app records of payments.</p>
+  <h2 id="dispute">What if my rental history is wrong?</h2>
+  <p>For RentBureau, fill out its dispute form and mail it with supporting documents to Experian, P.O. Box 26, Allen, TX 75013, or call 877-704-4519 <Src href={S.expArt} label="Experian" />. SafeRent takes disputes by phone at (888) 333-2413 or with its Dispute Request Form emailed with supporting documentation, and says a reinvestigation will be completed within 30 days <Src href={S.sr} label="SafeRent" />. RealPage uses its Consumer Dispute Form for disputes about rental history, among other items <Src href={S.rp} label="RealPage" />.</p>
+  <p>The CFPB says to contact both the company that created the background check and the company that reported the incorrect information, describe the error in writing, and include copies of supporting documents, such as dated proof of payments you made <Src href={S.cfpbReview} label="CFPB" />. Any consumer reporting agency must reinvestigate a dispute free of charge and finish within 30 days of receiving it <Src href={S.i} label="15 U.S.C. 1681i(a)(1)" />. Information found inaccurate or incomplete, or that can't be verified, must be promptly deleted or modified <Src href={S.i} label="1681i(a)(5)" />. Useful evidence: your lease, a rent ledger from the landlord, and bank or app records of payments.</p>
+
+  <h2>How long does negative rental information stay on a report?</h2>
+  <p>Under the FCRA, accounts placed for collection can't be reported once they antedate the report by more than seven years, and civil suits and civil judgments, which include eviction cases, have a seven-year limit from the date of entry, or until the governing statute of limitations has run, whichever is longer <Src href={S.c} label="15 U.S.C. 1681c(a)(2), (a)(4)" />. See <a href="/how-far-back-tenant-background-checks-go/">how far back tenant background checks go</a>.</p>
 
   <h2>How do landlords check rental history without a report?</h2>
   <p>A landlord can also contact the applicant's previous landlord directly. When a third party does that for the landlord, the federal rules on investigative reports can apply; see <a href="/previous-landlord-references-and-the-fcra/">previous-landlord references and the FCRA</a>. Before trusting a reference, it's worth checking that the "landlord" actually owns the property; see <a href="/verify-previous-landlord-property-records/">verifying a previous landlord in property records</a>.</p>
 
+  <h2>Frequently asked questions</h2>
+  {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+
   <h2>Related</h2>
   <ul>
+    <li><a href="/check-your-eviction-record-free/">Check your own eviction record for free</a></li>
     <li><a href="/free-tenant-screening-report-copy/">Free copies of your tenant screening report</a>: all the screening companies on the CFPB list.</li>
     <li><a href="/tenant-screening-report-comparison/">What each screening report includes</a></li>
     <li><a href="/rent-reporting-services-compared/">Rent reporting services compared</a></li>
