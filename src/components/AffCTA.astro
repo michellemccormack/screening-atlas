@@ -1,0 +1,16 @@
+---
+// Approved-affiliate call to action. Only links already approved and in use on this site.
+import Aff from './Aff.astro';
+const links = {
+  smartmove: { href: 'https://smartmove.pxf.io/c/6593174/1515180/17713', text: 'TransUnion SmartMove' },
+  rentec: { href: 'https://www.rentecdirect.com/', text: 'Rentec Direct' },
+  doorloop: { href: 'https://doorloop.pxf.io/c/8280160/2153293/27441', text: 'DoorLoop' },
+  innago: { href: 'https://innago.com/best-rental-management-software-mbl/?utm_source=Manual&utm_medium=Affiliate+Program&utm_campaign=11111111&utm_id=screeningatlas', text: 'Innago' },
+  rentcast: { href: 'https://rentcast.io?via=michelle-b59d2b', text: 'RentCast' },
+};
+const { ids = ['smartmove', 'rentec', 'doorloop'] } = Astro.props;
+---
+<aside class="affcta" data-affcta>
+  <p><slot /> {ids.map((id, i) => (<>{i > 0 && ' · '}<Aff id={id} href={links[id].href} text={links[id].text} /></>))}</p>
+  <p class="meta">We may earn a commission if you sign up through these links. <a href="/affiliate-disclosure/">Affiliate disclosure</a>.</p>
+</aside>

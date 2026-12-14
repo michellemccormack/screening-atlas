@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
 import Src from '../components/Src.astro';
 import Aff from '../components/Aff.astro';
 const S = {
@@ -13,12 +14,13 @@ const S = {
   ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.07',
 };
 const updated = '2026-11-23';
-const title = 'Rent Reporting to Credit Bureaus: TurboTenant, RentRedi, Avail and Innago Compared';
-const description = 'Which landlord platforms report on-time rent to TransUnion, Experian and Equifax, what it costs, who pays, whether past months count, and California\'s rule requiring larger landlords to offer rent reporting. From each provider\'s own pages and Civil Code 1954.07.';
+const title = "Rent Reporting Companies Compared (2026): Cost and Bureaus";
+const description = "Rent reporting companies compared: TurboTenant, RentRedi, Avail and Innago on cost, which bureaus get the data, past months, and California's rule.";
 const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
 ---
-<Base title={title} description={description} updated={updated} schema={schema}>
+<Base title={title} noSuffix description={description} updated={updated} schema={schema}>
   <h1>{title}</h1>
+  <AffCTA ids={["innago"]}>Landlords who want to offer rent reporting:</AffCTA>
   <p class="lede">A renter with years of on-time payments can still have a thin credit file, because rent usually isn't reported. Most landlord rent-collection apps now sell an add-on that reports it. They differ on which bureaus get the data, whether past months can be added, what it costs and whether the landlord can pay. In California, some landlords must offer it.</p>
 
   <div class="note"><strong>The short version.</strong> <strong>RentRedi</strong> reports to all three bureaus for $3.99–$5.99 a month <Src href={S.rr} label="RentRedi" />. <strong>Innago</strong> reports to TransUnion free, or to all three for $5.99 a month <Src href={S.inn} label="Innago" />. <strong>TurboTenant</strong> reports to TransUnion and Experian for $4.99 a month <Src href={S.tt} label="TurboTenant" />. <strong>Avail</strong> reports to TransUnion at $3.95 per reported month <Src href={S.av} label="Avail" />. All four describe reporting on-time (positive) payments; none of them reports late rent through these products.</div>
@@ -88,4 +90,5 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li><a href="/doorloop-pricing-for-small-landlords/">DoorLoop pricing for small landlords</a></li>
     <li><a href="/rent-estimate-tools-compared/">How to Set the Rent Before You List: RentCast vs Rentometer vs Zillow Rent Zestimate</a></li>
   </ul>
+  <AffCTA ids={["innago"]}>Landlords who want to offer rent reporting:</AffCTA>
 </Base>

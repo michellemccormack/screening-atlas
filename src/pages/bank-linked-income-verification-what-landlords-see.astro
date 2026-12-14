@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
 import Src from '../components/Src.astro';
 import Aff from '../components/Aff.astro';
 const S = {
@@ -14,12 +15,13 @@ const S = {
   dlFees: 'https://support.doorloop.com/en/articles/17004247-understanding-additional-fees-on-doorloop-one-connect-and-multiply',
 };
 const updated = '2026-11-22';
-const title = 'Bank-Linked Income Verification: What the Landlord Actually Sees';
-const description = 'When an applicant connects a bank or payroll account during tenant screening, what lands on the landlord\'s screen? RentRedi (Plaid), TurboTenant (Snappt) and SmartMove income verification compared: report sections, price, who pays, and whether the applicant can skip it. From each provider\'s own help pages.';
+const title = "Plaid Income Verification for Renters: What Landlords See";
+const description = "Plaid income verification for rentals: what the landlord sees. RentRedi (Plaid), TurboTenant (Snappt) and SmartMove compared, and whether you can skip it.";
 const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
 ---
-<Base title={title} description={description} updated={updated} schema={schema}>
+<Base title={title} noSuffix description={description} updated={updated} schema={schema}>
   <h1>{title}</h1>
+  <AffCTA ids={["smartmove","doorloop"]}>Landlords comparing income verification:</AffCTA>
   <p class="lede">Applicants are increasingly asked to log in to their bank or payroll account through a service like Plaid during a rental application, and the obvious question is what the landlord gets to see afterward. The answer depends on the screening provider. Here is what three of them say on their own pages.</p>
 
   <div class="note"><strong>The short version.</strong> RentRedi's Plaid report shows an income summary, earnings by month, income sources, an asset summary and the linked accounts, and RentRedi says landlords get these insights "without accessing full bank statements" <Src href={S.rrInc} label="RentRedi" />. TurboTenant's Snappt result shows a pass/fail ruling and, when income is calculated, approximate monthly and annual gross income, employer, employment status and type, and pay-period breakdowns <Src href={S.ttRead} label="TurboTenant" />. SmartMove sells income verification as an $11 add-on covering payroll, gig, bank, benefits and uploaded documents <Src href={S.smIV} label="SmartMove" />.</div>

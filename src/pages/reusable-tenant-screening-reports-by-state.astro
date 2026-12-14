@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
 import Src from '../components/Src.astro';
 import Aff from '../components/Aff.astro';
 const S = {
@@ -13,12 +14,13 @@ const S = {
   wi: 'https://docs.legis.wisconsin.gov/statutes/statutes/704/085?view=section',
 };
 const updated = '2026-11-19';
-const title = 'Reusable Tenant Screening Reports: Which States Make Landlords Accept Them';
-const description = 'Colorado requires landlords to accept portable tenant screening reports; Washington and California let landlords choose but set rules; New York, Rhode Island and Wisconsin waive screening fees when the applicant brings a recent report. Quoted from each statute.';
+const title = "Reusable Tenant Screening Reports by State (2026)";
+const description = "Reusable (portable) tenant screening report rules by state: Colorado requires landlords to accept them; WA and CA set rules; NY, RI and WI waive fees.";
 const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
 ---
-<Base title={title} description={description} updated={updated} schema={schema}>
+<Base title={title} noSuffix description={description} updated={updated} schema={schema}>
   <h1>{title}</h1>
+  <AffCTA ids={["smartmove","rentec","doorloop"]}>Landlords comparing screening reports:</AffCTA>
   <p class="lede">An applicant shows up with a screening report they already paid for. Do you have to take it, and can you still charge them a fee? In most of the states we've reviewed, the answer is about the fee, not the report. Only one state, Colorado, generally makes landlords accept it. Here's each rule, quoted from the statute.</p>
 
   <div class="note"><strong>The short version.</strong> <strong>Colorado</strong> landlords must accept a portable tenant screening report unless they take only one application fee at a time and refund it in full <Src href={S.co904} label="CO" />. <strong>Washington</strong> and <strong>California</strong> landlords can choose, but Washington landlords must say whether they accept one <Src href={S.wa257} label="WA" />, and a California landlord who accepts one can't charge a screening fee for it <Src href={S.ca} label="CA" />. <strong>New York</strong> (30 days), <strong>Rhode Island</strong> (90 days) and <strong>Wisconsin</strong> (30 days, credit report only) bar or waive the screening fee when the applicant supplies a recent report <Src href={S.ny} label="NY" /><Src href={S.ri} label="RI" /><Src href={S.wi} label="WI" />.</div>

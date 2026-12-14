@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
 import Src from '../components/Src.astro';
 import Aff from '../components/Aff.astro';
 const S = {
@@ -15,12 +16,13 @@ const S = {
   rpRef: 'https://rentprep.com/blog/tenant-screening-news/how-to-call-tenant-references/',
 };
 const updated = '2026-11-24';
-const title = 'Calling a Previous Landlord: References, Rental Verification and the FCRA';
-const description = 'When is a landlord reference just a phone call, and when does it become a consumer report under the FCRA? The federal definitions, the state rules that mention reference checks (CA, WA, OR, MN), and what TurboTenant and RentPrep say about verifying rental history.';
+const title = "Landlord Reference Check: Rules Under the FCRA (2026)";
+const description = "Is a landlord reference check a consumer report under the FCRA? When a phone call is fine, when it isn't, and the CA, WA, OR and MN rules. A 2026 guide.";
 const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
 ---
-<Base title={title} description={description} updated={updated} schema={schema}>
+<Base title={title} noSuffix description={description} updated={updated} schema={schema}>
   <h1>{title}</h1>
+  <AffCTA ids={["smartmove","rentec","doorloop"]}>Landlords comparing screening reports:</AffCTA>
   <p class="lede">A credit report tells you whether an applicant pays their bills. It usually doesn't tell you whether they paid <em>rent</em>, kept the place clean, or left on good terms. That's why many landlords still call the previous landlord. Here's how federal law treats that call when you make it yourself and when a company makes it for you, and which states write reference checks into their screening-fee rules.</p>
 
   <div class="note"><strong>The short version.</strong> Under the FCRA, a "consumer report" is information furnished by a <strong>consumer reporting agency</strong>; a report "containing information solely as to transactions or experiences between the consumer and the person making the report" is excluded <Src href={S.a} label="15 U.S.C. 1681a(d)(2)(A)(i)" />. A former landlord describing their own tenancy with the applicant fits that description. If you pay a company that regularly gathers this kind of information, it is likely acting as a consumer reporting agency, and a report built from interviews about someone's "character, general reputation, personal characteristics, or mode of living" is an <strong>investigative consumer report</strong> with its own disclosure duty <Src href={S.a} label="1681a(e)" /> <Src href={S.d} label="1681d(a)" />. California, Washington, Oregon and Minnesota all treat reference checks as part of screening <Src href={S.ca} label="CA" /> <Src href={S.wa} label="WA" /> <Src href={S.or} label="OR" /> <Src href={S.mn} label="MN" />.</div>

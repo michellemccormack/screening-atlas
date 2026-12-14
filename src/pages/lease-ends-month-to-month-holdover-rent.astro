@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
 import Src from '../components/Src.astro';
 const S = {
   ca1945: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1945',
@@ -16,12 +17,13 @@ const S = {
   fl8358: 'https://www.flsenate.gov/Laws/Statutes/2025/83.58',
 };
 const updated = '2026-12-06';
-const title = 'When a Lease Ends: Month-to-Month Conversion, Holdover Rent and Month-to-Month Premiums';
-const description = 'What happens when a fixed-term lease expires and the tenant stays: automatic month-to-month rules in Oregon, Washington, Virginia, Arizona, California and Florida, holdover penalties, and Washington\'s 5% cap on charging more for month-to-month.';
+const title = "Month to Month After a Lease Expires: Rules by State (2026)";
+const description = "Renting month to month after your lease expires: automatic conversion in OR, WA, VA, AZ, CA and FL, holdover penalties, and Washington's 5% cap.";
 const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
 ---
-<Base title={title} description={description} updated={updated} schema={schema}>
+<Base title={title} noSuffix description={description} updated={updated} schema={schema}>
   <h1>{title}</h1>
+  <AffCTA ids={["rentcast"]}>Pricing a renewal? RentCast shows rent estimates and nearby rental comps:</AffCTA>
   <p class="lede">A one-year lease runs out, nobody signs a new one, and the tenant keeps paying. Is that a month-to-month tenancy, a renewed one-year lease, or a holdover? Can the landlord add a few hundred dollars because it's now month-to-month? The answer is in the state's landlord-tenant statute, and the six states below answer it differently.</p>
 
   <div class="note"><strong>The short version.</strong> In <strong>Oregon</strong>, a fixed-term lease that ends after the first year of occupancy becomes month-to-month by law unless the parties sign a new term, the tenant gives 30 days' notice, or the landlord has a qualifying reason <Src href={S.ors} label="ORS 90.427(4)(c)" />. In <strong>Virginia</strong> and <strong>Arizona</strong>, a tenant who stays on with the landlord's consent is month-to-month on the old terms <Src href={S.va1253} label="Va. 55.1-1253(D)" /> <Src href={S.az1375} label="A.R.S. 33-1375(C)" />. In <strong>California</strong>, accepting rent after the lease ends presumes a renewal for no more than one month when rent is monthly <Src href={S.ca1945} label="Civ. Code 1945" />. <strong>Washington</strong> caps the difference between month-to-month and lease rent for the same unit at 5% <Src href={S.wa700} label="RCW 59.18.700(4)(b)" />.</div>
@@ -80,4 +82,5 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li><a href="/retaliation-rent-increase-after-tenant-complaint/">Raising Rent After a Tenant Complaint: Retaliation Rules by State</a></li>
     <li><a href="/renting-a-room-in-your-own-home-landlord-rules/">Renting a Room in Your Own Home: Which Landlord Rules Still Apply</a></li>
   </ul>
+  <AffCTA ids={["rentcast"]}>Pricing a renewal? RentCast shows rent estimates and nearby rental comps:</AffCTA>
 </Base>

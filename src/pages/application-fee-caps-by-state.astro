@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
 import Src from '../components/Src.astro';
 import Aff from '../components/Aff.astro';
 import data from '../data/fee-caps.json';
@@ -7,12 +8,13 @@ const rows = data.reviewed;
 const allStates = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
 const reviewedNames = new Set(rows.map(r => r.state));
 const notYet = allStates.filter(s => !reviewedNames.has(s));
-const title = 'Rental Application Fee Caps by State (2026)';
-const description = `What landlords may charge rental applicants in ${rows.length} states, quoted from each state's statute: dollar caps, actual-cost rules, outright bans, and refund duties. Every row links to the law.`;
+const title = "Rental Application Fees by State (2026): Caps and Refunds";
+const description = `Rental application fee limits in ${rows.length} states (2026), quoted from each statute: dollar caps, actual-cost rules, bans and refund duties. Every row links to the law.`;
 const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":data.checked};
 ---
-<Base title={title} description={description} updated={data.checked} schema={schema}>
+<Base title={title} noSuffix description={description} updated={data.checked} schema={schema}>
   <h1>{title}</h1>
+  <AffCTA ids={["smartmove","rentec","doorloop"]}>Screening applicants? Compare reports:</AffCTA>
   <p class="lede">What a landlord may charge someone who applies to rent, state by state, taken from the statute itself. We have reviewed {rows.length} states so far; the rest are listed at the bottom as <em>not yet reviewed</em>. That doesn't mean they have no limit. We just haven't checked them yet.</p>
 
   <div class="note"><strong>The short version.</strong> Vermont bars application fees for residential rentals <Src href="https://legislature.vermont.gov/statutes/section/09/137/04456a" />. Maine, Rhode Island and Connecticut bar application or processing fees but let a landlord charge for a screening report, at actual cost in Maine and Rhode Island and up to $50 plus inflation in Connecticut <Src href="https://legislature.maine.gov/statutes/14/title14sec6030-H.html" label="ME" /><Src href="https://law.justia.com/codes/rhode-island/title-34/chapter-34-18/section-34-18-59/" label="RI" /><Src href="https://www.cga.ct.gov/2024/sup/chap_830.htm" label="CT" />. New York has the lowest dollar cap we found: actual cost or $20, whichever is less <Src href="https://law.justia.com/codes/new-york/rpp/article-7/238-a/" label="NY" />. Colorado, Oregon and Washington tie the fee to actual or customary cost and set no dollar figure.</div>
@@ -55,4 +57,5 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
   <p>We haven't checked these states' statutes yet. We'll add them as we finish each one, with a source link like the rows above. Until then, don't read anything into a state's absence from the table.</p>
   <p class="meta">{notYet.join(' · ')}</p>
   <p>Related: <a href="/deducting-unpaid-utilities-from-security-deposit/">Can a Landlord Deduct Unpaid Utilities From the Security Deposit?</a> · <a href="/billing-tenants-for-utilities-rubs-submeters/">Billing Tenants for Utilities: RUBS, Submeters and Markup Limits</a> · <a href="/eviction-records-official-court-portals/">Where to Look Up Eviction Records: Official Court Portals by State</a> · <a href="/late-fee-limits-by-state/">Late Fees on Rent: State Caps and Grace Periods</a> · <a href="/security-deposit-interest-by-state/">Do Landlords Have to Pay Interest on Security Deposits? Rules by State</a> · <a href="/required-lease-disclosures-by-state/">What a Residential Lease Must Disclose, by State</a> · <a href="/tenant-repair-and-deduct-rules-by-state/">Repair and Deduct: When a Tenant Can Fix It and Take It Out of Rent</a> · <a href="/landlord-entry-for-repairs-inspections-emergencies/">Landlord Entry for Repairs, Inspections and Emergencies: Notice Rules by State</a> · <a href="/tenant-left-belongings-after-move-out-by-state/">Tenant Left Belongings After Moving Out: Notice, Storage and Disposal Rules by State</a></p>
+  <AffCTA ids={["smartmove","rentec","doorloop"]}>Screening applicants? Compare reports:</AffCTA>
 </Base>

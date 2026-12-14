@@ -1,9 +1,9 @@
 ---
 import KitCTA from '../components/KitCTA.astro';
-const { title, description, updated = '2026-11-18', schema, noindex = false } = Astro.props;
+const { title, description, updated = '2026-11-18', schema, noindex = false, noSuffix = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const siteName = 'Screening Atlas';
-const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+const fullTitle = (title === siteName || noSuffix) ? title : `${title} | ${siteName}`;
 // AEO_LD: site-wide JSON-LD graph (Organization, WebSite, WebPage, BreadcrumbList, Article).
 const origin = new URL(Astro.site).origin;
 const pathname = Astro.url.pathname;
@@ -99,6 +99,8 @@ const prettyDate = (d) => { const t = new Date(`${d}T12:00:00Z`); return isNaN(t
     .answer{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px;padding:12px 16px;margin:1rem 0 1.4rem}
     .answer p{margin:0}
     .updated{margin:0 0 .3rem}
+    .affcta{background:#f1f5f9;border-left:4px solid var(--brand);padding:10px 16px;border-radius:4px;margin:1.2rem 0}
+    .affcta p{margin:.25rem 0}
 
     .kitcta{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:8px;padding:16px 20px;margin:2rem 0}
     .kitcta p{margin:.35rem 0}

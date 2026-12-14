@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
 import Src from '../components/Src.astro';
 const S = {
   paInfo: 'https://www.pacourts.us/public-records/court-case-information',
@@ -22,12 +23,13 @@ const S = {
   smDisc: 'https://www.mysmartmove.com/disclaimer',
 };
 const updated = '2026-11-21';
-const title = 'Where to Look Up Eviction Records: Official Court Portals by State';
-const description = 'Free official court portals where landlords can check an applicant\'s eviction (landlord-tenant) cases in Pennsylvania, Wisconsin, Minnesota, Massachusetts, Washington and Missouri, what each one leaves out, and the state rules that hide or limit eviction records in California, Minnesota, Washington, Wisconsin and Oregon.';
+const title = "Free Eviction Record Lookup: Official Court Portals (2026)";
+const description = "Check eviction records free in 2026: official court portals in PA, WI, MN, MA, WA and MO, what each leaves out, and state rules that seal eviction cases.";
 const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
 ---
-<Base title={title} description={description} updated={updated} schema={schema}>
+<Base title={title} noSuffix description={description} updated={updated} schema={schema}>
   <h1>{title}</h1>
+  <AffCTA ids={["smartmove","rentec"]}>Landlords comparing tenant screening reports with court-portal lookups:</AffCTA>
   <p class="lede">A screening report's eviction section is only as good as the court data behind it, and some providers say their eviction data is thin or missing in whole states. The court's own portal is the primary source. This page lists official portals we've confirmed, what each says it covers, and the state laws that keep some eviction cases out of view.</p>
 
   <div class="warnbox"><strong>Before you search:</strong> a name match isn't proof it's the same person; check addresses and dates. And a record you <em>can</em> find may be one you're not allowed to use. Oregon, for example, bars landlords from considering dismissed evictions and judgments five or more years old <Src href={S.ors} label="ORS 90.303" />. If you deny someone based on a consumer report, federal adverse-action rules apply.</div>
@@ -73,4 +75,5 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li><a href="/smartmove-criminal-eviction-coverage-by-state/">SmartMove coverage by state, with the counties where eviction records are limited</a></li>
     <li><a href="/">All Screening Atlas guides</a></li>
   </ul>
+  <AffCTA ids={["smartmove","rentec"]}>Landlords comparing tenant screening reports with court-portal lookups:</AffCTA>
 </Base>
