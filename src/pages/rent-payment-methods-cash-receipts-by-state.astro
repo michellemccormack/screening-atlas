@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import AffCTA from '../components/AffCTA.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.3',
+  ca1499: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1499',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.063',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B.118',
+  tx: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm',
+  md: 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-205&enactments=false',
+  nyag: 'https://ag.ny.gov/sites/default/files/tenants_rights.pdf',
+};
+const updated = '2026-12-14';
+const title = 'Can a Landlord Refuse Cash or Require Online Rent Payments? Payment Method and Receipt Rules by State';
+const description = 'Whether a landlord can refuse cash, require rent through an app or portal, or charge for paying by check, and when a rent receipt is required, in California, Washington, Minnesota, Texas, Maryland and New York. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">More landlords collect rent through an app, and more tenants ask whether they can still pay by check or cash. A handful of states answer it directly: some make the landlord take a check or money order, some limit "online only" rules, and several require a written receipt for cash. This page covers six states.</p>
+
+  <div class="note"><strong>The short version.</strong> California requires landlords to allow at least one way to pay rent and deposits that is neither cash nor electronic transfer, and bars fees for paying by check <Src href={S.ca} label="Cal. Civ. 1947.3(a)(1),(b)" />. Washington requires landlords to accept a personal check, cashier's check or money order, with an exception after a bounced check, and lets them refuse cash <Src href={S.wa} label="RCW 59.18.063(1),(2)" />. Minnesota requires a free alternative when the landlord's digital payment platform isn't working <Src href={S.mn} label="Minn. 504B.118 subd. 3" />. Texas requires landlords to accept timely cash unless a written lease requires a check, money order or other traceable instrument <Src href={S.tx} label="Tex. Prop. 92.011(a)" />. Washington, Minnesota, Texas, Maryland and New York require a written receipt for cash <Src href={S.wa} label="WA" /> <Src href={S.mn} label="MN" /> <Src href={S.tx} label="TX" /> <Src href={S.md} label="MD" /> <Src href={S.nyag} label="NY" />; in California, a tenant can demand one <Src href={S.ca1499} label="Civ. 1499" />.</div>
+
+  <h2>Payment method and receipt rules by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Methods the landlord must accept or allow</th><th>Receipts</th></tr></thead>
+    <tbody>
+      <tr id="ca"><td>California</td><td>At least one form of payment that is neither cash nor electronic funds transfer. Cash-only is allowed for up to 3 months after a bounced or stopped check, with written notice and a copy of the dishonored check. Rent from a third party must be accepted if the third party signs the statutory acknowledgment. No fee for paying by check. Waivers are void <Src href={S.ca} label="Civ. 1947.3(a),(b),(f)" /></td><td>A debtor may require a written receipt for any property delivered in payment <Src href={S.ca1499} label="Civ. 1499" /></td></tr>
+      <tr id="wa"><td>Washington</td><td>Personal check, cashier's check or money order. A personal check can be refused from a tenant whose check to the landlord bounced or was returned for account closure in the previous nine months. Payment by mail must be allowed unless there's an accessible on-site location. Cash may be refused <Src href={S.wa} label="RCW 59.18.063(1),(2)" /></td><td>Receipt for any cash payment the landlord accepts; written receipt for other payments on request <Src href={S.wa} label="59.18.063(2),(3)" /></td></tr>
+      <tr id="mn"><td>Minnesota</td><td>If the landlord requires or permits a digital payment platform, an alternative must be offered when the platform isn't working, with no fee for using it. No eviction or late fees when both the platform and the alternative fail <Src href={S.mn} label="Minn. 504B.118 subd. 3" /></td><td>Written receipt for cash immediately if paid in person, or within 3 business days if not <Src href={S.mn} label="504B.118 subd. 2" /></td></tr>
+      <tr id="tx"><td>Texas</td><td>Timely cash must be accepted unless a written lease requires payment by check, money order or another traceable or negotiable instrument <Src href={S.tx} label="Tex. Prop. 92.011(a)" /></td><td>Written receipt for cash, and the payment date and amount entered in a record book <Src href={S.tx} label="92.011(b)" /></td></tr>
+      <tr id="md"><td>Maryland</td><td>—</td><td>Receipt when the tenant pays in cash or asks for one; in Anne Arundel County, a receipt showing the payment and period covered unless the tenant pays by check. $25 liability for failing to give a required receipt <Src href={S.md} label="Md. Real Prop. 8-205" /></td></tr>
+      <tr id="ny"><td>New York</td><td>—</td><td>Written receipt when rent is paid by cash, money order, cashier's check or anything other than the tenant's personal check; personal-check payers may request one in writing, and then get one every month. The receipt shows the date, amount, period and apartment number and is signed with the receiver's title. Proof of cash receipts kept 3 years <Src href={S.nyag} label="NY AG guide (RPL 235-e)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the source reviewed doesn't address that item.</p>
+
+  <h2>Can a landlord require rent through an app only?</h2>
+  <ul>
+    <li><strong>California:</strong> not as the only option. The landlord must allow at least one method that is neither cash nor an electronic funds transfer, and the statute's definition of electronic transfer includes ACH and recurring transfers <Src href={S.ca} label="Civ. 1947.3(a)(1),(d)" />. Landlord and tenant may agree to cash or electronic payment as long as another form is also authorized <Src href={S.ca} label="1947.3(e)" />.</li>
+    <li><strong>Washington:</strong> the landlord must accept a personal check (with the bounced-check exception), cashier's check or money order <Src href={S.wa} label="RCW 59.18.063(1)" />, so an app can't be the only way to pay.</li>
+    <li><strong>Minnesota:</strong> a landlord can use a digital platform, but must offer a free alternative when it isn't working <Src href={S.mn} label="504B.118 subd. 3(a)" />. A violation gives the tenant an affirmative defense to an eviction for nonpayment, with dismissal and attorney's fees <Src href={S.mn} label="subd. 4" />.</li>
+  </ul>
+  <p>If you use an app, the per-payment fees and who pays them are compared on <a href="/rent-collection-app-fees/">rent collection app fees</a>.</p>
+
+  <h2>Can a landlord refuse cash?</h2>
+  <p>In Washington, yes <Src href={S.wa} label="RCW 59.18.063(2)" />. In Texas, only if a written lease requires a check, money order or other traceable instrument; otherwise timely cash must be accepted. A Texas tenant who wins a suit over a violation can recover the greater of one month's rent or $500 per violation, plus court costs and attorney's fees <Src href={S.tx} label="Tex. Prop. 92.011(a),(c)" />. In California, cash can be required only after a bounced or stopped check, for no more than 3 months <Src href={S.ca} label="Civ. 1947.3(a)(2)" />.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Write the accepted payment methods into the lease, within your state's rules above.</li>
+    <li>Give a written receipt for every cash payment, and keep a copy.</li>
+    <li>If you collect through an app, keep a non-electronic option where California or Washington requires one, and a free backup in Minnesota.</li>
+    <li>Don't charge a fee for paying by check in California <Src href={S.ca} label="1947.3(b)" />. Other fee rules are on <a href="/mandatory-monthly-fees-rent-advertising-rules/">mandatory monthly fees</a>.</li>
+  </ol>
+  <AffCTA ids={["innago","rentec"]}>Collecting rent online?</AffCTA>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/rent-collection-app-fees/">Rent collection app fees compared</a></li>
+    <li><a href="/late-fee-limits-by-state/">Late fee limits by state</a></li>
+    <li><a href="/nonpayment-of-rent-notice-periods-by-state/">Pay-or-quit notice periods</a></li>
+    <li><a href="/texts-and-emails-as-legal-notice-landlord-tenant/">Texts and emails as legal notice</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
