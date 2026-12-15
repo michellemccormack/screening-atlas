@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1951.3',
+  az: 'https://www.azleg.gov/ars/33/01370.htm',
+  fl: 'https://www.flsenate.gov/Laws/Statutes/2026/83.59',
+  nv: 'https://www.leg.state.nv.us/NRS/NRS-118A.html',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.310',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+};
+const updated = '2026-12-15';
+const title = 'Tenant Stopped Paying and Disappeared: When Is a Rental Legally Abandoned?';
+const description = "When a landlord can treat a unit as abandoned and take it back without an eviction: California's notice of belief of abandonment, Arizona's 5- and 7-day tests, and Florida's and Nevada's half-rent-period presumption, with Washington and Oregon. Linked to each statute.";
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Rent is three weeks late, the mail is piling up, the car is gone and the tenant won't answer. It's tempting to change the locks and re-rent. But if the tenant hasn't legally abandoned the unit, that's a lockout, and lockouts carry penalties in most states (see <a href="/landlord-lockout-utility-shutoff-self-help-eviction/">lockouts and utility shutoffs</a>). Several states spell out when a unit counts as abandoned and what the landlord has to do first.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>California</strong> requires rent to be unpaid for at least 14 consecutive days before a landlord may serve a notice of belief of abandonment, and the lease ends no sooner than 15 days after personal service or 18 days after mailing, unless the tenant answers in writing <Src href={S.ca} label="Civ. 1951.3(b),(c)" />. <strong>Arizona</strong> defines abandonment by days absent and days unpaid, then requires a mailed and posted notice and a 5-day wait <Src href={S.az} label="A.R.S. 33-1370(A),(B),(J)" />. <strong>Florida</strong> and <strong>Nevada</strong> presume abandonment after an absence of half the rent period, but not if the rent is current or the tenant gave written notice of the absence <Src href={S.fl} label="Fla. 83.59(3)(c)" /> <Src href={S.nv} label="NRS 118A.450" />.</div>
+
+  <h2>When does a unit count as abandoned?</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Test for abandonment</th><th>Before retaking the unit</th></tr></thead>
+    <tbody>
+      <tr id="ca"><td><strong>California</strong></td><td>Rent due and unpaid for at least 14 consecutive days, and the landlord reasonably believes the tenant has abandoned <Src href={S.ca} label="1951.3(c)" /></td><td>Written notice of belief of abandonment, in the statutory form, personally delivered or sent first-class mail; the termination date is at least 15 days after personal service or 18 days after mailing <Src href={S.ca} label="1951.3(c)-(e)" /></td></tr>
+      <tr id="az"><td><strong>Arizona</strong></td><td>Tenant absent at least 7 days without notice, rent unpaid 10 days, and no reasonable evidence of occupancy other than belongings; or absent at least 5 days, rent unpaid 5 days, and no belongings left <Src href={S.az} label="33-1370(J)" /></td><td>Notice of abandonment by certified mail to the last known and any alternate addresses, and posted on the door for five days; the landlord may retake and re-rent five days after both <Src href={S.az} label="33-1370(A),(B)" /></td></tr>
+      <tr id="fl"><td><strong>Florida</strong></td><td>Without actual knowledge, abandonment is presumed if the tenant is absent for half the rent period (half a month when rent is monthly), unless rent is current or the tenant gave written notice of an intended absence <Src href={S.fl} label="83.59(3)(c)" /></td><td>Abandonment is one of the listed ways a landlord may recover possession without a court action <Src href={S.fl} label="83.59(3)" /></td></tr>
+      <tr id="nv"><td><strong>Nevada</strong></td><td>Same half-rent-period presumption, with the same exceptions for current rent or written notice of an absence <Src href={S.nv} label="NRS 118A.450" /></td><td>Abandonment under 118A.450 is one of three ways a landlord may recover possession; property is handled under 118A.460 <Src href={S.nv} label="NRS 118A.450, 118A.480" /></td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>Tenant defaults in rent and "reasonably indicates by words or actions the intention not to resume tenancy" <Src href={S.wa} label="RCW 59.18.310(1)" /></td><td>The landlord may enter and take possession of belongings and store them, with a mailed notice of where they are and when they'll be sold <Src href={S.wa} label="59.18.310(2)" /></td></tr>
+      <tr id="or"><td><strong>Oregon</strong></td><td>—</td><td>A landlord may not take possession except by court action or in case of abandonment or relinquishment <Src href={S.or} label="ORS 90.435" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the sections cited don't define the term for that state.</p>
+
+  <h2>California: what the notice does and doesn't do</h2>
+  <ul>
+    <li><strong>The tenant can stop it.</strong> The unit isn't abandoned if, before the termination date, the tenant sends written notice that they don't intend to abandon and gives an address for service by certified mail <Src href={S.ca} label="1951.3(b),(f)(3)" />. A payment of any part of the unpaid rent in the window from 14 days before the notice to the termination date also defeats it <Src href={S.ca} label="1951.3(f)(4)" />.</li>
+    <li><strong>Belongings left behind don't end the analysis.</strong> Knowing the tenant left personal property doesn't by itself mean the belief of abandonment was unreasonable <Src href={S.ca} label="1951.3(f)(2)" />.</li>
+    <li><strong>It isn't a pay-or-quit notice.</strong> Serving it doesn't satisfy the three-day notice requirements of Code of Civil Procedure 1161 and 1162, and a landlord may serve a pay-or-quit notice at any time those sections allow <Src href={S.ca} label="1951.3(h)" />. Notice periods in other states are on <a href="/nonpayment-of-rent-notice-periods-by-state/">pay-or-quit notice periods</a>.</li>
+  </ul>
+
+  <h2>What happens to the deposit and the rent owed?</h2>
+  <ul>
+    <li><strong>Arizona:</strong> after the landlord retakes the unit, the security deposit is forfeited and applied to accrued rent and reasonable costs of the abandonment <Src href={S.az} label="33-1370(B)" />.</li>
+    <li><strong>Washington:</strong> a month-to-month tenant who abandons owes rent for 30 days from when the landlord learns of it or the next rent due date, whichever comes first. For a longer term, the tenant owes the lesser of the rent for the rest of the term or the rent until re-renting plus the difference in rent and re-rental costs <Src href={S.wa} label="59.18.310(1)" />.</li>
+    <li><strong>Arizona and Oregon:</strong> the landlord must make reasonable efforts to re-rent at a fair rental; the old lease ends when a new tenancy begins <Src href={S.az} label="33-1370(C)" /> <Src href={S.or} label="ORS 90.410(3)" />. More on that duty: <a href="/tenant-breaks-lease-landlord-duty-to-mitigate/">tenant broke the lease: duty to re-rent</a>.</li>
+  </ul>
+
+  <h2>What about the tenant's belongings?</h2>
+  <p>Belongings follow their own rules even when the unit itself is abandoned. Arizona requires an inventory and notice, and holds property for 14 days <Src href={S.az} label="33-1370(D),(F)" />. Washington allows sale or disposal 45 days after the notice, or 7 days if the property is worth $250 or less, except personal papers, family pictures and keepsakes <Src href={S.wa} label="59.18.310(2)" />. Nevada requires 30 days of safe storage <Src href={S.nv} label="NRS 118A.460(1)(a)" />. The full rules for six states are on <a href="/tenant-left-belongings-after-move-out-by-state/">belongings left after move-out</a>.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Write down the facts: dates rent went unpaid, last contact, mail, utilities, what's left inside.</li>
+    <li>Check your state's test above before treating the unit as abandoned. If the rent is current or the tenant told you in writing they'd be away, Florida's and Nevada's presumption doesn't apply.</li>
+    <li>Send and post the notice your state requires (California, Arizona) and wait out the full period.</li>
+    <li>If anything is unclear, file for possession instead. A court judgment avoids a wrongful-lockout claim.</li>
+    <li>Handle belongings and the deposit under your state's rules, and send any deposit itemization required by <a href="/security-deposit-return-deadlines-by-state/">your state's deadline</a>.</li>
+  </ol>
+  <p>Need state-specific notices or landlord forms? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> sells state-specific lease agreements and landlord forms. Check its own site for current pricing.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/tenant-left-belongings-after-move-out-by-state/">Belongings left after move-out</a></li>
+    <li><a href="/landlord-lockout-utility-shutoff-self-help-eviction/">Lockouts and utility shutoffs</a></li>
+    <li><a href="/tenant-breaks-lease-landlord-duty-to-mitigate/">Tenant broke the lease: duty to re-rent</a></li>
+    <li><a href="/nonpayment-of-rent-notice-periods-by-state/">Pay-or-quit notice periods</a></li>
+    <li><a href="/when-a-tenant-dies-lease-and-belongings/">When a tenant dies</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
