@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  ny: 'https://www.nysenate.gov/legislation/laws/GOB/5-905',
+  nyag: 'https://ag.ny.gov/sites/default/files/tenants_rights.pdf',
+  wi: 'https://docs.legis.wisconsin.gov/statutes/statutes/704/15',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B/full',
+  md: 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-208&enactments=false',
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1945.5',
+  fl: 'https://www.flsenate.gov/Laws/Statutes/2026/83.575',
+  nj: 'https://www.nj.gov/dca/codes/publications/pdf_lti/t_i_r.pdf',
+};
+const updated = '2026-12-15';
+const title = 'Automatic Lease Renewal Clauses: When They Bind the Tenant, by State';
+const description = 'When a lease that renews automatically unless the tenant gives notice is enforceable: the 15-to-30-day reminder in New York, Wisconsin and Minnesota, Maryland\'s initials rule, California\'s boldface rule and Florida\'s notice limits. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Many leases say the term renews for another year unless the tenant gives notice 60 or 90 days before the end. Tenants often find the clause only after the deadline has passed. Several states don't let a landlord enforce that kind of clause unless the landlord sends a reminder first, or unless the clause was set apart and initialed when the lease was signed. If you rely on an automatic renewal, these are the steps that keep it enforceable.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>New York</strong>, <strong>Wisconsin</strong> and <strong>Minnesota</strong> require the landlord to send the tenant a written reminder of the renewal clause 15 to 30 days before the tenant's notice deadline <Src href={S.ny} label="N.Y. GOL 5-905" /> <Src href={S.wi} label="Wis. 704.15" /> <Src href={S.mn} label="Minn. 504B.145" />. In <strong>Maryland</strong>, the clause must be set apart and initialed or signed by the tenant <Src href={S.md} label="Md. Real Prop. 8-208(e)" />. In <strong>California</strong>, an automatic renewal clause is voidable by the party who didn't prepare the lease unless it's in at least 8-point boldface with a boldface recital above the signature line <Src href={S.ca} label="Civ. 1945.5" />.</div>
+
+  <h2>Automatic renewal rules by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What the landlord must do</th><th>If the landlord doesn't</th></tr></thead>
+    <tbody>
+      <tr id="ny"><td><strong>New York</strong></td><td>Written notice to the tenant, served personally or by registered or certified mail, at least 15 and not more than 30 days before the tenant's notice deadline, calling attention to the clause <Src href={S.ny} label="GOL 5-905" /></td><td>The renewal provision isn't operative <Src href={S.ny} label="GOL 5-905" /></td></tr>
+      <tr id="wi"><td><strong>Wisconsin</strong></td><td>Written notice at least 15 but not more than 30 days before the tenant's notice deadline, delivered as s. 704.21 provides, calling attention to the clause <Src href={S.wi} label="704.15" /></td><td>Not enforceable against the tenant <Src href={S.wi} label="704.15" /></td></tr>
+      <tr id="mn"><td><strong>Minnesota</strong></td><td>For an original term and renewal period of two months or more: written notice directing the tenant to the clause, served personally or by certified mail at least 15 but not more than 30 days before the tenant's notice deadline <Src href={S.mn} label="504B.145" /></td><td>The landlord can't enforce the clause; the notice is required "in order to enforce" it <Src href={S.mn} label="504B.145" /></td></tr>
+      <tr id="md"><td><strong>Maryland</strong></td><td>Except for renewal periods of one month or less, the clause must be distinctly set apart from other provisions with a space for the tenant's written acknowledgment <Src href={S.md} label="8-208(e)(1)" /></td><td>Without the tenant's initials, signature or witnessed mark next to it, unenforceable by the landlord <Src href={S.md} label="8-208(e)(2)" /></td></tr>
+      <tr id="ca"><td><strong>California</strong></td><td>If the lease is printed, the clause must be in at least 8-point boldface in the body of the lease, with a boldface recital that it's there immediately above where the tenant signs <Src href={S.ca} label="1945.5" /></td><td>Voidable by the party who didn't prepare the lease; a waiver of the section is void <Src href={S.ca} label="1945.5" /></td></tr>
+      <tr id="fl"><td><strong>Florida</strong></td><td>A clause requiring the tenant to give notice before vacating at the end of the term is allowed only if the landlord must also give notice of non-renewal, and neither notice can be less than 30 or more than 60 days <Src href={S.fl} label="83.575(1)" /></td><td>Liquidated damages for a tenant who leaves without notice require the landlord's written notice of the obligation within 15 days before the notice period starts <Src href={S.fl} label="83.575(2)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>New York: the reminder letter</h2>
+  <p>New York's Attorney General describes the same rule for non-regulated apartments: if the lease has an automatic renewal clause, the landlord must notify the tenant of it between 15 and 30 days before the tenant must say they won't renew <Src href={S.nyag} label="NY AG Tenants' Rights Guide" />. The same guide notes the separate rule for landlords who won't renew, or will raise the rent more than 5%: 30, 60 or 90 days' written notice depending on how long the tenant has lived there <Src href={S.nyag} label="RPL 226-c (AG guide)" />.</p>
+
+  <h2>Minnesota: two more lease timing rules</h2>
+  <ul>
+    <li><strong>No early renewal pressure.</strong> For a lease longer than ten months, a landlord may not require the tenant to renew sooner than six months before the current lease expires <Src href={S.mn} label="504B.144" />.</li>
+    <li><strong>Matching notice periods.</strong> If the lease gives the landlord and the tenant different notice periods, the tenant may use either one, and the landlord may not give a notice to quit (including non-renewal) or a rent increase notice shorter than the tenant's period <Src href={S.mn} label="504B.147" />.</li>
+  </ul>
+
+  <h2>New Jersey</h2>
+  <p>New Jersey's Truth in Renting guide notes that leases may say they renew automatically unless either side terminates, and that a yearly lease that isn't renewed becomes month-to-month <Src href={S.nj} label="Truth in Renting, Renewal" />. Most landlords there also can't refuse to renew without good cause; see <a href="/just-cause-eviction-ending-tenancy-without-reason/">just-cause rules</a>.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Find the tenant's notice deadline in the lease (for example, 60 days before the end date).</li>
+    <li>In New York, Wisconsin and Minnesota, calendar a reminder letter for 15 to 30 days before that deadline, and send it the way the statute requires (personal service or certified mail in New York and Minnesota).</li>
+    <li>In Maryland, set the clause apart and get the tenant's initials beside it at signing. In California, use 8-point bold and the bold recital above the signature.</li>
+    <li>In Florida, keep notice periods between 30 and 60 days and make them run both ways.</li>
+    <li>Keep a copy of the reminder and proof of mailing with the lease. If the term just ends instead, the month-to-month rules on <a href="/lease-ends-month-to-month-holdover-rent/">month to month after a lease expires</a> apply.</li>
+  </ol>
+  <p>Need a state-specific lease or landlord forms? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> sells state-specific lease agreements and landlord forms. Check its own site for current pricing.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/lease-ends-month-to-month-holdover-rent/">Month to month after a lease expires</a></li>
+    <li><a href="/month-to-month-tenancy-termination-notice-by-state/">Month-to-month notice periods by state</a></li>
+    <li><a href="/rent-increase-notice-requirements-by-state/">Rent increase notice periods by state</a></li>
+    <li><a href="/required-lease-disclosures-by-state/">Required lease disclosures by state</a></li>
+    <li><a href="/tenant-breaks-lease-landlord-duty-to-mitigate/">Tenant broke the lease: duty to re-rent</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

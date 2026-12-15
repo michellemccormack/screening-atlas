@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  ca1946: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946',
+  ca19461: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.1',
+  ca19462: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.2',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  wa650: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.650',
+  wa200: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.200',
+  az: 'https://www.azleg.gov/ars/33/01375.htm',
+  fl: 'https://www.flsenate.gov/Laws/Statutes/2026/83.57',
+  tx: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.91.htm',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1253/',
+  il: 'https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=073500050K9-207',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section12',
+  ga: 'https://law.justia.com/codes/georgia/title-44/chapter-7/article-1/section-44-7-7/',
+  nc: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-14.html',
+  mn: 'https://www.revisor.mn.gov/statutes/cite/504B/full',
+  nyag: 'https://ag.ny.gov/sites/default/files/tenants_rights.pdf',
+  nj: 'https://www.nj.gov/dca/codes/publications/pdf_lti/t_i_r.pdf',
+};
+const updated = '2026-12-15';
+const title = 'How Much Notice to End a Month-to-Month Tenancy? Landlord and Tenant Notice by State';
+const description = 'Notice to end a month-to-month rental in 14 states: 7 days in North Carolina, 30 days in Arizona, Florida, Illinois and Virginia, 60 days from Georgia landlords and from California landlords after a year, and where a reason is also required. Linked to each statute.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">"Month-to-month" sounds like either side can walk away with a month's notice. Sometimes that's true. But the landlord's notice is longer than the tenant's in several states, it depends on how long the tenant has lived there in others, and in a few states the landlord also needs a legal reason. This table covers the notice to end a month-to-month tenancy for a reason other than unpaid rent. For nonpayment, see <a href="/nonpayment-of-rent-notice-periods-by-state/">pay-or-quit notice periods</a>.</p>
+
+  <div class="note"><strong>The short version.</strong> Many states use 30 days for both sides, including <strong>Arizona</strong>, <strong>Florida</strong> and <strong>Virginia</strong> <Src href={S.az} label="A.R.S. 33-1375(B)" /> <Src href={S.fl} label="Fla. 83.57(3)" /> <Src href={S.va} label="Va. 55.1-1253(A)" />. <strong>California</strong> landlords need 60 days once the tenant has lived there a year, 30 days before that <Src href={S.ca19461} label="Civ. 1946.1(b),(c)" />. <strong>Georgia</strong> landlords need 60 days, tenants 30 <Src href={S.ga} label="O.C.G.A. 44-7-7" />. <strong>North Carolina</strong> needs only seven days <Src href={S.nc} label="G.S. 42-14" />. In <strong>California</strong>, <strong>Oregon</strong>, <strong>Washington</strong> and <strong>New Jersey</strong>, a landlord may also need a reason the law accepts.</div>
+
+  <h2>Notice to end a month-to-month tenancy, by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Landlord's notice</th><th>Tenant's notice</th><th>Reason required from landlord?</th></tr></thead>
+    <tbody>
+      <tr id="az"><td><strong>Arizona</strong></td><td>30 days' written notice before the periodic rental date <Src href={S.az} label="33-1375(B)" /></td><td>Same <Src href={S.az} label="33-1375(B)" /></td><td>—</td></tr>
+      <tr id="ca"><td><strong>California</strong></td><td>60 days; 30 days if the tenant has lived there less than a year, or for certain sales of a single unit to an owner-occupant <Src href={S.ca19461} label="1946.1(b)-(d)" /></td><td>30 days' written notice <Src href={S.ca1946} label="1946(a)" />; at least as long as the rent period <Src href={S.ca19461} label="1946.1(b)" /></td><td>Yes, after 12 months, unless exempt <Src href={S.ca19462} label="1946.2(a),(e)" /></td></tr>
+      <tr id="fl"><td><strong>Florida</strong></td><td>30 days before the end of a monthly period, in writing <Src href={S.fl} label="83.57(3)" /></td><td>Same <Src href={S.fl} label="83.57(3)" /></td><td>—</td></tr>
+      <tr id="ga"><td><strong>Georgia</strong></td><td>60 days <Src href={S.ga} label="44-7-7" /></td><td>30 days <Src href={S.ga} label="44-7-7" /></td><td>—</td></tr>
+      <tr id="il"><td><strong>Illinois</strong></td><td>30 days' written notice for a tenancy of less than a year (7 days week to week) <Src href={S.il} label="735 ILCS 5/9-207" /></td><td>—</td><td>—</td></tr>
+      <tr id="ma"><td><strong>Massachusetts</strong></td><td>Written notice equal to the interval between rent days or 30 days, whichever is longer (for rent paid more often than every three months) <Src href={S.ma} label="c.186 s.12" /></td><td>Same <Src href={S.ma} label="c.186 s.12" /></td><td>—</td></tr>
+      <tr id="mn"><td><strong>Minnesota</strong></td><td>Written notice at least as long as the interval between rent due dates or three months, whichever is less <Src href={S.mn} label="504B.135" /></td><td>Same <Src href={S.mn} label="504B.135" /></td><td>—</td></tr>
+      <tr id="nc"><td><strong>North Carolina</strong></td><td>7 days <Src href={S.nc} label="42-14" /></td><td>Same <Src href={S.nc} label="42-14" /></td><td>—</td></tr>
+      <tr id="nj"><td><strong>New Jersey</strong></td><td>Depends on the ground; see <a href="/just-cause-eviction-ending-tenancy-without-reason/">just-cause rules</a></td><td>—</td><td>Yes, for most rentals <Src href={S.nj} label="Truth in Renting" /></td></tr>
+      <tr id="ny"><td><strong>New York</strong></td><td>30, 60 or 90 days, depending on how long the tenant has lived there (non-regulated units) <Src href={S.nyag} label="NY AG guide (RPL 226-c, 232-b)" /></td><td>One month, outside New York City <Src href={S.nyag} label="NY AG guide" /></td><td>—</td></tr>
+      <tr id="or"><td><strong>Oregon</strong></td><td>30 days in the first year of occupancy; after that, only for cause or a qualifying landlord reason with 90 days <Src href={S.or} label="ORS 90.427(3),(5)" /></td><td>30 days' written notice <Src href={S.or} label="90.427(3)(a)" /></td><td>Yes, after the first year <Src href={S.or} label="90.427(3)(c)" /></td></tr>
+      <tr id="tx"><td><strong>Texas</strong></td><td>Ends on the later of the date in the notice or one month after notice is given, unless a signed agreement sets a different period <Src href={S.tx} label="Prop. 91.001(b),(e)" /></td><td>Same <Src href={S.tx} label="91.001(a),(b)" /></td><td>—</td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>30 days' written notice before the next rent due date, unless the rental agreement sets a different period; 60 days for some large non-renewals in multifamily buildings <Src href={S.va} label="55.1-1253(A),(B)" /></td><td>Same 30 days <Src href={S.va} label="55.1-1253(A)" /></td><td>—</td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>Only for a listed cause, with the notice period for that cause <Src href={S.wa650} label="RCW 59.18.650(1),(2)" /></td><td>20 days' written notice before the end of a rental period <Src href={S.wa200} label="59.18.200(1)(a)" /></td><td>Yes <Src href={S.wa650} label="59.18.650(1)(a)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the source cited for that state doesn't address the point. It doesn't mean there's no rule or that a reason is never required; cities can add their own requirements.</p>
+
+  <h2>Can the lease change the notice period?</h2>
+  <p>In some states, yes. <strong>Texas</strong> lets the landlord and tenant agree in a signed instrument to a different notice period, or none <Src href={S.tx} label="Prop. 91.001(e)(1)" />. <strong>Virginia</strong>'s 30 days applies "unless the rental agreement provides for a different notice period" <Src href={S.va} label="55.1-1253(A)" />. <strong>California</strong> lets the parties agree, when the tenancy is created, to a notice period of not less than seven days for the tenancy's term <Src href={S.ca1946} label="1946(a)" />, but the landlord's 60- and 30-day periods in 1946.1 apply "notwithstanding Section 1946" <Src href={S.ca19461} label="1946.1(a)-(c)" />.</p>
+
+  <h2>What does the notice have to include?</h2>
+  <ul>
+    <li><strong>California:</strong> a landlord's notice must include the statutory paragraph about reclaiming abandoned property, served under Code of Civil Procedure 1162 or by certified or registered mail, and the landlord can't charge a fee for serving it <Src href={S.ca19461} label="1946.1(f),(h),(i)" />. Where just cause applies, the cause must be stated in the notice <Src href={S.ca19462} label="1946.2(a)" />.</li>
+    <li><strong>Oregon:</strong> a first-year notice need not state a reason <Src href={S.or} label="90.427(12)(a)" />; a notice for a qualifying landlord reason must state the reason and supporting facts <Src href={S.or} label="90.427(6)(a)(A)" />.</li>
+    <li><strong>Massachusetts:</strong> the notice may include an offer of a new tenancy on different terms without affecting its validity <Src href={S.ma} label="c.186 s.12" />.</li>
+    <li><strong>Texas:</strong> if the tenancy ends partway through a rent period, rent is owed only to the termination date <Src href={S.tx} label="91.001(d)" />.</li>
+  </ul>
+  <p>Whether a text or email counts as written notice is covered on <a href="/texts-and-emails-as-legal-notice-landlord-tenant/">texts and emails as legal notice</a>.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Check whether a just-cause rule applies first (California, Oregon, Washington, New Jersey, and some cities). If it does, you need a listed reason as well as notice.</li>
+    <li>Count the notice from the right date: before the next rent due date in Virginia, before the end of a monthly period in Florida, before the periodic rental date in Arizona.</li>
+    <li>Use the longer landlord period where it applies: 60 days in Georgia, 60 days in California after a year, 30/60/90 days in New York.</li>
+    <li>Deliver it in writing and keep proof of delivery.</li>
+    <li>If the tenant stays past the date, the holdover rules are on <a href="/lease-ends-month-to-month-holdover-rent/">month to month after a lease expires</a>.</li>
+  </ol>
+  <p>Need state-specific notices or landlord forms? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> sells state-specific lease agreements and landlord forms. Check its own site for current pricing.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/just-cause-eviction-ending-tenancy-without-reason/">Just-cause rules: ending a tenancy without a reason</a></li>
+    <li><a href="/lease-ends-month-to-month-holdover-rent/">Month to month after a lease expires</a></li>
+    <li><a href="/automatic-lease-renewal-clauses-by-state/">Automatic lease renewal clauses</a></li>
+    <li><a href="/rent-increase-notice-requirements-by-state/">Rent increase notice periods by state</a></li>
+    <li><a href="/nonpayment-of-rent-notice-periods-by-state/">Pay-or-quit notice periods</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

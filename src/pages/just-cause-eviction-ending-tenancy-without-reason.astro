@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.2',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.650',
+  nj: 'https://www.nj.gov/dca/codes/publications/pdf_lti/t_i_r.pdf',
+};
+const updated = '2026-12-15';
+const title = 'Can a Landlord End a Tenancy Without a Reason? Just-Cause Rules in California, Oregon, Washington and New Jersey';
+const description = 'Where a landlord needs a legal reason to end a month-to-month tenancy or refuse to renew a lease: no-fault reasons like owner move-in or sale, notice periods, relocation payments and exemptions in California, Oregon, Washington and New Jersey.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">In much of the country a landlord can end a month-to-month tenancy, or decline to renew a lease, just by giving the notice the state requires (see <a href="/month-to-month-tenancy-termination-notice-by-state/">month-to-month notice periods by state</a>). In a just-cause state, the notice alone isn't enough: the landlord needs one of the reasons the statute lists, and some reasons come with a relocation payment. This page covers four statewide laws. Many cities have their own ordinances, which this page doesn't cover.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>California</strong>: after 12 months of occupancy, a landlord needs at-fault or no-fault just cause, stated in the notice, and a no-fault termination costs one month's rent in relocation help or a waived final month <Src href={S.ca} label="Civ. 1946.2(a),(d)" />. <strong>Oregon</strong>: after the first year of occupancy, a month-to-month tenancy ends only for tenant cause or one of four landlord reasons, with 90 days' notice and usually one month's rent <Src href={S.or} label="ORS 90.427(3)(c),(5),(6)" />. <strong>Washington</strong>: a landlord may not end a tenancy or refuse to continue it except for listed causes, with narrow end-of-lease exceptions <Src href={S.wa} label="RCW 59.18.650(1),(2)" />. <strong>New Jersey</strong>: no residential landlord may evict or fail to renew a lease without good cause, apart from small owner-occupied buildings <Src href={S.nj} label="NJ DCA Truth in Renting" />.</div>
+
+  <h2>Just-cause rules at a glance</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>When a reason is required</th><th>Main no-fault reasons</th><th>Relocation payment</th></tr></thead>
+    <tbody>
+      <tr id="ca"><td><strong>California</strong></td><td>After the tenant has lived there 12 months (24 months in some cases where adult tenants were added) <Src href={S.ca} label="1946.2(a)" /></td><td>Owner or close family move-in for at least 12 months; withdrawal from the rental market; a government order to vacate; demolition or substantial remodel <Src href={S.ca} label="1946.2(b)(2)" /></td><td>One month's rent, paid within 15 calendar days of the notice, or a written waiver of the final month's rent <Src href={S.ca} label="1946.2(d)" /></td></tr>
+      <tr id="or"><td><strong>Oregon</strong></td><td>After the first year of occupancy, for month-to-month tenancies and fixed terms ending after that year <Src href={S.or} label="90.427(3)(c),(4)(c)" /></td><td>Demolition or conversion; repairs that make the unit unsafe or unfit; landlord or immediate family move-in; an accepted offer from a buyer who'll live there <Src href={S.or} label="90.427(5)(a)" /></td><td>One month's rent, paid with the notice, unless the landlord owns an interest in four or fewer units <Src href={S.or} label="90.427(6)" /></td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>Generally from the start, with end-of-lease exceptions <Src href={S.wa} label="59.18.650(1)" /></td><td>Owner or immediate family move-in; sale of a single-family residence; shared-dwelling owner; condemnation; refusal of a reasonable new lease; other legitimate economic or business reason <Src href={S.wa} label="59.18.650(2)" /></td><td>—</td></tr>
+      <tr id="nj"><td><strong>New Jersey</strong></td><td>For eviction and for non-renewal, written or oral leases <Src href={S.nj} label="Truth in Renting, Eviction" /></td><td>Owner of a building with three or fewer units moving in, or a sale to a buyer who will; permanent retirement from residential use; condo or co-op conversion; code violations that require vacating <Src href={S.nj} label="2A:18-61.1(g),(h),(k),(l)" /></td><td>For an illegal-occupancy eviction, six times the monthly rent <Src href={S.nj} label="2A:18-61.1(g)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the statute cited doesn't set a relocation payment for those causes. Statute citations for New Jersey are as given in the state's Truth in Renting guide.</p>
+
+  <h2>California (Civil Code 1946.2)</h2>
+  <ul>
+    <li><strong>Owner move-in needs a lease clause or consent.</strong> For leases entered into on or after July 1, 2020, the owner move-in reason applies only if the tenant agrees in writing or the lease lets the owner terminate for that reason <Src href={S.ca} label="1946.2(b)(2)(A)(ii)" />. The intended occupant must move in within 90 days and live there at least 12 months, or the owner must offer the unit back at the same rent and pay reasonable moving costs <Src href={S.ca} label="1946.2(b)(2)(A)(v)-(vi)" />.</li>
+    <li><strong>Curable violations need a cure notice first.</strong> Before a three-day notice to quit for a curable lease violation, the tenant gets notice and a chance to cure <Src href={S.ca} label="1946.2(c)" />.</li>
+    <li><strong>Exemptions.</strong> Among others: a tenant sharing a kitchen or bath with an owner who lives there; an owner-occupied single-family home renting no more than two units or bedrooms; an owner-occupied duplex; housing with a certificate of occupancy issued within the previous 15 years; and a single-family home or condo whose owner is not a REIT, corporation or LLC with a corporate member, if the tenant got the statutory exemption notice <Src href={S.ca} label="1946.2(e)" />.</li>
+    <li><strong>Mistakes void the notice.</strong> Failure to comply with the section voids the termination notice, and failure to strictly comply with the relocation rules voids it too <Src href={S.ca} label="1946.2(d)(4),(g)" />. Where a qualifying local just-cause ordinance applies, the ordinance governs instead <Src href={S.ca} label="1946.2(i)" />. The section is set to be repealed January 1, 2030 <Src href={S.ca} label="1946.2(n)" />.</li>
+  </ul>
+
+  <h2>Oregon (ORS 90.427)</h2>
+  <ul>
+    <li><strong>First year:</strong> the landlord may end a month-to-month tenancy with 30 days' written notice, no reason needed <Src href={S.or} label="90.427(3)(b)" />.</li>
+    <li><strong>After the first year:</strong> 90 days' notice for any of the four landlord reasons, with the reason and supporting facts in the notice <Src href={S.or} label="90.427(5)(a),(6)(a)(A)" />. For a sale to a buyer who will live there, the notice can be 60 days if the landlord pays one month's rent with it, on top of any relocation payment owed <Src href={S.or} label="90.427(5)(b)" />.</li>
+    <li><strong>Small owner-occupied properties:</strong> if the unit is on the same property as the landlord's home and there are no more than two units, the landlord may end a month-to-month tenancy without cause on 60 days' notice after the first year <Src href={S.or} label="90.427(8)(a)(B)" />.</li>
+    <li><strong>Penalty:</strong> a termination that violates these rules costs three months' rent plus actual damages, and gives the tenant a defense to eviction <Src href={S.or} label="90.427(9)(a)" />.</li>
+  </ul>
+
+  <h2>Washington (RCW 59.18.650)</h2>
+  <ul>
+    <li><strong>End-of-lease exceptions.</strong> A landlord may end a tenancy without cause at the end of an initial 6-to-12-month lease that would otherwise roll to month-to-month, with at least 60 days' written notice <Src href={S.wa} label="59.18.650(1)(b)" />, or at the end of a fixed term that started at 12 months or more (or successive terms of 6 months or more) and was never month-to-month, also with 60 days' notice <Src href={S.wa} label="59.18.650(1)(c)" />.</li>
+    <li><strong>Owner move-in and sale:</strong> 90 days' written notice each. Failing to move in for at least 60 of the 90 days after the tenant leaves raises a presumption of bad faith; for a sale, failing to list the home within 30 days raises a presumption the owner didn't intend to sell <Src href={S.wa} label="59.18.650(2)(d),(e)" />.</li>
+    <li><strong>Refusing a new lease:</strong> a cause only if the landlord offered the new agreement at least 30 days before the current one expired, the new terms are reasonable, and the tenancy isn't periodic <Src href={S.wa} label="59.18.650(2)(k)" />.</li>
+    <li><strong>Every notice</strong> must state the facts supporting the cause specifically enough for the tenant to respond <Src href={S.wa} label="59.18.650(6)" />.</li>
+  </ul>
+
+  <h2>New Jersey (Anti-Eviction Act)</h2>
+  <ul>
+    <li><strong>Coverage.</strong> The Act applies to most residential rentals, including single-family homes, apartments and rooming houses; it may not apply to owner-occupied premises with two or three units and no more than two rental units <Src href={S.nj} label="Truth in Renting, Applicability" />.</li>
+    <li><strong>Owner move-in and sale to an occupant buyer.</strong> Available to an owner of a building with three residential units or less who will personally occupy a unit, or who has contracted to sell to a buyer who will, with a contract calling for the unit to be vacant at closing. The notice to quit is at least two months, and no action may be taken until the lease expires <Src href={S.nj} label="2A:18-61.1(l)(3)" />.</li>
+    <li><strong>Leaving the rental business.</strong> Permanently retiring a building from residential use takes at least 18 months' notice to quit, and no action until the lease expires <Src href={S.nj} label="2A:18-61.1(h)" />. Conversion to condominium or cooperative takes at least three years' notice <Src href={S.nj} label="2A:18-61.1(k)" />.</li>
+    <li><strong>New lease terms.</strong> At lease end the landlord may propose reasonable changes; if the tenant refuses after written notice, the court decides whether they're reasonable, with at least one month's notice to quit <Src href={S.nj} label="2A:18-61.1(i)" />.</li>
+  </ul>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Check whether a statewide or local just-cause rule covers the unit before sending any termination notice, and whether an exemption applies (and, in California, whether you gave the exemption notice).</li>
+    <li>Put the reason and supporting facts in the notice, and calendar the full notice period: 60 days, 90 days, two months or longer depending on the state and reason.</li>
+    <li>Budget the relocation payment where it applies, and pay it on time (with the notice in Oregon; within 15 calendar days in California).</li>
+    <li>For owner move-in, follow through: the occupancy periods are enforced in California and Washington.</li>
+    <li>If the property is being sold, see <a href="/selling-a-rental-with-tenants-deposit-transfer-notice/">selling a rental with tenants</a> for deposit transfer and new-owner notice rules.</li>
+  </ol>
+  <p>Need state-specific notices or landlord forms? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> sells state-specific lease agreements and landlord forms. Check its own site for current pricing.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/month-to-month-tenancy-termination-notice-by-state/">Month-to-month notice periods by state</a></li>
+    <li><a href="/lease-ends-month-to-month-holdover-rent/">Month to month after a lease expires</a></li>
+    <li><a href="/selling-a-rental-with-tenants-deposit-transfer-notice/">Selling a rental with tenants</a></li>
+    <li><a href="/retaliation-rent-increase-after-tenant-complaint/">Retaliation rules after a tenant complaint</a></li>
+    <li><a href="/strictest-states-for-landlords/">Strictest states for landlords</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

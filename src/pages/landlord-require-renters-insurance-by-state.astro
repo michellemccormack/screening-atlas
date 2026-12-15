@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  ordfr: 'https://dfr.oregon.gov/insure/home/pages/renter-insurance.aspx',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1206/',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.060',
+  nj: 'https://www.nj.gov/dca/codes/publications/pdf_lti/t_i_r.pdf',
+};
+const updated = '2026-12-15';
+const title = 'Can a Landlord Require Renters Insurance? Rules in Oregon, Virginia, Washington and New Jersey';
+const description = 'When a landlord can make renters insurance a lease condition, coverage caps, who can be named on the policy, income exemptions, and required notices, from the statutes in Oregon, Virginia, Washington and New Jersey.';
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+const faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Can a landlord require renters insurance in Oregon?","acceptedAnswer":{"@type":"Answer","text":"Yes, in a written rental agreement, under ORS 90.222. The required liability coverage can't exceed $100,000 per occurrence or the customary local amount, whichever is greater, and the requirement can't be applied to households at or below 50% of area median income or to certain publicly subsidized units."}},
+  {"@type":"Question","name":"Can a landlord require renters insurance in Virginia?","acceptedAnswer":{"@type":"Answer","text":"Yes. Va. Code 55.1-1206(B) lets a landlord require renter's insurance as specified in the rental agreement, but the landlord must tell the tenant in writing that the tenant may buy a separate policy instead of the landlord's."}},
+  {"@type":"Question","name":"Can a landlord be named as an additional insured on a tenant's renters policy?","acceptedAnswer":{"@type":"Answer","text":"Not in Oregon. ORS 90.222(7)(b) bars requiring the landlord to be named as an additional insured; the landlord may be listed only as an interested party so the insurer can notify it of cancellation, nonrenewal or reduced coverage."}}
+]};
+---
+<Base title={title} description={description} updated={updated} schema={[schema, faq]}>
+  <h1>{title}</h1>
+  <p class="lede">Plenty of landlords write "tenant must carry renters insurance" into the lease, and some go further: a minimum liability amount, the landlord named on the policy, proof every year. Whether all of that holds up depends on the state. Two states, Oregon and Virginia, have a statute that speaks to the requirement directly. Washington adds a notice requirement for leases signed after December 31, 2026, and New Jersey's official lease guide treats it as an ordinary lease term.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>Oregon</strong> allows a renters liability insurance requirement in a written rental agreement, caps the required coverage, bars naming the landlord as an additional insured, and exempts lower-income households and some subsidized units <Src href={S.or} label="ORS 90.222" />. <strong>Virginia</strong> allows a renter's insurance requirement as specified in the rental agreement, but the tenant must be told in writing that they can buy their own policy instead of the landlord's <Src href={S.va} label="Va. 55.1-1206(B)" />. <strong>Washington</strong> requires landlords to tell tenants that the landlord's insurance doesn't cover the tenant's belongings, for leases entered into after December 31, 2026 <Src href={S.wa} label="RCW 59.18.060(13)" />.</div>
+
+  <h2>Renters insurance rules by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Can the lease require it?</th><th>Limits and conditions</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr id="or"><td><strong>Oregon</strong></td><td>Yes, renters liability insurance, in a written rental agreement <Src href={S.or} label="90.222(1)" /></td><td>Required coverage can't exceed $100,000 per occurrence or the customary amount for similar local rentals, whichever is greater <Src href={S.or} label="90.222(1)" />. The landlord must carry comparable liability insurance and show proof on request <Src href={S.or} label="90.222(5)" />. Exemptions for low-income households and some subsidized units <Src href={S.or} label="90.222(8)-(9)" /></td><td><a href={S.or} target="_blank" rel="noopener">ORS 90.222</a></td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>Yes, renter's insurance "as specified in the rental agreement" <Src href={S.va} label="55.1-1206(B)" /></td><td>Tenant must be told in writing they may get a separate policy from the landlord's <Src href={S.va} label="55.1-1206(B)" />. If premiums are collected before the tenancy starts, deposits plus damage and renter's insurance premiums can't exceed two months' rent <Src href={S.va} label="55.1-1206(C)" /></td><td><a href={S.va} target="_blank" rel="noopener">Va. Code 55.1-1206</a></td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>—</td><td>For leases entered into after Dec. 31, 2026, the landlord must disclose that its insurance doesn't cover the tenant's possessions and that the tenant should consider renter's and flood insurance <Src href={S.wa} label="RCW 59.18.060(13)" /></td><td><a href={S.wa} target="_blank" rel="noopener">RCW 59.18.060</a></td></tr>
+      <tr id="nj"><td><strong>New Jersey</strong></td><td>The state's Truth in Renting guide lists "Tenant's requirement to obtain renter's insurance" among the provisions it recommends a lease contain <Src href={S.nj} label="NJ DCA Truth in Renting" /></td><td>—</td><td><a href={S.nj} target="_blank" rel="noopener">NJ DCA Truth in Renting</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the source cited for that state doesn't address the point. It doesn't mean there's no rule.</p>
+
+  <h2>Oregon: what the lease can and can't require</h2>
+  <ul>
+    <li><strong>Tell applicants up front.</strong> Before a new tenancy, the landlord must tell the applicant in writing about the requirement and the amount, with a written summary of the exemptions. The landlord may ask for proof of coverage before the tenancy begins <Src href={S.or} label="ORS 90.222(2)" />.</li>
+    <li><strong>Existing month-to-month tenants.</strong> The landlord can add the requirement with at least 30 days' written notice and the same summary. If the tenant doesn't get coverage in that time, the landlord may terminate under ORS 90.392, and the tenant can cure by getting insurance <Src href={S.or} label="ORS 90.222(3)" />.</li>
+    <li><strong>Interested party, not additional insured.</strong> The landlord may require that it be named as an interested party so the insurer tells it about cancellation, nonrenewal or reduced coverage, and may ask for periodic proof <Src href={S.or} label="ORS 90.222(4)" />. It may not require a particular insurer, being named as an additional insured, or a waiver of the insurer's subrogation rights <Src href={S.or} label="ORS 90.222(7)(a)-(c)" />.</li>
+    <li><strong>Claims on the tenant's policy.</strong> Only for damage the tenant is legally liable for (not ordinary wear and tear, acts of God or the landlord's conduct), only if the claim is larger than the security deposit, and with a copy to the tenant at the time of filing <Src href={S.or} label="ORS 90.222(7)(d)" />.</li>
+    <li><strong>Who is exempt.</strong> Households at or below 50% of area median income <Src href={S.or} label="ORS 90.222(8)" />, and units subsidized with public funds such as tax credits, HOME or CDBG funds, project-based federal rent subsidies or tax-exempt bonds. A Housing Choice Voucher alone doesn't make the unit exempt <Src href={S.or} label="ORS 90.222(9)" />.</li>
+    <li><strong>Penalties.</strong> A knowing violation lets the tenant recover actual damages or $250, whichever is greater; a frivolous claim against the tenant's policy costs actual damages plus $500 <Src href={S.or} label="ORS 90.222(11)" />.</li>
+  </ul>
+  <p>Oregon's Division of Financial Regulation summarizes the same rule for renters: a landlord can require a policy unless the tenant meets the income or subsidy exemptions, and can be named as having an interest in the policy but not as an additional insured <Src href={S.ordfr} label="Oregon DFR" />.</p>
+
+  <h2>Virginia: the landlord's own policy option</h2>
+  <ul>
+    <li><strong>Landlord-provided coverage.</strong> A Virginia landlord can buy renter's insurance for tenants and charge the premiums as rent, not as a security deposit <Src href={S.va} label="55.1-1206(B)" />. The policy must cover the tenant as an insured, and before the lease is signed the tenant gets a summary or certificate of the coverage, including whether it has a waiver of subrogation <Src href={S.va} label="55.1-1206(D)" />.</li>
+    <li><strong>Tenant's own policy.</strong> A tenant who buys a separate policy must give written proof and keep it in force for the whole term. If it lapses, the landlord may put the tenant on the landlord's coverage and charge the premiums as rent until the tenant shows it's reinstated <Src href={S.va} label="55.1-1206(B)" />.</li>
+    <li><strong>No requirement? Give the notice.</strong> If the lease doesn't require renter's insurance, the landlord must give a written notice before signing that the landlord isn't responsible for the tenant's belongings, its insurance doesn't cover them, and renter's insurance doesn't cover flood damage, with a pointer to FEMA's flood information <Src href={S.va} label="55.1-1206(D)" />.</li>
+    <li><strong>Damage insurance.</strong> Separately, a landlord may require damage insurance in place of part of the deposit, within the two-months'-rent total, and a tenant who opts out may provide their own policy or pay the full deposit <Src href={S.va} label="55.1-1206(A)" />. Deposit caps in other states are on <a href="/security-deposit-limits-by-state/">maximum security deposit by state</a>.</li>
+  </ul>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Put the requirement and the amount in the written lease, and in Oregon give applicants the written notice and exemption summary before the tenancy starts.</li>
+    <li>Ask to be listed as an interested party so you hear about a lapse. In Oregon, don't require additional-insured status.</li>
+    <li>In Virginia, tell the tenant in writing they can use their own policy, or give the no-requirement notice if you don't require coverage.</li>
+    <li>For Washington leases signed after December 31, 2026, add the insurance and flood disclosure; other required lease disclosures are on <a href="/required-lease-disclosures-by-state/">required lease disclosures by state</a>.</li>
+    <li>If you list the requirement in your <a href="/written-tenant-screening-criteria-by-state/">written screening criteria</a>, apply it the same way to every applicant.</li>
+  </ol>
+  <p>Need a state-specific lease or landlord forms? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> sells state-specific lease agreements and landlord forms. Check its own site for current pricing.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/required-lease-disclosures-by-state/">Required lease disclosures by state</a></li>
+    <li><a href="/security-deposit-limits-by-state/">Maximum security deposit by state</a></li>
+    <li><a href="/tenant-damage-beyond-security-deposit-small-claims-limits/">Tenant damage beyond the deposit</a></li>
+    <li><a href="/house-rules-for-tenants-when-enforceable/">House rules for tenants: when they're enforceable</a></li>
+    <li><a href="/mandatory-monthly-fees-rent-advertising-rules/">Monthly fees on top of rent</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
