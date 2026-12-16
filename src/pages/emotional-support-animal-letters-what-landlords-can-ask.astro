@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  cfr100: 'https://www.ecfr.gov/current/title-24/section-100.204',
+  hudWd: 'https://www.federalregister.gov/documents/2026/04/06/2026-06624/notification-of-withdrawal-of-fair-housing-and-equal-opportunity-guidance-documents',
+  fl: 'https://www.flsenate.gov/Laws/Statutes/2025/760.27',
+  ia8b: 'https://www.legis.iowa.gov/docs/code/216.8B.pdf',
+  ia8c: 'https://www.legis.iowa.gov/docs/code/216.8C.pdf',
+  il: 'https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=4031&ChapterID=29',
+  cabbs: 'https://bbs.ca.gov/pdf/faq_emotional_dog.pdf',
+};
+const updated = '2026-12-16';
+const title = 'Emotional Support Animal Letters: What a Landlord Can Ask For, and Why Online Certificates Fall Short';
+const description = "What documentation a landlord may request for an emotional support animal, and what it may not: state rules in Florida, Iowa, Illinois and California on online registrations, the 30-day provider relationship, diagnosis questions and pet fees, plus the 2025 withdrawal of HUD's assistance-animal notice. Linked to each statute.";
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant in a no-pets building hands over an "ESA registration" certificate and an ID card bought online. Does the landlord have to accept it? Several states now answer that question directly, and the answer is no, not by itself. Those same statutes also limit what the landlord can demand in return. No diagnosis, no medical records, and in some states no required form.</p>
+
+  <div class="note"><strong>The short version.</strong> The federal rule is that refusing a reasonable accommodation in rules or policies, such as a no-pets policy, that a person with a disability needs is unlawful <Src href={S.cfr100} label="24 CFR 100.204" />. Florida and Iowa say an online registration, ID card or certificate isn't by itself enough to establish a disability-related need for an animal <Src href={S.fl} label="Fla. 760.27(3)(c)" /> <Src href={S.ia8b} label="Iowa 216.8B(4)" />. Illinois excludes certificate sellers who don't do a meaningful assessment from the "therapeutic relationship" its documentation requires <Src href={S.il} label="310 ILCS 120/5" />. Florida and Iowa also bar landlords from asking for the diagnosis, its severity or medical records <Src href={S.fl} label="760.27(3)(a)" /> <Src href={S.ia8b} label="216.8B(6)(a)" />.</div>
+
+  <h2>A federal change to know about</h2>
+  <p>HUD withdrew its 2020 assistance-animal notice (FHEO-2020-01) and its 2013 service-and-assistance-animal notice, effective September 17, 2025, and says they should not be relied on as authoritative <Src href={S.hudWd} label="Federal Register, Apr. 6, 2026" />. The regulation itself still applies <Src href={S.cfr100} label="24 CFR 100.204" />, and HUD's withdrawal notice says actions that don't comply with the Fair Housing Act remain subject to enforcement <Src href={S.hudWd} label="Federal Register, Apr. 6, 2026" />. The regulation doesn't list documentation rules, which is why the state statutes below matter.</p>
+
+  <h2>State documentation rules</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>When the landlord may ask</th><th>What reliable documentation looks like</th><th>Online certificates and registrations</th><th>Off limits for the landlord</th></tr></thead>
+    <tbody>
+      <tr id="fl"><td><strong>Florida</strong></td><td>If the disability, or the need for the animal, isn't readily apparent <Src href={S.fl} label="760.27(2)(b),(c)" /></td><td>Information from a health care practitioner or telehealth provider with personal knowledge of the disability, acting within the scope of practice. An out-of-state practitioner counts for the disability only if they've provided in-person care to the tenant at least once <Src href={S.fl} label="760.27(2)(b)4." /></td><td>A registration "of any kind," including an ID card, patch or certificate obtained from the Internet, isn't by itself sufficient <Src href={S.fl} label="760.27(3)(c)" /></td><td>Diagnosis, severity or medical records; requiring a specific form or notarized statement, or denying a request only because the tenant didn't use the landlord's method <Src href={S.fl} label="760.27(3)(a),(b)" />. No extra compensation for the animal <Src href={S.fl} label="760.27(2)" /></td></tr>
+      <tr id="ia"><td><strong>Iowa</strong></td><td>If the disability or disability-related need isn't readily apparent <Src href={S.ia8b} label="216.8B(3)" /></td><td>A licensee's written finding stating whether the person has a disability and a need for the animal, the assistance the animal provides, whether the provider relationship has lasted at least 30 days (in person or by telehealth), license number and type, and whether a separate fee was paid just for the finding <Src href={S.ia8c} label="216.8C(1)" /></td><td>A registration of any kind, obtained electronically or in person, is not sufficient <Src href={S.ia8b} label="216.8B(4)" /></td><td>Diagnosis, severity or medical records <Src href={S.ia8b} label="216.8B(6)(a)" />. The landlord must give a written determination on the request <Src href={S.ia8b} label="216.8B(6)(e)" /></td></tr>
+      <tr id="il"><td><strong>Illinois</strong></td><td>Only if the disability or need isn't readily apparent or known to the landlord <Src href={S.il} label="120/10(a)" /></td><td>In writing, from a person with whom the tenant has a therapeutic relationship, describing the disability-related need for the animal <Src href={S.il} label="120/10(b)" /></td><td>An entity that issues a certificate or license without a meaningful assessment isn't a therapeutic relationship <Src href={S.il} label="120/5" />. The landlord may verify the documentation's authenticity <Src href={S.il} label="120/10(h)" /></td><td>Denying a request only because the tenant didn't use the landlord's form <Src href={S.il} label="120/10(a)" />; requiring a specific diagnosis <Src href={S.il} label="120/10(g)" />; pet deposits, pet fees or special liability insurance <Src href={S.il} label="120/10(f)" /></td></tr>
+      <tr id="ca"><td><strong>California</strong> (emotional support dogs)</td><td>—</td><td>A practitioner documenting a need for an emotional support dog must hold an active license in the client's jurisdiction and list it, have a client-provider relationship of at least 30 days (with an exception for verified homeless status), complete a clinical evaluation, and give the client a notice about misrepresenting a dog as a service dog <Src href={S.cabbs} label="CA BBS, citing HSC 122318" /></td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A dash means the source cited doesn't address that point for the state. California's rule governs the practitioner writing the letter, and applies to dogs <Src href={S.cabbs} label="CA BBS" />.</p>
+
+  <h2>More than one animal, vaccinations and damage</h2>
+  <ul>
+    <li><strong>More than one animal:</strong> Florida, Iowa and Illinois let the landlord ask for information on the need for each animal <Src href={S.fl} label="760.27(2)(d)" /> <Src href={S.ia8b} label="216.8B(5)" /> <Src href={S.il} label="120/10(a)" />.</li>
+    <li><strong>Licensing and vaccinations:</strong> Florida and Iowa let the landlord require proof of compliance with state and local licensing and vaccination rules <Src href={S.fl} label="760.27(2)(e)" /> <Src href={S.ia8b} label="216.8B(6)(d)" />.</li>
+    <li><strong>Damage:</strong> the tenant is liable for damage the animal causes in Florida and Iowa <Src href={S.fl} label="760.27(4)" /> <Src href={S.ia8b} label="216.8B(8)" />. Illinois lets the landlord charge for repairs the same way as for any other resident, reasonable wear and tear excepted <Src href={S.il} label="120/10(f)" />.</li>
+    <li><strong>Denials:</strong> Florida allows denial if the animal poses a direct threat to health, safety or property that another accommodation can't reduce <Src href={S.fl} label="760.27(2)(a)" />; Iowa and Illinois add undue financial and administrative burden and fundamental alteration <Src href={S.ia8b} label="216.8B(6)(c)" /> <Src href={S.il} label="120/10(c)" />.</li>
+  </ul>
+  <p>Pet deposits, pet rent and why assistance animals don't pay them are covered on <a href="/pet-deposits-pet-rent-and-assistance-animals/">pet deposits, pet rent and assistance animals</a>.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>If the disability and need are obvious or already known, don't ask for documentation.</li>
+    <li>If they aren't, ask for reliable information about the need for the animal, not a diagnosis or medical records.</li>
+    <li>Treat an online registration, ID card or certificate as not enough on its own in Florida and Iowa, and ask for a letter that meets your state's standard.</li>
+    <li>Offer your request form as an option, but don't deny a request only because it wasn't used (Florida, Illinois).</li>
+    <li>Answer in writing (required in Iowa) and keep the request and response with the tenant file; see <a href="/how-long-to-keep-tenant-screening-reports/">how long to keep screening records</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/pet-deposits-pet-rent-and-assistance-animals/">Pet deposits, pet rent and assistance animals</a></li>
+    <li><a href="/rental-listing-fair-housing-advertising-rules/">Fair housing rules for rental listings</a></li>
+    <li><a href="/written-tenant-screening-criteria-by-state/">Written screening criteria by state</a></li>
+    <li><a href="/house-rules-for-tenants-when-enforceable/">House rules: when they're enforceable</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

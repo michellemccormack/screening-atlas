@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  fcc: 'https://www.fcc.gov/media/over-air-reception-devices-rule',
+  cfr: 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-1/subpart-S/section-1.4000',
+};
+const updated = '2026-12-16';
+const title = 'Can a Landlord Ban a Satellite Dish? The FCC Antenna Rule for Renters';
+const description = "Since 1999 the FCC's Over-the-Air Reception Devices (OTARD) rule has covered renters: what dishes and antennas it protects, where a tenant can put one without asking, and the drilling, safety and central-antenna limits a landlord can still enforce. Linked to 47 CFR 1.4000 and the FCC's own guide.";
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant mounts a satellite dish on the balcony, and the lease says "no antennas." Who wins? Usually the tenant, as long as the dish sits wholly inside space only that tenant uses. A federal rule overrides lease clauses that block certain dishes and antennas. It also leaves landlords some real controls, and it doesn't reach the roof or the outside walls.</p>
+
+  <div class="note"><strong>The short version.</strong> Since January 22, 1999, the FCC's Over-the-Air Reception Devices (OTARD) rule has applied to rental property where the renter has an exclusive-use area such as a balcony or patio <Src href={S.fcc} label="FCC OTARD guide" />. Renters may install covered antennas inside the unit or on outdoor areas that are part of their leased space and under their exclusive use, and they don't need the landlord's consent first <Src href={S.fcc} label="FCC Q&amp;A: rental property" />. The rule doesn't cover common areas such as the roof or exterior walls, and a landlord may forbid drilling through an exterior wall or the roof <Src href={S.fcc} label="FCC Q&amp;A: restrictions on renters" />.</div>
+
+  <h2>Which antennas the rule covers</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Device</th><th>Covered?</th></tr></thead>
+    <tbody>
+      <tr><td>Satellite dish for direct broadcast satellite TV, or to receive or transmit fixed wireless signals via satellite</td><td>Yes, if one meter (39.37") or less in diameter, or any size in Alaska <Src href={S.cfr} label="47 CFR 1.4000(a)(1)(i)" /></td></tr>
+      <tr><td>Antenna for wireless cable, or for fixed wireless signals other than via satellite</td><td>Yes, if one meter or less in diameter or diagonal measurement <Src href={S.cfr} label="1.4000(a)(1)(ii)" /></td></tr>
+      <tr><td>Antenna to receive local TV broadcast signals</td><td>Yes, no size limit in the rule text <Src href={S.cfr} label="1.4000(a)(1)(iii)" /></td></tr>
+      <tr><td>A mast supporting one of the antennas above</td><td>Yes <Src href={S.cfr} label="1.4000(a)(1)(iv)" />; masts more than 12 feet above the roofline may need a local safety permit, and masts that extend beyond an exclusive-use area may not be covered <Src href={S.fcc} label="FCC Q&amp;A: covered antennas" /></td></tr>
+      <tr><td>AM/FM radio, amateur ("ham") radio, CB radio and satellite digital audio radio</td><td>No; these are excluded from "fixed wireless signals" <Src href={S.cfr} label="1.4000(a)(2)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>"Fixed wireless signals" means commercial non-broadcast signals sent wirelessly to or from a fixed customer location; the FCC's examples include high-speed internet access to a fixed location <Src href={S.cfr} label="1.4000(a)(2)" /> <Src href={S.fcc} label="FCC Q&amp;A: fixed wireless" />. So the rule's text reaches satellite internet dishes within the size limit, not just TV dishes.</p>
+
+  <h2>Where a tenant can put it</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Location</th><th>Protected by the rule?</th></tr></thead>
+    <tbody>
+      <tr><td>Balcony, balcony railing, terrace, deck or patio that only the tenant (and people the tenant allows) can use</td><td>Yes <Src href={S.fcc} label="FCC Q&amp;A: rental property" /></td></tr>
+      <tr><td>Inside the unit, when the tenant has no outdoor exclusive-use area</td><td>Yes <Src href={S.fcc} label="FCC Q&amp;A: rental property" /></td></tr>
+      <tr><td>Rented single-family home: the home itself, and its patio, yard or garden</td><td>Yes <Src href={S.fcc} label="FCC Q&amp;A: rental property" /></td></tr>
+      <tr><td>Balcony or patio shared with others, or reachable from other units</td><td>Generally no; not an exclusive-use area <Src href={S.fcc} label="FCC Q&amp;A: rental property" /></td></tr>
+      <tr><td>Roof, exterior walls, hallways, walkways</td><td>No; common areas, so a landlord's restrictions there are enforceable <Src href={S.fcc} label="FCC Q&amp;A: apartment buildings" /></td></tr>
+      <tr><td>Hanging over or sticking out past the balcony railing or patio wall</td><td>No; usually treated as a common area <Src href={S.fcc} label="FCC Q&amp;A: protruding antennas" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>A landlord's right to enter a balcony for inspection or repair doesn't take away the tenant's exclusive use. Banning other things on balconies, such as grills or flags, stays enforceable; if a lease bans both antennas and flags on balconies, only the antenna ban is knocked out <Src href={S.fcc} label="FCC Q&amp;A: right to enter" />.</p>
+
+  <h2>What a landlord can still require</h2>
+  <ul>
+    <li><strong>No drilling through common elements.</strong> A restriction needed to prevent damage to the property can be reasonable; tenants can be barred from drilling holes through exterior walls or the roof <Src href={S.fcc} label="FCC Q&amp;A: restrictions on renters" />. Running a cable through an exterior wall is generally outside the rule's protection unless the landlord agrees <Src href={S.fcc} label="FCC Q&amp;A: common areas" />.</li>
+    <li><strong>Not ordinary wear and tear.</strong> A restriction aimed at ordinary wear and tear (marks, scratches, minor damage to carpets, walls and drapes) would likely not be reasonable if the antenna is wholly inside the tenant's exclusive-use area <Src href={S.fcc} label="FCC Q&amp;A: restrictions on renters" />. For how deposits treat wear and tear, see <a href="/security-deposit-cleaning-repainting-wear-and-tear/">cleaning, repainting and wear and tear</a>.</li>
+    <li><strong>Written safety rules.</strong> Safety restrictions are allowed if the safety reason is in writing and available to residents, they're no more burdensome than necessary, and they treat comparable objects the same way. The FCC's examples include keeping antennas off fire escapes and a set distance from power lines <Src href={S.fcc} label="FCC Q&amp;A: are all restrictions prohibited" /> <Src href={S.cfr} label="1.4000(b)(1),(3)" />.</li>
+    <li><strong>Historic preservation.</strong> Restrictions needed to preserve a property listed on, or eligible for, the National Register of Historic Places, if no more burdensome than necessary <Src href={S.cfr} label="1.4000(b)(2),(3)" />.</li>
+    <li><strong>Placement preferences, in writing.</strong> A written preference for a particular spot can be enforced if it doesn't block an acceptable signal or add unreasonable cost or delay <Src href={S.fcc} label="FCC Q&amp;A: placement preferences" />.</li>
+    <li><strong>Not prior approval.</strong> Requiring a permit or approval before installation is generally prohibited, except where needed for a written safety or historic-preservation purpose. A simple after-the-fact notification might be permissible <Src href={S.fcc} label="FCC Q&amp;A: prior approval" />.</li>
+    <li><strong>Professional installation only for transmitting antennas.</strong> Landlords generally may not require professional installation of receive-only antennas such as one-way TV dishes, but may require it for antennas that transmit, under the safety exception <Src href={S.fcc} label="FCC Q&amp;A: RF exposure and installation" />.</li>
+    <li><strong>Reasonable costs only.</strong> Any fee or cost a restriction imposes must be reasonable in light of the equipment's cost and how comparable devices are treated <Src href={S.cfr} label="1.4000(a)(4)" />. The FCC's guide compares, for example, rules for air conditioning units or trash receptacles <Src href={S.fcc} label="FCC Q&amp;A: unreasonable expense" />.</li>
+  </ul>
+
+  <h2>If the building has a central antenna</h2>
+  <p>A landlord who provides a central antenna may generally restrict individual antennas if the tenant can get the specific service or provider they want through it, the signal is as good or better, it costs no more than an individual antenna, and using it doesn't unreasonably delay service <Src href={S.fcc} label="FCC Q&amp;A: central antenna" />. A central antenna that's only planned isn't a reason to delay an individual one; once it's available, a tenant can be required to remove an individual antenna only if the landlord pays for removal and reimburses the antenna's value <Src href={S.fcc} label="FCC Q&amp;A: future central antenna" />.</p>
+
+  <h2>Disputes</h2>
+  <ul>
+    <li>Either side may ask the FCC for a declaratory ruling, or go to a court, on whether a restriction is allowed <Src href={S.cfr} label="1.4000(e)" />. A tenant who files at the FCC must serve the landlord <Src href={S.fcc} label="FCC: filing a petition" />.</li>
+    <li>The party that wants to impose or keep the restriction has the burden of showing it complies <Src href={S.cfr} label="1.4000(g)" />.</li>
+    <li>While a proceeding is open, enforcement must be suspended (except safety and historic-preservation restrictions), and no fines or attorney's fees accrue against the antenna user. After an adverse ruling the user gets at least 21 days to comply <Src href={S.cfr} label="1.4000(a)(4)" />.</li>
+  </ul>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Replace any blanket "no antennas or dishes" clause with rules the FCC allows: no drilling through exterior walls or the roof, nothing on fire escapes or common areas, nothing protruding past the railing.</li>
+    <li>Put any safety reason and placement preference in writing and give it to every tenant.</li>
+    <li>Don't require advance approval or a fee for a covered receive-only dish on a private balcony or patio.</li>
+    <li>At move-out, treat dish removal like any other tenant-installed item; see <a href="/tenant-installed-fixtures-removal-at-move-out/">tenant-installed fixtures at move-out</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/house-rules-for-tenants-when-enforceable/">House rules: when they're enforceable</a></li>
+    <li><a href="/tenant-installed-fixtures-removal-at-move-out/">Tenant-installed fixtures at move-out</a></li>
+    <li><a href="/tenant-ev-charger-installation-rights-by-state/">Can a tenant install an EV charger?</a></li>
+    <li><a href="/billing-tenants-for-utilities-rubs-submeters/">Billing tenants for utilities</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
