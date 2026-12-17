@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.56.html',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1245/',
+  az: 'https://www.azleg.gov/ars/33/01368.htm',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.12.030',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+};
+const updated = '2026-12-17';
+const title = 'Notice to Cure a Lease Violation: How Long a Tenant Gets to Fix It, by State';
+const description = "Notices for lease violations other than unpaid rent: cure periods, repeat-violation rules and non-curable violations in Florida, Virginia, Arizona, Washington and Oregon, with what the notice must say. Linked to each statute.";
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">An unauthorized pet, a vehicle parked where it shouldn't be, a unit that isn't kept clean: when a tenant breaks the lease in a way other than not paying rent, most states require a written notice that gives the tenant a chance to fix the problem before the tenancy can end. The cure period, what happens when the same violation comes back, and which violations can't be cured all vary by state.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>Florida</strong> gives 7 days to cure a curable violation, and a repeat within 12 months can lead to termination without a new chance to cure <Src href={S.fl} label="Fla. Stat. 83.56(2)(b)" />. <strong>Virginia</strong> gives 21 days to remedy, with termination no less than 30 days after the notice <Src href={S.va} label="Va. 55.1-1245(A)" />. <strong>Arizona</strong> gives 10 days, or 5 days for health and safety violations <Src href={S.az} label="A.R.S. 33-1368(A)" />. <strong>Washington</strong> gives 10 days to perform the lease condition after a notice requiring performance or surrender <Src href={S.wa} label="RCW 59.12.030(4)" />. <strong>Oregon</strong> requires at least 14 days to cure and termination no less than 30 days after delivery <Src href={S.or} label="ORS 90.392(3),(4)" />.</div>
+
+  <h2>State by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>Notice for a curable violation</th><th>Repeat of the same violation</th><th>Violations with no chance to cure</th></tr></thead>
+    <tbody>
+      <tr id="fl"><td><strong>Florida</strong></td><td>Written notice specifying the noncompliance, stating that if it isn't corrected within 7 days from delivery the landlord shall terminate. Examples: unauthorized pets, guests or vehicles; unauthorized parking; failing to keep the premises clean and sanitary <Src href={S.fl} label="83.56(2)(b)" /></td><td>If the noncompliance recurs within 12 months after notice, an eviction action may start without another notice <Src href={S.fl} label="83.56(2)(b)" /></td><td>Noncompliance the tenant should not be given a chance to cure, such as intentional destruction or damage, fraudulent entry, or a subsequent or continued unreasonable disturbance: notice of termination, and 7 days to vacate <Src href={S.fl} label="83.56(2)(a)" /></td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>Written notice specifying the breach, stating the rental agreement will terminate on a date not less than 30 days after receipt if the breach isn't remedied in 21 days. If the tenant adequately remedies it before the date specified, the agreement doesn't terminate <Src href={S.va} label="55.1-1245(A),(B)" /></td><td>If the tenant remedied an earlier breach and then intentionally commits a later breach of a like nature, the landlord may give notice, referring to the prior breach, that the agreement will terminate not less than 30 days after receipt <Src href={S.va} label="55.1-1245(E)" /></td><td>A breach that isn't remediable: notice of termination not less than 30 days after receipt. A criminal or willful act that isn't remediable and threatens health or safety, including illegal drug activity, allows immediate termination <Src href={S.va} label="55.1-1245(C)" /></td></tr>
+      <tr id="az"><td><strong>Arizona</strong></td><td>Written notice specifying the breach, stating the agreement will terminate not less than 10 days after receipt if not remedied in 10 days. For noncompliance materially affecting health and safety, not less than 5 days, remedied in 5 days. If remedied before the date specified, the agreement doesn't terminate <Src href={S.az} label="33-1368(A)" /></td><td>For a further health and safety noncompliance of the same or similar nature after an earlier remedy, the landlord may file a special detainer action 10 days after written notice that a second such noncompliance occurred <Src href={S.az} label="33-1368(A)" /></td><td>A breach that is material and irreparable, such as an illegal discharge of a weapon, assault, or drug offenses: written notice of immediate termination. Material falsification of criminal records, prior eviction record or current criminal activity on the application is not curable <Src href={S.az} label="33-1368(A)" /></td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>A tenant who fails to perform a lease condition other than paying rent, including a covenant not to assign or sublet, and doesn't comply within 10 days after a written notice requiring performance or surrender, is liable for unlawful detainer. Within those 10 days the tenant may perform and save the lease <Src href={S.wa} label="RCW 59.12.030(4)" /></td><td>—</td><td>Waste, unlawful business, or maintaining a nuisance: 3 days' notice to quit <Src href={S.wa} label="59.12.030(5)" /></td></tr>
+      <tr id="or"><td><strong>Oregon</strong></td><td>Written notice specifying the violation, with termination not less than 30 days after delivery, stating that the violation can be cured, describing at least one possible remedy, and setting the cure date. The cure date must be at least 14 days after delivery, or for a separate, non-ongoing act, no earlier than delivery <Src href={S.or} label="90.392(3),(4)(a)" /></td><td>If the cause is substantially the same act or omission as a prior violation noticed within the previous six months, termination must be not less than 10 days after delivery, and the tenant has no right to cure <Src href={S.or} label="90.392(5)(a)" /></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>Notices for unpaid rent follow different periods: see <a href="/nonpayment-of-rent-notice-periods-by-state/">pay-or-quit notices</a>. In Oregon, week-to-week tenancies have shorter periods: 7 days instead of 30, and 4 days instead of 14 or 10 <Src href={S.or} label="ORS 90.392(6)" />.</p>
+
+  <h2>What the notice should include</h2>
+  <ul>
+    <li><strong>The specific acts or omissions.</strong> Virginia, Arizona and Oregon each require the notice to specify the acts and omissions constituting the breach or violation <Src href={S.va} label="55.1-1245(A)" /> <Src href={S.az} label="33-1368(A)" /> <Src href={S.or} label="90.392(3)(a)" />. Florida requires the notice to specify the noncompliance <Src href={S.fl} label="83.56(2)(b)" />.</li>
+    <li><strong>The cure period and consequence.</strong> Florida's statute gives model wording: "Demand is hereby made that you remedy the noncompliance within 7 days of receipt of this notice or your lease shall be deemed terminated" <Src href={S.fl} label="83.56(2)(b)" />.</li>
+    <li><strong>A possible cure, in Oregon.</strong> The notice must describe at least one possible remedy <Src href={S.or} label="90.392(3)(c)" />.</li>
+    <li><strong>Delivery.</strong> Whether a text or email counts as legal notice is covered on <a href="/texts-and-emails-as-legal-notice-landlord-tenant/">texts and emails as legal notice</a>.</li>
+  </ul>
+
+  <h2>Lease rules and house rules</h2>
+  <p>Many cure notices are about rules: guests, parking, pets, cleanliness. When a landlord's rules are enforceable in the first place is covered on <a href="/house-rules-for-tenants-when-enforceable/">house rules for tenants</a> and <a href="/guests-vs-occupants-occupancy-limits-rentals/">guests vs. occupants</a>.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Decide whether the violation can be cured. Non-curable violations follow the shorter or immediate-termination rules in Florida, Virginia and Arizona.</li>
+    <li>Describe the violation specifically, and give at least the cure period your state requires.</li>
+    <li>Keep copies of earlier notices; repeat violations within 12 months in Florida, six months in Oregon, or after a prior remedy in Virginia and Arizona follow separate rules.</li>
+    <li>Count days the way your statute does, and keep proof of delivery.</li>
+    <li>Don't serve a notice in response to a tenant complaint; see <a href="/retaliation-rent-increase-after-tenant-complaint/">retaliation rules</a>.</li>
+  </ol>
+
+  <p>Need a state-specific lease or landlord forms? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> sells state-specific lease agreements and landlord forms. Check its own site for current pricing.</p>
+  <p>Another option: <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> is an online library of legal forms that includes lease agreements and state-specific landlord notice forms. Check its own site for current pricing and availability.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/nonpayment-of-rent-notice-periods-by-state/">Pay-or-quit notices for unpaid rent</a></li>
+    <li><a href="/house-rules-for-tenants-when-enforceable/">House rules for tenants</a></li>
+    <li><a href="/guests-vs-occupants-occupancy-limits-rentals/">Guests vs. occupants</a></li>
+    <li><a href="/texts-and-emails-as-legal-notice-landlord-tenant/">Texts and emails as legal notice</a></li>
+    <li><a href="/month-to-month-tenancy-termination-notice-by-state/">Ending a month-to-month tenancy</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

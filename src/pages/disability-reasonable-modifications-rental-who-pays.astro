@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  cfr: 'https://www.ecfr.gov/current/title-24/section-100.203',
+  usc: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap45-subchapI-sec3604.htm',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=49.60.222',
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0760/Sections/0760.23.html',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors659a.html',
+  va: 'https://law.lis.virginia.gov/vacode/title36/chapter5.1/section36-96.3/',
+};
+const updated = '2026-12-17';
+const title = 'Tenant Asks for Grab Bars or a Ramp: Disability Modifications in a Rental, Who Pays and Restoration';
+const description = "Reasonable modifications for tenants with disabilities under the Fair Housing Act and HUD's rule, 24 CFR 100.203: who pays, when a landlord can require restoration, the restoration escrow, deposits, permits and workmanship, plus state fair housing laws in WA, OR, VA and FL. Linked to each source.";
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">A tenant with a disability asks to add grab bars in the bathroom, widen a doorway, or put in a ramp. Under the federal Fair Housing Act, refusing to let the tenant make a reasonable modification like that, at the tenant's expense, can be discrimination. The same rules say what the landlord may ask for in return.</p>
+
+  <div class="note"><strong>The short version.</strong> Refusing to permit reasonable modifications of existing premises, <strong>at the expense of the person with a disability</strong>, is unlawful if the modifications may be necessary for that person's full enjoyment of the premises <Src href={S.usc} label="42 U.S.C. 3604(f)(3)(A)" />. In a rental, the landlord may, where reasonable, condition permission on the tenant agreeing to restore the interior to its prior condition, reasonable wear and tear excepted <Src href={S.cfr} label="24 CFR 100.203(a)" />. The landlord may not raise the security deposit because of the disability, but may negotiate payments into an interest-bearing escrow account to cover restoration <Src href={S.cfr} label="100.203(a)" />.</div>
+
+  <h2>What the landlord may and may not do</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Question</th><th>Federal rule</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Who pays for the modification?</strong></td><td>The person with a disability: the law bars refusing to permit modifications "at the expense of" that person <Src href={S.cfr} label="24 CFR 100.203(a)" /></td></tr>
+      <tr><td><strong>Can the landlord require restoration?</strong></td><td>Where it is reasonable to do so, permission may be conditioned on the renter agreeing to restore the interior of the premises to the condition that existed before the modification, reasonable wear and tear excepted <Src href={S.cfr} label="100.203(a)" /></td></tr>
+      <tr><td><strong>Can the landlord charge a bigger deposit?</strong></td><td>No. "The landlord may not increase for handicapped persons any customarily required security deposit" <Src href={S.cfr} label="100.203(a)" /></td></tr>
+      <tr><td><strong>Can the landlord ask for money up front for restoration?</strong></td><td>Where necessary to make sure funds will be available for restoration, the landlord may negotiate, as part of a restoration agreement, payments into an interest-bearing escrow account over a reasonable period, of a reasonable amount not exceeding the cost of the restorations. The interest goes to the tenant <Src href={S.cfr} label="100.203(a)" /></td></tr>
+      <tr><td><strong>What can the landlord ask for before approving?</strong></td><td>A reasonable description of the proposed modifications, and reasonable assurances that the work will be done in a workmanlike manner and that any required building permits will be obtained <Src href={S.cfr} label="100.203(b)" /></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>HUD's examples: grab bars and wider doorways</h2>
+  <ul>
+    <li><strong>Grab bars:</strong> it is unlawful to refuse to let a tenant install grab bars at the tenant's own expense, even when the walls must be reinforced with blocking. The landlord may require the tenant to remove the grab bars and repair the wall at the end of the tenancy, but "it would be unreasonable for the landlord to require the tenant to remove the blocking," since reinforced walls don't interfere with later use and may be needed by a future tenant <Src href={S.cfr} label="100.203(c), Example (1)" />.</li>
+    <li><strong>Wider doorway:</strong> if a bathroom door is too narrow for a child's wheelchair, refusing to let the applicant widen it at their own expense is unlawful, and "in usual circumstances" the landlord may not require the doorway to be narrowed again at the end of the lease, because a wider doorway doesn't interfere with later use <Src href={S.cfr} label="100.203(c), Example (2)" />.</li>
+  </ul>
+  <p>Modifications change the premises. Changing a rule instead, such as a no-pets rule or a parking rule, is a reasonable <em>accommodation</em>, covered for assistance animals on <a href="/emotional-support-animal-letters-what-landlords-can-ask/">emotional support animal letters</a> <Src href="https://www.ecfr.gov/current/title-24/section-100.204" label="24 CFR 100.204" />.</p>
+
+  <h2>State fair housing laws</h2>
+  <p>Several states repeat the federal modification rule in their own fair housing statutes:</p>
+  <ul>
+    <li><strong>Washington:</strong> discrimination includes refusing to permit, at the expense of the person with a disability, reasonable modifications necessary for full enjoyment of the dwelling; in a rental, the landlord may, where reasonable, condition permission on an agreement to restore the interior, reasonable wear and tear excepted <Src href={S.wa} label="RCW 49.60.222(2)(a)" />.</li>
+    <li><strong>Oregon:</strong> the same rule, with the landlord able, when reasonable, to condition permission on restoration of the interior <Src href={S.or} label="ORS 659A.145(2)(f)" />.</li>
+    <li><strong>Virginia:</strong> the same rule, with the restoration condition for rentals where reasonable <Src href={S.va} label="Va. Code 36-96.3(B)(i)" />.</li>
+    <li><strong>Florida:</strong> discrimination includes refusing to permit reasonable modifications at the expense of the person with a disability <Src href={S.fl} label="Fla. Stat. 760.23(9)(a)" />.</li>
+  </ul>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Ask for a reasonable description of the work, and reasonable assurances about workmanship and permits <Src href={S.cfr} label="100.203(b)" />.</li>
+    <li>Decide whether restoration of the interior is reasonable for this modification; HUD's examples say removing wall blocking or narrowing a widened doorway would be unreasonable <Src href={S.cfr} label="100.203(c)" />.</li>
+    <li>Put any restoration agreement in writing, and if restoration funds are needed, use an interest-bearing escrow rather than a larger deposit <Src href={S.cfr} label="100.203(a)" />.</li>
+    <li>At move-out, separate restoration from ordinary deposit deductions: <a href="/security-deposit-cleaning-repainting-wear-and-tear/">cleaning, repainting and wear and tear</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/emotional-support-animal-letters-what-landlords-can-ask/">Emotional support animal letters</a></li>
+    <li><a href="/pet-deposits-pet-rent-and-assistance-animals/">Pet deposits and assistance animals</a></li>
+    <li><a href="/tenant-installed-fixtures-removal-at-move-out/">Tenant-installed fixtures at move-out</a></li>
+    <li><a href="/tenant-ev-charger-installation-rights-by-state/">Tenant EV chargers</a></li>
+    <li><a href="/security-deposit-limits-by-state/">Maximum security deposit by state</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
