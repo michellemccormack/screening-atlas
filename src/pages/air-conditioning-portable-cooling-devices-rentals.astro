@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+const S = {
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.740',
+  md: 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-122&enactments=false',
+  mc: 'https://apps.montgomerycountymd.gov/ccllims/DownloadFilePage?FileName=2620_1_10500_Bill_24-19_Signed_20200302.pdf',
+  phx: 'https://phoenix.municipal.codes/CC/39-5',
+  tempe: 'https://www.tempe.gov/government/community-development/code-compliance-open-m-i-n-d/landlords-and-renters/violations/owner-tenant-building-requirements/thermal-environment',
+  dal: 'https://codelibrary.amlegal.com/codes/dallas/latest/dallas_tx/0-0-0-145681',
+  dalfaq: 'https://dallascityhall.com/departments/codecompliance/Pages/Single-Family-Rental-Registration-Frequently-Asked-Questions.aspx',
+};
+const updated = '2026-12-17';
+const title = 'Air Conditioning in a Rental: When the Landlord Must Provide or Fix Cooling, and Portable AC Rules';
+const description = "Cooling rules for rentals: Maryland's 2026 air-conditioning law for large apartment buildings, Montgomery County, Phoenix, Tempe and Dallas temperature standards, Oregon's rule for newer buildings, and the Oregon and Washington laws that let tenants use portable cooling devices. Linked to each statute or code.";
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Heat has minimum-temperature rules in many places. Cooling is different: whether a landlord must provide air conditioning, or keep it working, depends mostly on the state, and often on the city or county. Separately, Oregon and Washington now limit when a landlord can stop a tenant from using a portable air conditioner.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>Maryland</strong> requires air conditioning from June 1 to September 30 in covered units in apartment buildings with 10 or more units, keeping habitable spaces at no more than 80°F, phased in from June 1 and October 1, 2026 <Src href={S.md} label="Md. Real Prop. 8-122" />. <strong>Montgomery County, Maryland</strong> has required it since June 1, 2020, except in detached single-family homes and historic sites <Src href={S.mc} label="Bill 24-19" />. <strong>Phoenix</strong> sets 82°F for air conditioning and 86°F for evaporative cooling in rental units where cooling systems are installed <Src href={S.phx} label="Phoenix 39-5(B)(1)(b)" />. <strong>Oregon</strong> (since 2022) and <strong>Washington</strong> (2026 law) bar landlords from prohibiting a tenant's portable cooling device except for listed safety, damage and electrical reasons <Src href={S.or} label="ORS 90.355" /> <Src href={S.wa} label="RCW 59.18.740" />.</div>
+
+  <h2>Where the landlord must provide or maintain cooling</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Place</th><th>Which rentals</th><th>The standard</th><th>Season or dates</th></tr></thead>
+    <tbody>
+      <tr id="md"><td><strong>Maryland (state)</strong></td><td>Residential rental units in apartment buildings with 10 or more units; not units on property listed on the National Register of Historic Places <Src href={S.md} label="8-122(a)" />. Applies from June 1, 2026 to newly constructed units and to units where, at any time on or after January 1, 2025, the landlord equipped or provided air conditioning or a lease required it; from October 1, 2026 to units renovated with replacement or substantial upgrade of electrical or heating systems <Src href={S.md} label="8-122(b)" /></td><td>If cooling isn't under the tenant's control, keep the unit at no more than 80°F at 3 feet above the floor in each habitable space. If it is under the tenant's control, keep the system in good working order and capable of that <Src href={S.md} label="8-122(c)" /></td><td>June 1 to September 30 each year, except as needed for reasonable maintenance and repair <Src href={S.md} label="8-122(c)" /></td></tr>
+      <tr id="mc"><td><strong>Montgomery County, MD</strong></td><td>Rental housing, not including a detached single-family home or a dwelling unit on a site listed on the National Register of Historic Places <Src href={S.mc} label="Bill 24-19, 26-7(f)(1)" /></td><td>Where cooling isn't under the tenant's control, maintain no more than 80°F in each habitable space at 3 feet above floor level. Where it is, provide a system capable of that <Src href={S.mc} label="26-7(f)(2)" /></td><td>June 1 to September 30; effective June 1, 2020 <Src href={S.mc} label="Bill 24-19" /></td></tr>
+      <tr id="phx"><td><strong>Phoenix, AZ</strong></td><td>Every rental housing unit where cooling systems are installed <Src href={S.phx} label="39-5(B)(1)(b)" /></td><td>Cooling capable of cooling all habitable rooms, bathrooms and flushing toilet rooms to no more than 86°F with evaporative cooling, or 82°F with air conditioning, measured 3 feet above the floor in the center of the room; by permanently installed cooling facilities <Src href={S.phx} label="39-5(B)(1)(b)" /></td><td>—</td></tr>
+      <tr id="tempe"><td><strong>Tempe, AZ</strong></td><td>Every rental housing unit <Src href={S.tempe} label="Tempe 21-34(c)" /></td><td>Cooling under the tenant's control, capable of cooling all habitable rooms, bathrooms and flush toilet rooms to no more than 88°F with evaporative cooling, or 82°F with air conditioning, measured 3 feet above floor level in the center of the room; by permanently installed cooling facilities <Src href={S.tempe} label="21-34(c)" /></td><td>—</td></tr>
+      <tr id="dal"><td><strong>Dallas, TX</strong></td><td>Rental property; it is a defense that the structure is not a rental property <Src href={S.dal} label="Dallas 27-11(o)" /></td><td>Provide and maintain refrigerated air equipment capable of keeping each habitable room at least 15 degrees cooler than outside, but in no event higher than 85°F. If it's over 110°F outside, it's a defense that at least one habitable room is 85°F <Src href={S.dal} label="27-11(e)(1)" /> <Src href={S.dalfaq} label="Dallas Code Compliance" /></td><td>—</td></tr>
+      <tr id="or"><td><strong>Oregon</strong></td><td>A dwelling unit in a building whose construction permits were issued on or after April 1, 2024 <Src href={S.or} label="ORS 90.320(1)(n)" /></td><td>Habitability includes adequate cooling facilities that cool at least one room other than a bathroom, conform to law and are kept in good working order. They may be central air conditioning, a heat pump, or a portable air conditioning device provided by the landlord <Src href={S.or} label="90.320(1)(n)" /></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>In Oregon, supplied air conditioning is also part of the general repair duty: ventilating, air conditioning and other facilities and appliances must be kept in good repair "if supplied or required to be supplied by the landlord" <Src href={S.or} label="ORS 90.320(1)(i)" />. Repair duties for supplied appliances are covered on <a href="/landlord-appliance-repair-duties/">appliance repairs</a>, and heating minimums on <a href="/minimum-heat-requirements-rentals/">minimum heat requirements</a>.</p>
+
+  <h2>Cooling equipment can't just be removed</h2>
+  <ul>
+    <li><strong>Phoenix:</strong> ducted cooling systems, refrigerant-based or evaporative, may not be removed except for immediate repair or replacement. If a ducted refrigerant-based system was removed, the unit can't be occupied until one is installed, unless a ducted evaporative system was installed before the ordinance took effect <Src href={S.phx} label="39-5(B)(4),(5)" />. Non-ducted cooling units follow a similar rule <Src href={S.phx} label="39-5(B)(7),(8)" />.</li>
+    <li><strong>Dallas:</strong> if the owner fails to repair refrigerated air equipment within 72 hours after a notice or citation, and the daytime high at Dallas Love Field is 95°F or above for three consecutive days after that, the owner must provide the tenant alternative housing that meets the minimum standards <Src href={S.dal} label="27-11(l)(2)" />.</li>
+    <li><strong>Dallas:</strong> if the landlord provides appliances, including portable air conditioning units, the owner must keep them in operating condition <Src href={S.dal} label="27-11(e)(3)" />.</li>
+  </ul>
+
+  <h2>Portable air conditioners: Oregon and Washington</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Oregon (ORS 90.355)</th><th>Washington (RCW 59.18.740)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>The rule</strong></td><td>A landlord may not prohibit or restrict a tenant from installing or using a portable cooling device of the tenant's choosing, unless an exception applies <Src href={S.or} label="90.355(2)" /></td><td>Except as the section allows, a landlord may not prohibit or restrict a tenant from installing a portable cooling device of the tenant's choosing <Src href={S.wa} label="59.18.740(1)" /></td></tr>
+      <tr><td><strong>What counts</strong></td><td>Air conditioners and evaporative coolers, including window-mounted and floor units, but not devices whose installation or use requires alteration to the dwelling unit <Src href={S.or} label="90.355(1)(c)" /></td><td>An air conditioner or portable heat pump, window-mounted or floor units, but not devices whose installation or use requires excessive alteration <Src href={S.wa} label="59.18.740(12)(a)" /></td></tr>
+      <tr><td><strong>When the landlord may restrict any device</strong></td><td>If it would violate building codes or law, violate the manufacturer's written safety guidelines, damage the premises or make them uninhabitable, or need more amperage than the power service can handle <Src href={S.or} label="90.355(2)(a)" /></td><td>If the dwelling already has a permanently installed and fully operational heat pump, or for the same code, safety-guideline, damage and electrical-capacity reasons <Src href={S.wa} label="59.18.740(3)" /></td></tr>
+      <tr><td><strong>Window units</strong></td><td>May be restricted if the window is a necessary egress, the device would stop a window accessible from outside from locking, or its hardware would damage the window or building; the landlord may also require adequate drainage and installation that prevents falling <Src href={S.or} label="90.355(2)(b)" /></td><td>May be restricted for egress, locking, hardware damage or falling risks, or if the landlord's insurance policy expressly restricts window units and the landlord gives the tenant written evidence of that <Src href={S.wa} label="59.18.740(4)(a)" /></td></tr>
+      <tr><td><strong>Other conditions</strong></td><td>The landlord may require that the device be installed or removed by the landlord, be subject to inspection or servicing, or be removed from October 1 through April 30 <Src href={S.or} label="90.355(2)(c)" /></td><td>The tenant must give at least two days' notice before installing a window-mounted device; the landlord may require inspection or servicing after installation <Src href={S.wa} label="59.18.740(5),(6)" />. "Window-mounted" doesn't include saddle-mounted, u-shaped or floor units vented through a window <Src href={S.wa} label="59.18.740(12)(c)" /></td></tr>
+      <tr><td><strong>Fees</strong></td><td>—</td><td>No fee for the use, inspection or installation of a portable cooling device; the landlord may still charge for renting out its own device, or for damage the tenant's device causes <Src href={S.wa} label="59.18.740(2)" /></td></tr>
+      <tr><td><strong>Notice</strong></td><td>Allowed restrictions can't be enforced unless they are in writing and delivered to the tenant, and the writing must say whether the landlord will run a community cooling space of no more than 80°F during extreme heat events <Src href={S.or} label="90.355(3)" /></td><td>If the landlord restricts or prohibits window-mounted devices, the lease must tell tenants their rights, responsibilities and the restrictions <Src href={S.wa} label="59.18.740(8)" /></td></tr>
+      <tr><td><strong>Liability</strong></td><td>The landlord is immune from claims for damages, injury or death caused by a device the tenant installed <Src href={S.or} label="90.355(4)" /></td><td>Same immunity <Src href={S.wa} label="59.18.740(7)" /></td></tr>
+    </tbody>
+  </table></div>
+  <p>Oregon adds a heat-event protection: if a landlord serves a termination notice over a violation of an allowed portable-cooling restriction, the notice period doesn't run on days the state housing agency designates as extreme heat events, and the notice must say so <Src href={S.or} label="ORS 90.355(6)" />. Where a building's electrical capacity forces limits, Oregon requires the landlord to prioritize tenants who need a device to accommodate a disability <Src href={S.or} label="90.355(5)" />.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>Check the state and the city or county: cooling duties here come from local codes as often as from state law.</li>
+    <li>Note the dates: Maryland's state rule phased in during 2026, and only covers certain units in buildings with 10 or more units.</li>
+    <li>In Oregon and Washington, put any allowed portable-cooling restrictions in writing, and in Washington, in the lease if window units are restricted.</li>
+    <li>Keep records of AC service and repair dates during cooling season; Dallas ties alternative housing to a 72-hour repair window after notice.</li>
+    <li>Don't answer a cooling complaint with a rent increase or termination; see <a href="/retaliation-rent-increase-after-tenant-complaint/">retaliation rules</a>.</li>
+  </ol>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/landlord-appliance-repair-duties/">Appliance repairs, including supplied AC</a></li>
+    <li><a href="/minimum-heat-requirements-rentals/">Minimum heat requirements</a></li>
+    <li><a href="/rent-withholding-rent-escrow-by-state/">Withholding rent for repairs</a></li>
+    <li><a href="/tenant-repair-and-deduct-rules-by-state/">Repair and deduct</a></li>
+    <li><a href="/house-rules-for-tenants-when-enforceable/">House rules for tenants</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

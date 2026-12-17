@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.595.html',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  ca: 'https://law.justia.com/codes/california/code-civ/division-3/part-2/title-4-5/chapter-1/section-1671/',
+  tx: 'https://tcss.legis.texas.gov/resources/PR/htm/PR.91.htm',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1251/',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.230',
+  sea: 'https://www.seattle.gov/mayor/vision-and-values/rental-fees',
+  seacharge: 'https://www.seattle.gov/rentinginseattle/housing-providers/finding-a-tenant/what-can-i-charge',
+};
+const updated = '2026-12-17';
+const title = 'Lease Break Fees: When an Early Termination Fee Holds Up, by State';
+const description = "Flat lease-break and early termination fees checked against the statutes: Florida's signed addendum capped at two months' rent, Oregon's fee of up to 1.5 months' rent, California's rule on liquidated damages in home leases, Texas's ban on waiving mitigation, Virginia's actual-damages rule, and Seattle's 2027 fee list. Linked to each source.";
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
+---
+<Base title={title} description={description} updated={updated} schema={schema}>
+  <h1>{title}</h1>
+  <p class="lede">Many leases say a tenant who leaves early can pay a flat "lease break fee" or "early termination fee" instead of the rent left on the lease. Whether that clause works depends on the state. Some states set up the fee in the statute itself, with a cap and conditions. Others treat a fixed sum for breaking a lease as liquidated damages and limit when it can be enforced.</p>
+
+  <div class="note"><strong>The short version.</strong> <strong>Florida</strong> allows liquidated damages or an early termination fee of no more than two months' rent, but only if the tenant accepted it by signing a separate addendum with the statutory wording <Src href={S.fl} label="Fla. Stat. 83.595(4)" />. <strong>Oregon</strong> allows a fee of up to one and one-half times the monthly rent for leaving a fixed-term tenancy early without cause, and if the landlord charges it, the landlord gives up rent after it knew of the move-out and re-renting costs <Src href={S.or} label="ORS 90.302(2)(e)" />. <strong>California</strong> makes a clause that sets damages in advance in a home lease void, except where fixing the actual damage would be impracticable or extremely difficult <Src href={S.ca} label="Civ. 1671(c)(2),(d)" />.</div>
+
+  <h2>State by state</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>State</th><th>What the statute says about a flat fee</th><th>Cap</th><th>Conditions and trade-offs</th></tr></thead>
+    <tbody>
+      <tr id="fl"><td><strong>Florida</strong></td><td>The landlord may charge liquidated damages or an early termination fee if the landlord and tenant agreed to it <Src href={S.fl} label="83.595(4)" /></td><td>No more than 2 months' rent; for an early termination fee, the tenant can be required to give no more than 60 days' notice <Src href={S.fl} label="83.595(4)" /></td><td>Acceptance must be shown at the time the lease was made, by signing a separate addendum in substantially the statutory form, with a choice to agree or not agree. The landlord may also collect rent through the end of the month it retakes possession, plus damage charges <Src href={S.fl} label="83.595(4),(4)(a)" /></td></tr>
+      <tr id="or"><td><strong>Oregon</strong></td><td>A landlord may charge a fee for "abandonment or relinquishment of a dwelling unit during a fixed term tenancy without cause," and the fee must be described in a written rental agreement <Src href={S.or} label="90.302(1),(2)(e)" />. Otherwise a lease may not provide for liquidated damages, and a landlord may not charge any form of liquidated damages, however designated <Src href={S.or} label="90.245(1)(d); 90.302(5)" /></td><td>One and one-half times the monthly rent <Src href={S.or} label="90.302(2)(e)" /></td><td>If the fee is assessed, the landlord may not recover unpaid rent for the fixed term beyond when it knew or should have known of the move-out, or re-renting costs. Not allowed if the tenant left under the victim-release section (ORS 90.453(2)) or the military-service termination sections (90.472, 90.475) <Src href={S.or} label="90.302(2)(e)" /></td></tr>
+      <tr id="ca"><td><strong>California</strong></td><td>In a lease of real property used as a dwelling, a provision liquidating damages for breach is void, except that the parties may agree on an amount presumed to be the damage "when, from the nature of the case, it would be impracticable or extremely difficult to fix the actual damage" <Src href={S.ca} label="Civ. 1671(c)(2),(d)" /></td><td>—</td><td>The exception depends on the nature of the case <Src href={S.ca} label="1671(d)" /></td></tr>
+      <tr id="tx"><td><strong>Texas</strong></td><td>A landlord has a duty to mitigate damages if a tenant abandons the premises in violation of the lease, and a lease provision that waives a right or exempts the landlord from that duty is void <Src href={S.tx} label="Prop. 91.006" /></td><td>—</td><td>—</td></tr>
+      <tr id="va"><td><strong>Virginia</strong></td><td>After termination, the landlord may claim actual damages for breach, which may include rent until the end of the term or until a new tenancy starts, whichever is first, without diminishing the landlord's duty to mitigate. The landlord "shall not seek a judgment for accelerated rent through the end of the term" <Src href={S.va} label="Va. 55.1-1251" /></td><td>—</td><td>—</td></tr>
+      <tr id="wa"><td><strong>Washington</strong></td><td>A lease provision that waives any section of the Residential Landlord-Tenant Act is against public policy and unenforceable <Src href={S.wa} label="RCW 59.18.230(1)(a)" />. For abandonment, the tenant of a longer-than-monthly term owes the lesser of the rent for the rest of the term or the rent while the unit is reasonably being re-rented plus re-renting costs, and the landlord must make a reasonable effort to mitigate <Src href="https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.310" label="RCW 59.18.310(1)(b)" /></td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>The duty to re-rent, and how much a tenant owes when there is no fee clause, are covered on <a href="/tenant-breaks-lease-landlord-duty-to-mitigate/">tenant broke the lease</a>. Flat per-item charges for damage are a separate question: <a href="/preset-damage-charges-in-a-lease/">preset damage charges</a>.</p>
+
+  <h2>Seattle's fee regulation (from July 1, 2027)</h2>
+  <p>Seattle's rental fee regulation, SMC 7.24.045, applies to rental agreements beginning or renewing after July 1, 2027 <Src href={S.seacharge} label="Renting in Seattle" />. The Mayor's office says "ALL fees that are not on the below list are prohibited" and lists allowed fees such as move-in fees and deposits, utility surcharges, late fees, parking, damage from tenants, air conditioner rentals, dishonored checks, key replacement, lock-out fees, private use of common areas, insurance and optional fees <Src href={S.sea} label="Seattle Mayor's office" />. Neither that list nor the city's list of allowable charges names a lease-break or early termination fee <Src href={S.sea} label="Mayor's office" /> <Src href={S.seacharge} label="Renting in Seattle" />. A landlord may keep charging fees the law prohibits until the end of an existing lease term or July 1, 2027, whichever is later <Src href={S.sea} label="Mayor's office" />.</p>
+
+  <h2>Protected early terminations are different</h2>
+  <p>If a tenant ends the lease under a statute for domestic violence or military orders, the rules on fees and rent owed come from those statutes, not from a lease-break clause: see <a href="/domestic-violence-early-lease-termination-by-state/">early termination for domestic violence</a> and <a href="/renting-to-military-tenants-scra-lease-termination/">military tenants and the SCRA</a>. Oregon bars its early-move-out fee when the tenant left under those protections <Src href={S.or} label="ORS 90.302(2)(e)" />.</p>
+
+  <h2>Landlord checklist</h2>
+  <ol>
+    <li>In Florida, use the separate addendum with the statutory wording, signed when the lease is made; the statute makes acceptance at that time a condition <Src href={S.fl} label="83.595(4)" />.</li>
+    <li>In Oregon, decide whether to charge the fee or pursue rent and re-renting costs, because charging the fee rules those out <Src href={S.or} label="90.302(2)(e)" />.</li>
+    <li>Keep records of re-renting efforts; mitigation duties still apply in states like Texas, Virginia and Washington.</li>
+    <li>Account for the deposit on time: <a href="/security-deposit-return-deadlines-by-state/">deposit return deadlines</a>.</li>
+    <li>In Seattle, review fee clauses in leases that begin or renew after July 1, 2027.</li>
+  </ol>
+
+  <p>Need a state-specific lease or landlord forms? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> sells state-specific lease agreements and landlord forms. Check its own site for current pricing.</p>
+  <p>Another option: <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> is an online library of legal forms that includes lease agreements and state-specific landlord notice forms. Check its own site for current pricing and availability.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/tenant-breaks-lease-landlord-duty-to-mitigate/">Tenant broke the lease: duty to re-rent</a></li>
+    <li><a href="/preset-damage-charges-in-a-lease/">Preset damage charges in a lease</a></li>
+    <li><a href="/domestic-violence-early-lease-termination-by-state/">Early termination for domestic violence</a></li>
+    <li><a href="/renting-to-military-tenants-scra-lease-termination/">Military tenants and the SCRA</a></li>
+    <li><a href="/tenant-abandoned-rental-unit-by-state/">Tenant disappeared: is the unit abandoned?</a></li>
+    <li><a href="/mandatory-monthly-fees-rent-advertising-rules/">Mandatory monthly fees on top of rent</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
