@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.49.html',
+  ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.270',
+  de: 'https://delcode.delaware.gov/title25/c055/index.html#5514',
+  nc: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-50.html',
+};
+---
+<Base
+  title="Security deposit bank account, escrow and disclosure rules by state"
+  description="Where landlords must hold security deposits (separate in-state bank or trust accounts, no commingling) and when you must disclose the bank name and address in FL, MA, WA, DE and NC."
+  path="/security-deposit-bank-account-escrow-rules-by-state/"
+  date="2026-12-18"
+>
+  <h1>Security deposit bank account, escrow and disclosure rules by state</h1>
+  <p class="lead">Putting a tenant's security deposit into your personal or operating checking account violates state law in many states—and in Massachusetts, missing the 30-day bank receipt entitles the tenant to immediate return of the deposit. Reviewed from five state statutes.</p>
+
+  <div class="answer">
+    <strong>Short answer.</strong> All five states reviewed below require holding residential security deposits in a <strong>separate in-state bank, escrow, or trust account</strong> (or posting a statutory surety bond in Florida and North Carolina) and disclosing the depository to the tenant. <strong>Florida</strong> requires written notice within 30 days for landlords with five or more units <Src href={S.fl} label="Fla. Stat. 83.49(2)" />. <strong>Massachusetts</strong> requires an in-state interest-bearing account beyond creditors' reach and a receipt with the account number within 30 days, or the tenant is entitled to immediate return <Src href={S.ma} label="M.G.L. c.186 s.15B(3)(a)" />. <strong>Washington</strong>, <strong>Delaware</strong>, and <strong>North Carolina</strong> also require in-state trust or escrow accounts and bank disclosure <Src href={S.wa} label="RCW 59.18.270" /> <Src href={S.de} label="25 Del. C. 5514(b)" /> <Src href={S.nc} label="N.C.G.S. 42-50" />.
+  </div>
+
+  <h2>State-by-state comparison</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>State</th>
+        <th>Account requirement</th>
+        <th>Bond alternative?</th>
+        <th>Bank disclosure deadline and details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Florida</strong></td>
+        <td>Separate non-interest-bearing or interest-bearing account in a Florida financial institution; no commingling <Src href={S.fl} label="83.49(1)(a)-(b)" /></td>
+        <td>Yes — surety bond with circuit court clerk (or Secretary of State for 5+ counties) plus 5% simple interest <Src href={S.fl} label="83.49(1)(c)" /></td>
+        <td>In lease or within 30 days (5+ units only): depository name and address, or bond notice; 30 days for any change <Src href={S.fl} label="83.49(2)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Massachusetts</strong></td>
+        <td>Separate, interest-bearing account in a Massachusetts bank, beyond creditors' claims <Src href={S.ma} label="15B(3)(a)" /></td>
+        <td>No</td>
+        <td>Written receipt within 30 days with bank name, location, deposit amount, and account number; failure entitles tenant to immediate return <Src href={S.ma} label="15B(3)(a)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Washington</strong></td>
+        <td>Trust account in a financial institution or licensed escrow agent located in Washington <Src href={S.wa} label="59.18.270" /></td>
+        <td>No</td>
+        <td>Written receipt and written notice of depository name, address, and location, plus any subsequent change <Src href={S.wa} label="59.18.270" /></td>
+      </tr>
+      <tr>
+        <td><strong>Delaware</strong></td>
+        <td>Escrow bank account in a federally-insured bank with a Delaware office; designated as security deposits account; not used for business <Src href={S.de} label="5514(b)" /></td>
+        <td>No</td>
+        <td>Landlord must disclose the location of the security deposit account <Src href={S.de} label="5514(b)" /></td>
+      </tr>
+      <tr>
+        <td><strong>North Carolina</strong></td>
+        <td>Trust account with a licensed, federally-insured depository or trust institution authorized in NC <Src href={S.nc} label="42-50" /></td>
+        <td>Yes — bond from NC-licensed insurer (also required if holding deposit out of state) <Src href={S.nc} label="42-50" /></td>
+        <td>Within 30 days after lease term begins: name and address of bank/institution or bonding insurer <Src href={S.nc} label="42-50" /></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Florida: separate Florida bank account, plus 30-day notice for 5+ units</h2>
+  <p>Under Fla. Stat. 83.49(1), a landlord holding a security deposit or advance rent must either hold the total in a separate non-interest-bearing account in a Florida financial institution, hold it in a separate interest-bearing Florida account (paying the tenant at least 75% of the annualized average interest rate or 5% simple interest), or post a surety bond with the county circuit court clerk (or Secretary of State if renting in five or more counties) and pay 5% simple interest <Src href={S.fl} label="83.49(1)" />. Commingling or using the funds before they are due is prohibited <Src href={S.fl} label="83.49(1)(a)-(b)" />. Landlords renting five or more individual dwelling units must give written notice in the lease or within 30 days naming the depository and its address (or stating a bond was posted), and notify the tenant within 30 days if the location or manner changes <Src href={S.fl} label="83.49(2)" />.</p>
+
+  <h2>Massachusetts: strict 30-day receipt with account number</h2>
+  <p>Massachusetts G.L. c. 186, s. 15B(3)(a) requires every residential security deposit to be held in a separate, interest-bearing account in a bank located within Massachusetts, structured to keep the deposit beyond the claim of the landlord's creditors—including a foreclosing mortgagee or bankruptcy trustee—and transferable to a subsequent owner <Src href={S.ma} label="15B(3)(a)" />. Within 30 days of receiving the deposit, the landlord must give the tenant a receipt listing the bank's name and location, the amount, and the account number <Src href={S.ma} label="15B(3)(a)" />. Failure to comply entitles the tenant to immediate return of the deposit <Src href={S.ma} label="15B(3)(a)" />.</p>
+
+  <h2>Washington: in-state trust account, landlord keeps interest unless agreed</h2>
+  <p>RCW 59.18.270 requires landlords to promptly deposit security deposits in a trust account maintained for tenant deposits at a financial institution or licensed escrow agent located in Washington <Src href={S.wa} label="59.18.270" />. The landlord must give the tenant a written receipt and written notice of the depository's name, address, and location, and notify the tenant of any change <Src href={S.wa} label="59.18.270" />. Unless agreed otherwise in writing, the landlord is entitled to any interest earned on the trust account <Src href={S.wa} label="59.18.270" />.</p>
+
+  <h2>Delaware and North Carolina</h2>
+  <ul>
+    <li><strong>Delaware.</strong> Under 25 Del. C. 5514(b), each security deposit must be placed in an escrow account designated as a security deposits account at a federally-insured banking institution with a deposit-accepting office in Delaware, and may not be used in the landlord's business operations <Src href={S.de} label="5514(b)" />. The landlord must disclose the account's location, and the tenant's claim has priority over the landlord's creditors and any bankruptcy trustee even if the funds were commingled <Src href={S.de} label="5514(b)" />.</li>
+    <li><strong>North Carolina.</strong> Under N.C.G.S. 42-50, deposits must be held in a trust account at a licensed, federally-insured depository or trust institution authorized to do business in North Carolina, or backed by a bond from an NC-licensed insurance company <Src href={S.nc} label="42-50" />. A landlord may hold deposits in an out-of-state trust account only by providing an adequate bond in the amount of the deposits <Src href={S.nc} label="42-50" />. Within 30 days after the lease term starts, the landlord must notify the tenant of the bank's name and address (or the bonding insurer's name) <Src href={S.nc} label="42-50" />.</li>
+  </ul>
+
+  <h2>Checklist when collecting a security deposit</h2>
+  <ol>
+    <li>Open a dedicated in-state trust or escrow account before taking move-in funds; never mix deposits into an operating or personal checking account.</li>
+    <li>Put the bank's name, address (and in Massachusetts, the account number) directly into the lease or a 30-day written receipt <Src href={S.ma} label="15B(3)(a)" /> <Src href={S.fl} label="83.49(2)" />.</li>
+    <li>Check your state's <a href="/security-deposit-limits-by-state/">deposit cap</a> and <a href="/security-deposit-interest-by-state/">interest rules</a> before setting the deposit amount.</li>
+    <li>If you sell the property, follow the <a href="/selling-a-rental-with-tenants-deposit-transfer-notice/">deposit transfer and notice rules</a>.</li>
+  </ol>
+
+  <p>Need state-specific deposit receipts and lease disclosures? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> and <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> publish state-specific landlord forms. Check each site for current pricing.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/security-deposit-limits-by-state/">Maximum security deposit limits by state</a></li>
+    <li><a href="/security-deposit-interest-by-state/">Security deposit interest requirements by state</a></li>
+    <li><a href="/security-deposit-return-deadlines-by-state/">Security deposit return deadlines by state</a></li>
+    <li><a href="/selling-a-rental-with-tenants-deposit-transfer-notice/">Selling a rental with tenants: deposit transfer and notice</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.56.html',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1250/',
+  az: 'https://www.azleg.gov/ars/33/01371.htm',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  de: 'https://delcode.delaware.gov/title25/c055/index.html#5502',
+};
+---
+<Base
+  title="Accepting partial rent after an eviction notice: waiver rules by state"
+  description="Does taking a partial rent payment cancel your pay-or-quit notice? Exact statutory rules in Florida, Virginia, Arizona, Oregon and Delaware."
+  path="/partial-rent-payment-waiver-eviction-by-state/"
+  date="2026-12-18"
+>
+  <h1>Accepting partial rent after an eviction notice: waiver rules by state</h1>
+  <p class="lead">A tenant sends half the rent after you serve a pay-or-quit notice. In several states, cashing that payment without following a specific statutory step waives your right to evict on that notice. Reviewed from five state landlord-tenant codes.</p>
+
+  <div class="answer">
+    <strong>Short answer.</strong> Taking partial rent without the required paperwork can reset an eviction. <strong>Arizona</strong> and <strong>Oregon</strong> treat accepting partial rent as a waiver unless the tenant signs a written agreement covering the balance <Src href={S.az} label="A.R.S. 33-1371(A)" /> <Src href={S.or} label="ORS 90.417(4)" />. <strong>Virginia</strong> lets you accept partial payment only if you gave written notice with the statute's exact "with reservation" wording <Src href={S.va} label="Va. Code 55.1-1250(A)" />. <strong>Florida</strong> lets you accept partial rent after posting a 3-day notice if you either give a balance receipt, deposit the partial payment into the court registry, or post a new 3-day notice <Src href={S.fl} label="Fla. Stat. 83.56(5)(a)" />.
+  </div>
+
+  <h2>State-by-state comparison</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>State</th>
+        <th>Does partial rent waive termination?</th>
+        <th>How to preserve eviction rights</th>
+        <th>Government rent subsidy exception</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Florida</strong></td>
+        <td>No, if one of three statutory steps is followed <Src href={S.fl} label="83.56(5)(a)" /></td>
+        <td>(1) Give receipt with agreed balance/date before filing, (2) put partial rent in court registry on filing, or (3) post a new 3-day notice <Src href={S.fl} label="83.56(5)(a)" /></td>
+        <td>Waiver rule does not apply to government rent subsidies unless no action is filed within 45 days <Src href={S.fl} label="83.56(5)(c)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Virginia</strong></td>
+        <td>Allowed only with written reservation notice <Src href={S.va} label="55.1-1250(A)" /></td>
+        <td>Give written notice (may be in the termination notice) with statutory reservation wording, and give a copy to the court with the summons <Src href={S.va} label="55.1-1250(A)" /></td>
+        <td>No written notice required to a public housing agency paying part of the rent <Src href={S.va} label="55.1-1250(A)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Arizona</strong></td>
+        <td>Yes, unless there is a contemporaneous written agreement <Src href={S.az} label="33-1371(A),(C)" /></td>
+        <td>Tenant must agree in a contemporaneous writing to the terms and the date the balance is due <Src href={S.az} label="33-1371(A)" /></td>
+        <td>Housing assistance payments do not count as partial payment or waiver <Src href={S.az} label="33-1371(B)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Oregon</strong></td>
+        <td>Yes, unless one of two statutory exceptions applies <Src href={S.or} label="90.417(4)" /></td>
+        <td>After notice: written non-waiver agreement with the tenant. Refunding within 10 days is not acceptance <Src href={S.or} label="90.417(4)(b)" /> <Src href={S.or} label="90.412(3)(a)" /></td>
+        <td>Housing assistance funds are excluded from "rent" under the waiver rules <Src href={S.or} label="90.412(1)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Delaware</strong></td>
+        <td>Full payment bars or stops the action; landlord may not refuse rental payments <Src href={S.de} label="5502(c)-(d)" /></td>
+        <td>After judgment, landlord may require payment by certified check or money order <Src href={S.de} label="5502(d)(2)" /></td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Florida: three statutory paths after a 3-day notice</h2>
+  <p>Under Fla. Stat. 83.56(5)(a), a landlord does not waive the right to terminate for nonpayment by accepting partial rent, provided that after posting the nonpayment notice the landlord does one of three things <Src href={S.fl} label="83.56(5)(a)" />:</p>
+  <ol>
+    <li>Gives the tenant a receipt stating the date and amount received and the agreed-upon date and balance of rent due before filing for possession;</li>
+    <li>Places the partial rent accepted into the registry of the court when filing the eviction action; or</li>
+    <li>Posts a new 3-day notice reflecting the remaining balance due <Src href={S.fl} label="83.56(5)(a)" />.</li>
+  </ol>
+
+  <h2>Virginia: exact "with reservation" notice required</h2>
+  <p>Virginia Code 55.1-1250(A) prohibits a landlord from accepting <em>full</em> payment of all rent, damages, attorney fees, and court costs and still proceeding with an eviction for nonpayment <Src href={S.va} label="55.1-1250(A)" />. A landlord may accept <em>partial</em> payment and still obtain an order of possession only if the landlord gave written notice—which may be included directly in the termination notice—containing the statute's required wording stating that partial payment before or after judgment will not prevent eviction, while full payment of all amounts owed at least 48 hours before the scheduled eviction will cancel it <Src href={S.va} label="55.1-1250(A)" />. The landlord must also provide a copy of that notice to the court for service with the unlawful detainer summons <Src href={S.va} label="55.1-1250(A)" />. Landlords who own four or fewer rental units (or up to a 10% interest in four or fewer units) may limit a tenant's right of redemption to once per lease period if they give written notice <Src href={S.va} label="55.1-1250(A)" />.</p>
+
+  <h2>Arizona: written agreement with a due date for the balance</h2>
+  <p>Arizona landlords are not required to accept partial rent <Src href={S.az} label="33-1371(A)" />. If a landlord accepts a partial payment of rent or other charges, the landlord retains the right to proceed only if the tenant agrees in a <strong>contemporaneous writing</strong> to the terms of the partial payment and the date the balance is due <Src href={S.az} label="33-1371(A)" />. If the landlord already served a 5-day nonpayment notice under A.R.S. 33-1368(B) before that agreement, no second 5-day notice is required if the tenant breaches the partial-payment agreement <Src href={S.az} label="33-1371(A)" />. Without that written agreement, accepting any portion of rent with knowledge of default waives the right to terminate for that breach <Src href={S.az} label="33-1371(C)" />.</p>
+
+  <h2>Oregon: written non-waiver agreement or 10-day refund</h2>
+  <p>Under ORS 90.417(1), an Oregon landlord may refuse a tender that is less than full rent or untimely <Src href={S.or} label="90.417(1)" />. Accepting partial rent waives the right to terminate under ORS 90.394 unless either: (a) the landlord accepted partial rent <em>before</em> giving the nonpayment notice based on the tenant's agreement to pay the balance by a time certain and the tenant failed to pay, or (b) the landlord accepted partial rent <em>after</em> giving the notice and entered into a written agreement with the tenant stating that acceptance is not a waiver <Src href={S.or} label="90.417(4)" />. Under ORS 90.412(3), a landlord has not "accepted" rent if the landlord refunds it within 10 days of receipt or the check is dishonored <Src href={S.or} label="90.412(3)" />.</p>
+
+  <h2>Delaware: payment cannot be refused</h2>
+  <p>Delaware takes a different approach on tender of full rent: under 25 Del. C. 5502(c)-(d), a landlord may not refuse rental payments made by or on behalf of a tenant <Src href={S.de} label="5502(c)-(d)" />. If the tenant pays all rent due before the landlord files, the landlord may not file for summary possession; if the tenant pays all rent due after filing, the landlord may not maintain the nonpayment action <Src href={S.de} label="5502(c)-(d)" />. Before judgment, the landlord may restrict payment methods to those in the lease; after judgment, the landlord may require a certified check or money order <Src href={S.de} label="5502(d)" />.</p>
+
+  <h2>Checklist before accepting a partial payment</h2>
+  <ol>
+    <li>Turn off auto-accept for partial payments in your <a href="/rent-collection-app-fees/">rent collection portal</a> once a pay-or-quit notice is served.</li>
+    <li>In Arizona or Oregon, do not deposit a partial payment after notice unless you have the signed written balance/non-waiver agreement first—or, in Oregon, refund it within 10 days <Src href={S.az} label="33-1371(A)" /> <Src href={S.or} label="90.412(3)" />.</li>
+    <li>In Virginia, verify that your termination notice includes the exact statutory reservation paragraph from Va. Code 55.1-1250(A) <Src href={S.va} label="55.1-1250(A)" />.</li>
+    <li>In Florida, choose one of the three Fla. Stat. 83.56(5)(a) steps—issuing a new 3-day notice for the remaining balance is often the cleanest paper trail <Src href={S.fl} label="83.56(5)(a)" />.</li>
+  </ol>
+
+  <p>Need state-specific nonpayment notices or payment-plan forms? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> and <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> offer state-specific landlord notices and agreements. Check each site for current pricing.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/nonpayment-of-rent-notice-periods-by-state/">Nonpayment of rent notice periods by state</a></li>
+    <li><a href="/eviction-for-unpaid-late-fees-by-state/">Can a landlord evict for unpaid late fees?</a></li>
+    <li><a href="/rent-payment-methods-cash-receipts-by-state/">Rent payment methods and required receipts by state</a></li>
+    <li><a href="/lease-violation-cure-notices-by-state/">Notice to cure a lease violation by state</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

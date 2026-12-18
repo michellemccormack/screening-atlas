@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.150',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1229/',
+  az_access: 'https://www.azleg.gov/ars/33/01343.htm',
+  az_remedy: 'https://www.azleg.gov/ars/33/01376.htm',
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.53.html',
+  de: 'https://delcode.delaware.gov/title25/c055/index.html#5510',
+};
+---
+<Base
+  title="When a tenant refuses landlord entry after notice: rules by state"
+  description="What state statutes say when a tenant says no after proper entry notice: Oregon's bar on entering over a denial, Florida's unreasonable-refusal rule, Washington's $100 penalty, and court remedies in AZ, VA and DE."
+  path="/tenant-refuses-landlord-entry-by-state/"
+  date="2026-12-18"
+>
+  <h1>When a tenant refuses landlord entry after notice: rules by state</h1>
+  <p class="lead">You gave proper written notice for a repair, inspection, or showing, and the tenant replies "do not come in." Whether you may still use your key or must go to court depends on the state statute. Reviewed from six state landlord-tenant codes.</p>
+
+  <div class="answer">
+    <strong>Short answer.</strong> Most states bar a tenant from unreasonably withholding consent to lawful entry, but they split on what happens next. In <strong>Oregon</strong>, a landlord may not enter if the tenant denies consent after receiving 24-hour notice, and must seek a court injunction or terminate the lease <Src href={S.or} label="ORS 90.322" />. In <strong>Florida</strong>, the statute expressly allows entry when the tenant unreasonably withholds consent <Src href={S.fl} label="Fla. Stat. 83.53(2)(c)" />. <strong>Arizona</strong> and <strong>Delaware</strong> point landlords to injunctive relief, termination, or damages rather than forced entry, while <strong>Washington</strong> adds a statutory $100-per-violation penalty after written notice <Src href={S.az_remedy} label="A.R.S. 33-1376" /> <Src href={S.de} label="25 Del. C. 5510" /> <Src href={S.wa} label="RCW 59.18.150(8)" />.
+  </div>
+
+  <h2>State-by-state comparison</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>State</th>
+        <th>May landlord enter over an explicit refusal?</th>
+        <th>Statutory landlord remedy</th>
+        <th>Financial recovery</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Oregon</strong></td>
+        <td>No — barred if tenant denies consent after 24-hour notice <Src href={S.or} label="90.322(1)(f)" /></td>
+        <td>Injunctive relief to compel access or termination under ORS 90.392 <Src href={S.or} label="90.322(7)" /></td>
+        <td>Actual damages <Src href={S.or} label="90.322(7)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Florida</strong></td>
+        <td>Statute permits entry when tenant unreasonably withholds consent <Src href={S.fl} label="83.53(2)(c)" /></td>
+        <td>Entry for listed purposes (repairs, inspection, showings) <Src href={S.fl} label="83.53(1)-(2)" /></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><strong>Washington</strong></td>
+        <td>Tenant may not unreasonably withhold consent <Src href={S.wa} label="59.18.150(1)" /></td>
+        <td>Serve written notice listing date and time of violation <Src href={S.wa} label="59.18.150(8)" /></td>
+        <td>Up to $100 per continuing violation after notice, plus costs and reasonable attorney fees <Src href={S.wa} label="59.18.150(8)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Arizona</strong></td>
+        <td>Tenant may not unreasonably withhold consent <Src href={S.az_access} label="33-1343(A)" /></td>
+        <td>Injunctive relief to compel access or terminate rental agreement <Src href={S.az_remedy} label="33-1376(A)" /></td>
+        <td>Actual damages <Src href={S.az_remedy} label="33-1376(A)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Virginia</strong></td>
+        <td>Tenant may not unreasonably withhold consent <Src href={S.va} label="55.1-1229(A)(1)" /></td>
+        <td>If lease provides, claim for refusing sale/lease showings without reasonable justification <Src href={S.va} label="55.1-1229(A)(3)" /></td>
+        <td>Damages, costs, and reasonable attorney fees for unjustified showing refusal <Src href={S.va} label="55.1-1229(A)(3)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Delaware</strong></td>
+        <td>No — entering without consent shifts theft/casualty liability to landlord <Src href={S.de} label="5510(b)" /></td>
+        <td>Court injunction against tenant who unreasonably withholds access <Src href={S.de} label="5510(a)" /></td>
+        <td>Harm proximately caused by unreasonable refusal <Src href={S.de} label="5510(a)" /></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Oregon: explicit denial stops entry</h2>
+  <p>Under ORS 90.322(1)(f), even after giving at least 24 hours' actual notice, a landlord or agent <strong>may not enter</strong> if the tenant denies consent <Src href={S.or} label="90.322(1)(f)" />. The tenant asserts the denial by giving actual notice to the landlord or agent, or by securely attaching a written denial to the main entrance of the unit before or at the time of the attempted entry <Src href={S.or} label="90.322(1)(f)" />. When a tenant refuses lawful access, the landlord's statutory remedies are injunctive relief to compel access, or terminating the rental agreement under ORS 90.392 and recovering possession, plus actual damages <Src href={S.or} label="90.322(7)" />.</p>
+
+  <h2>Florida: entry permitted on unreasonable refusal</h2>
+  <p>Florida's access statute states that a tenant shall not unreasonably withhold consent for inspections, necessary or agreed repairs, agreed services, or showings <Src href={S.fl} label="83.53(1)" />. Subsection (2) explicitly authorizes the landlord to enter when necessary for those purposes in four situations: with tenant consent, in an emergency, <strong>when the tenant unreasonably withholds consent</strong>, or when the tenant is absent for half a rental period without notifying the landlord while rent is unpaid <Src href={S.fl} label="83.53(2)" />.</p>
+
+  <h2>Washington: written warning first, then $100 per violation</h2>
+  <p>Washington bars a tenant from unreasonably withholding consent for inspections, repairs, services, or showings <Src href={S.wa} label="59.18.150(1)" />. Under RCW 59.18.150(8), if a tenant continues to violate the access statute after being served with one good-faith written notice listing the date and time of the violation, the tenant is liable for up to $100 for each violation after receiving the notice, and the prevailing party may recover suit or arbitration costs and reasonable attorney fees <Src href={S.wa} label="59.18.150(8)" />.</p>
+
+  <h2>Arizona, Virginia and Delaware</h2>
+  <ul>
+    <li><strong>Arizona.</strong> If a tenant refuses lawful access under A.R.S. 33-1343, A.R.S. 33-1376(A) lets the landlord seek injunctive relief to compel access or terminate the rental agreement, and recover actual damages in either case <Src href={S.az_remedy} label="33-1376(A)" />.</li>
+    <li><strong>Virginia.</strong> Under Va. Code 55.1-1229(A)(3), if the lease so provides and a tenant declines a showing for sale or lease without reasonable justification, the landlord may recover damages, costs, and reasonable attorney fees <Src href={S.va} label="55.1-1229(A)(3)" />. During a governor-declared communicable-disease state of emergency, a tenant's reasonable health concern counts as reasonable justification if the tenant gives written notice and provides a video tour or other acceptable substitute <Src href={S.va} label="55.1-1229(A)(3)" />.</li>
+    <li><strong>Delaware.</strong> A tenant who unreasonably refuses access is liable for any harm proximately caused, and a court may issue an injunction <Src href={S.de} label="5510(a)" />. At the same time, 25 Del. C. 5510(b) makes the landlord liable for any theft, casualty, or other harm resulting from entering when the tenant is absent without specific consent or present without actual consent <Src href={S.de} label="5510(b)" />.</li>
+  </ul>
+
+  <h2>Checklist before acting on a refusal</h2>
+  <ol>
+    <li>Confirm your notice met the state's exact timing and purpose rules (<a href="/landlord-entry-for-repairs-inspections-emergencies/">entry notice periods</a>; <a href="/landlord-entry-to-show-rental-notice-by-state/">showing notice rules</a>).</li>
+    <li>In Oregon or Delaware, do not force entry over a tenant's denial; document the refusal and use the statutory notice, injunction, or termination path <Src href={S.or} label="90.322(1)(f),(7)" /> <Src href={S.de} label="5510(a)-(b)" />.</li>
+    <li>In Washington, send a written notice listing the exact date and time of the refusal to start the RCW 59.18.150(8) statutory clock <Src href={S.wa} label="59.18.150(8)" />.</li>
+    <li>In Virginia, check whether your lease includes the showing-refusal clause referenced in Va. Code 55.1-1229(A)(3) <Src href={S.va} label="55.1-1229(A)(3)" />.</li>
+  </ol>
+
+  <p>Need state-specific lease clauses or violation notices? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> and <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> publish state-specific lease agreements and landlord notices. Check each site for current pricing.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/landlord-entry-for-repairs-inspections-emergencies/">Landlord entry for repairs, inspections and emergencies</a></li>
+    <li><a href="/landlord-entry-to-show-rental-notice-by-state/">Landlord entry to show a rental: notice by state</a></li>
+    <li><a href="/lease-violation-cure-notices-by-state/">Notice to cure a lease violation by state</a></li>
+    <li><a href="/landlord-lockout-utility-shutoff-self-help-eviction/">Lockouts and utility shutoffs: self-help eviction rules</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

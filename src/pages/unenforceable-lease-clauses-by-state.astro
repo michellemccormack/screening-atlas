@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  fl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.47.html',
+  va: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1208/',
+  az: 'https://www.azleg.gov/ars/33/01315.htm',
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.230',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  de: 'https://delcode.delaware.gov/title25/c053/index.html#5301',
+};
+---
+<Base
+  title="Prohibited and unenforceable lease clauses by state"
+  description="Which residential lease clauses are void by statute—and which states let tenants recover 2 to 3 months' rent if a landlord knowingly includes or tries to enforce them (FL, VA, AZ, WA, OR, DE)."
+  path="/unenforceable-lease-clauses-by-state/"
+  date="2026-12-18"
+>
+  <h1>Prohibited and unenforceable lease clauses by state</h1>
+  <p class="lead">Copying a generic lease template with broad liability waivers, one-sided attorney-fee clauses, or "as-is" disclaimers doesn't just fail in court—in several states, knowingly including or trying to enforce a barred clause triggers statutory damages of two to three months' rent. Reviewed from six state landlord-tenant codes.</p>
+
+  <div class="answer">
+    <strong>Short answer.</strong> All six states below void any lease clause that waives statutory landlord-tenant rights or shields the landlord from liability arising under law. Most also ban confession-of-judgment and one-sided landlord attorney-fee clauses. Including a banned clause is not harmless: <strong>Arizona</strong> and <strong>Washington</strong> award up to two months' rent for deliberate or knowing use, while <strong>Oregon</strong> and <strong>Delaware</strong> award up to three months' rent if a landlord tries to enforce a known prohibited clause <Src href={S.az} label="A.R.S. 33-1315(B)" /> <Src href={S.wa} label="RCW 59.18.230(3)" /> <Src href={S.or} label="ORS 90.245(2)" /> <Src href={S.de} label="25 Del. C. 5301(b)" />.
+  </div>
+
+  <h2>State-by-state comparison</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>State</th>
+        <th>Commonly banned clauses</th>
+        <th>State-specific bans</th>
+        <th>Penalty for including or enforcing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Florida</strong></td>
+        <td>Waiving statutory rights/remedies; limiting landlord or tenant liability under law <Src href={S.fl} label="83.47(1)" /></td>
+        <td>—</td>
+        <td>Actual damages suffered by the aggrieved party <Src href={S.fl} label="83.47(2)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Virginia</strong></td>
+        <td>Waiving VRLTA rights; confession of judgment; unauthorized landlord attorney fees; exculpation/indemnity <Src href={S.va} label="55.1-1208(A)" /></td>
+        <td>Pre-dispute SCRA waivers; public-housing lawful firearm bans; upfront deposit + insurance exceeding 2 months' rent <Src href={S.va} label="55.1-1208(A)(6)-(8)" /></td>
+        <td>If landlord brings an action to enforce: actual damages plus reasonable attorney fees <Src href={S.va} label="55.1-1208(B)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Arizona</strong></td>
+        <td>Waiving chapter rights; one-sided landlord attorney fees (prevailing-party clause allowed); exculpation/indemnity <Src href={S.az} label="33-1315(A)(1)-(3)" /></td>
+        <td>Waiving or penalizing calls to police or emergency assistance <Src href={S.az} label="33-1315(A)(4)-(5)" /></td>
+        <td>Deliberate use: actual damages plus up to 2 months' periodic rent <Src href={S.az} label="33-1315(B)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Washington</strong></td>
+        <td>Waiving RLTA rights; confession of judgment; unauthorized attorney fees; exculpation/indemnity; distress/property liens <Src href={S.wa} label="59.18.230(2),(4)" /></td>
+        <td>Class-action waivers; lease-terms NDAs; electronic-only rent; late fees within 5 days; arbitration unless landlord pays all costs and notarized <Src href={S.wa} label="59.18.230(2)" /></td>
+        <td>Knowing use: actual damages, up to 2 months' rent statutory damages, costs, and attorney fees <Src href={S.wa} label="59.18.230(3)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Oregon</strong></td>
+        <td>Waiving ORS 90 rights; confession of judgment; exculpation/indemnity for willful misconduct or negligence; liquidated damages (except 90.302(2)(e)) <Src href={S.or} label="90.245(1)" /></td>
+        <td>Attorney fees are prevailing-party by statute regardless of lease wording <Src href={S.or} label="90.255" /></td>
+        <td>Deliberate use plus attempt to enforce: actual damages plus up to 3 months' periodic rent <Src href={S.or} label="90.245(2)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Delaware</strong></td>
+        <td>Waiving Code rights; confession of judgment; exculpation/indemnity <Src href={S.de} label="5301(a)(1)-(3)" /></td>
+        <td>Requiring a tenant to declaw a cat as a condition of the lease <Src href={S.de} label="5301(a)(4)" /></td>
+        <td>Attempt to enforce known prohibited provision: 3 months' rent plus costs of suit (excluding attorney fees) <Src href={S.de} label="5301(b)" /></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Why "I'll just leave it in the lease" backfires</h2>
+  <p>A common landlord misconception is that an unenforceable clause simply gets struck out if challenged. That is only true in states that stop at actual damages, such as Florida <Src href={S.fl} label="83.47(2)" />. In Arizona and Washington, deliberately or knowingly putting prohibited language into the lease itself—even before a court fight—exposes the landlord to up to two months' rent in statutory damages <Src href={S.az} label="33-1315(B)" /> <Src href={S.wa} label="59.18.230(3)" />. In Oregon and Delaware, attempting to enforce a prohibited clause triggers up to three months' rent <Src href={S.or} label="90.245(2)" /> <Src href={S.de} label="5301(b)" />. In Virginia, suing to enforce a barred provision shifts the tenant's actual damages and reasonable attorney fees onto the landlord <Src href={S.va} label="55.1-1208(B)" />.</p>
+
+  <h2>Clauses that most often trip up small landlords</h2>
+  <ul>
+    <li><strong>One-sided attorney-fee clauses.</strong> Virginia, Arizona, and Washington bar clauses requiring the tenant to pay the landlord's attorney fees except as authorized by statute; Arizona permits a mutual written prevailing-party clause, and Oregon makes attorney-fee awards prevailing-party by statute regardless of lease wording <Src href={S.va} label="55.1-1208(A)(4)" /> <Src href={S.az} label="33-1315(A)(2)" /> <Src href={S.wa} label="59.18.230(2)(e)" /> <Src href={S.or} label="90.255" />.</li>
+    <li><strong>Broad "hold harmless" or negligence waivers.</strong> All six states void clauses that exculpate or limit the landlord's liability arising under law or make the tenant indemnify the landlord for it <Src href={S.fl} label="83.47(1)(b)" /> <Src href={S.va} label="55.1-1208(A)(5)" /> <Src href={S.az} label="33-1315(A)(3)" /> <Src href={S.wa} label="59.18.230(2)(f)" /> <Src href={S.or} label="90.245(1)(c)" /> <Src href={S.de} label="5301(a)(3)" />.</li>
+    <li><strong>Washington's modern lease bans.</strong> RCW 59.18.230(2) specifically voids class-action waivers, nondisclosure agreements covering lease terms or rent concessions, mandatory electronic-only rent payments, late fees on rent paid within five days of the due date, and pre-selected arbitrators <Src href={S.wa} label="59.18.230(2)" />.</li>
+    <li><strong>Penalties for calling 911 (Arizona) and cat declawing (Delaware).</strong> Arizona bars clauses that waive or penalize a tenant's right to summon police or emergency help <Src href={S.az} label="33-1315(A)(4)-(5)" />; Delaware bars requiring a tenant to declaw a cat <Src href={S.de} label="5301(a)(4)" />.</li>
+  </ul>
+
+  <h2>Checklist before reusing a lease template</h2>
+  <ol>
+    <li>Audit your lease against the state's prohibited-provisions statute rather than relying on a severability clause.</li>
+    <li>Replace one-sided "tenant pays landlord's legal fees" language with statutory or mutual prevailing-party language where permitted <Src href={S.az} label="33-1315(A)(2)" /> <Src href={S.or} label="90.255" />.</li>
+    <li>Remove blanket "landlord is not liable for any injury or property damage" disclaimers.</li>
+    <li>In Washington, check that your lease allows a non-electronic payment method and respects the 5-day late-fee grace period <Src href={S.wa} label="59.18.230(2)(i)-(j)" />.</li>
+  </ol>
+
+  <p>Need a state-specific lease template built around local statutes? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> and <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> offer state-specific residential leases. Check each site for current pricing.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/preset-damage-charges-in-a-lease/">Preset damage charges in a lease</a></li>
+    <li><a href="/house-rules-for-tenants-when-enforceable/">House rules for tenants: when are they enforceable?</a></li>
+    <li><a href="/lease-break-fees-early-termination-by-state/">Lease break fees by state</a></li>
+    <li><a href="/mandatory-monthly-fees-rent-advertising-rules/">Mandatory monthly fees on top of rent</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

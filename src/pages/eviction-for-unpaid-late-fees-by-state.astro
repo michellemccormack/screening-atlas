@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+const S = {
+  wa: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.283',
+  or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
+  nc: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-46.html',
+  fl_def: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.43.html',
+  va_def: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1200/',
+  va_rem: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1245/',
+  az: 'https://www.azleg.gov/ars/33/01368.htm',
+  de: 'https://delcode.delaware.gov/title25/c055/index.html#5502',
+};
+---
+<Base
+  title="Can a landlord evict for unpaid late fees or apply rent to old fees?"
+  description="State rules on whether unpaid late fees can support a nonpayment eviction and whether landlords may apply a tenant's rent payment to old fees first (WA, OR, NC, FL, VA, AZ, DE)."
+  path="/eviction-for-unpaid-late-fees-by-state/"
+  date="2026-12-18"
+>
+  <h1>Can a landlord evict for unpaid late fees or apply rent to old fees?</h1>
+  <p class="lead">Two ledger mistakes get eviction cases dismissed: rolling an unpaid late fee into next month's rent balance, or putting non-rent fees on a nonpayment-of-rent notice where the statute bars it. Reviewed from seven state landlord-tenant codes.</p>
+
+  <div class="answer">
+    <strong>Short answer.</strong> It depends on how the state defines "rent" and orders payment application. <strong>Washington</strong> and <strong>Oregon</strong> require landlords to apply tenant payments to rent before late fees, and bar nonpayment-of-rent evictions based on unpaid late fees alone <Src href={S.wa} label="RCW 59.18.283" /> <Src href={S.or} label="ORS 90.220(9), 90.260(6)" />. <strong>North Carolina</strong> also forbids deducting a prior late fee from a later rent payment to put that rent in default <Src href={S.nc} label="N.C.G.S. 42-46(b)" />. By contrast, <strong>Florida</strong> and <strong>Virginia</strong> define "rent" broadly enough to include other contracted payments designated in a written lease, and <strong>Arizona</strong> requires paying past-due rent plus reasonable written late fees to reinstate a lease before filing <Src href={S.fl_def} label="Fla. Stat. 83.43(12)" /> <Src href={S.va_def} label="Va. Code 55.1-1200" /> <Src href={S.az} label="A.R.S. 33-1368(B)" />.
+  </div>
+
+  <h2>State-by-state comparison</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>State</th>
+        <th>Can landlord apply rent to old late fees first?</th>
+        <th>Can unpaid late fees support a nonpayment eviction?</th>
+        <th>Statutory rule</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Washington</strong></td>
+        <td>No — must apply payments to rent first <Src href={S.wa} label="59.18.283(1)" /></td>
+        <td>No — possession cannot be conditioned on non-rent charges <Src href={S.wa} label="59.18.283(2)" /></td>
+        <td>Exceptions: move-in deposit/fee installment plans under 59.18.283(3) and 59.18.410 <Src href={S.wa} label="59.18.283(2)-(3)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Oregon</strong></td>
+        <td>No — statutory order puts prior and current rent ahead of late fees <Src href={S.or} label="90.220(9)(a)" /></td>
+        <td>No for nonpayment notice (90.394); yes for for-cause notice (90.392) <Src href={S.or} label="90.260(6)" /></td>
+        <td>Cannot deduct a prior late fee from a later rent payment to trigger delinquency <Src href={S.or} label="90.260(4)" /></td>
+      </tr>
+      <tr>
+        <td><strong>North Carolina</strong></td>
+        <td>No — cannot deduct a late fee from a subsequent rent payment to cause default <Src href={S.nc} label="42-46(b)" /></td>
+        <td>—</td>
+        <td>After filing summary ejectment, a lease-authorized complaint-filing fee (up to $15 or 5%) may be included in the cure amount <Src href={S.nc} label="42-46(e)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Florida</strong></td>
+        <td>—</td>
+        <td>Depends on lease: "rent" includes other payments designated as rent in a written lease <Src href={S.fl_def} label="83.43(12)" /></td>
+        <td>Periodic payments plus other payments designated as rent in writing <Src href={S.fl_def} label="83.43(12)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Virginia</strong></td>
+        <td>—</td>
+        <td>"Rent" covers all money owed under the lease except the security deposit <Src href={S.va_def} label="55.1-1200" /></td>
+        <td>14-day nonpayment notice; court may award rent, other contracted fees, and late charges <Src href={S.va_rem} label="55.1-1245(F),(I)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Arizona</strong></td>
+        <td>—</td>
+        <td>Pre-filing reinstatement requires all past-due rent plus reasonable written late fees <Src href={S.az} label="33-1368(B)" /></td>
+        <td>Post-filing reinstatement adds attorney fees and court costs <Src href={S.az} label="33-1368(B)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Delaware</strong></td>
+        <td>—</td>
+        <td>Action for rent alone may include late charges accrued as additional rent <Src href={S.de} label="5502(b)" /></td>
+        <td>7-day written demand for past-due rent before filing summary possession <Src href={S.de} label="5502(a)" /></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Washington: payments go to rent first, no eviction over fees</h2>
+  <p>Under RCW 59.18.283(1), a Washington landlord must first apply any payment made by a tenant toward rent before applying it toward late payments, damages, legal costs, or other fees, including attorneys' fees <Src href={S.wa} label="59.18.283(1)" />. Subsection (2) adds that a tenant's right to possession may not be conditioned on paying any monetary amount other than rent, though the landlord may pursue other lawful collection remedies <Src href={S.wa} label="59.18.283(2)" />. One narrow statutory exception: if the landlord provided an installment payment plan at move-in for nonrefundable fees or security deposits and the tenant defaults, subsection (3) lets the landlord treat that default as rent owing <Src href={S.wa} label="59.18.283(3)" />.</p>
+
+  <h2>Oregon: mandatory five-step payment order</h2>
+  <p>Oregon's ORS 90.220(9)(a) overrides any contrary lease clause and requires landlords to apply tenant payments in a fixed five-step order: (1) outstanding rent from prior rental periods, (2) rent for the current rental period, (3) utility or service charges, (4) late rent payment charges, and (5) other fees or damage claims <Src href={S.or} label="90.220(9)(a)" />. ORS 90.260(4) expressly bars deducting a prior late fee from a current or later rent payment to make that rent delinquent <Src href={S.or} label="90.260(4)" />. Under ORS 90.260(6), nonpayment of a late fee alone is not grounds for a nonpayment-of-rent termination under ORS 90.394, though it is grounds for a for-cause termination under ORS 90.392; a nonpayment notice may mention a late fee only if it makes clear that paying the delinquent rent alone cures the notice <Src href={S.or} label="90.260(6)" />.</p>
+
+  <h2>North Carolina: no cascading late-fee defaults</h2>
+  <p>North Carolina General Statutes 42-46(b) prohibits imposing a late fee more than once per late rental payment and forbids deducting a late fee for one month from a subsequent rental payment so as to cause the later payment to be in default <Src href={S.nc} label="42-46(b)" />. A landlord also cannot charge a late fee for unpaid water or sewer charges billed under G.S. 62-110(g) <Src href={S.nc} label="42-46(d)" />. Once a summary ejectment complaint is filed and served, a written lease may authorize an administrative complaint-filing fee (up to $15 or 5% of monthly rent, whichever is greater) that can be included in the amount required to cure before judgment <Src href={S.nc} label="42-46(e)" />.</p>
+
+  <h2>Florida, Virginia, Arizona and Delaware</h2>
+  <ul>
+    <li><strong>Florida.</strong> Fla. Stat. 83.43(12) defines "rent" to include both periodic occupancy payments and any other payments designated as rent in a written rental agreement <Src href={S.fl_def} label="83.43(12)" />.</li>
+    <li><strong>Virginia.</strong> Va. Code 55.1-1200 defines "rent" as all money, other than a security deposit, owed or paid to the landlord under the rental agreement <Src href={S.va_def} label="55.1-1200" />. Under Va. Code 55.1-1245(I), a prevailing landlord's money judgment may include rent, other contracted charges and fees, and contracted late charges <Src href={S.va_rem} label="55.1-1245(I)" />.</li>
+    <li><strong>Arizona.</strong> Under A.R.S. 33-1368(B), before a special detainer action is filed, the lease is reinstated if the tenant tenders all past-due periodic rent and a reasonable late fee set forth in a written rental agreement; after filing, reinstatement also requires attorney fees and court costs <Src href={S.az} label="33-1368(B)" />.</li>
+    <li><strong>Delaware.</strong> Under 25 Del. C. 5502(b), a landlord who brings an action for rent alone after proper demand may include late charges that have accrued as additional rent <Src href={S.de} label="5502(b)" />.</li>
+  </ul>
+
+  <h2>Checklist for your rent ledger</h2>
+  <ol>
+    <li>Check how your property-management software applies incoming payments—auto-applying to "oldest charge first" violates Washington and Oregon law if old late fees sit ahead of current rent <Src href={S.wa} label="59.18.283(1)" /> <Src href={S.or} label="90.220(9)(a)" />.</li>
+    <li>In Oregon, keep late fees off the cure amount on a nonpayment-of-rent notice, or use a separate for-cause notice under ORS 90.392 <Src href={S.or} label="90.260(6)" />.</li>
+    <li>Check your state's <a href="/late-fee-limits-by-state/">late fee caps and grace periods</a> before adding any late charge to a ledger.</li>
+  </ol>
+
+  <p>Need state-specific lease language or notices? <Aff id="ezlandlordforms" href="https://www.ezlandlordforms.com/?ref=nmu3mdy" text="ezLandlordForms" /> and <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> offer state-specific lease agreements and landlord notices. Check each site for current pricing.</p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/late-fee-limits-by-state/">Late fee limits and grace periods by state</a></li>
+    <li><a href="/nonpayment-of-rent-notice-periods-by-state/">Nonpayment of rent notice periods by state</a></li>
+    <li><a href="/partial-rent-payment-waiver-eviction-by-state/">Accepting partial rent after an eviction notice</a></li>
+    <li><a href="/preset-damage-charges-in-a-lease/">Preset damage charges in a lease</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>
