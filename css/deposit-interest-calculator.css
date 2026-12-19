@@ -1,0 +1,18 @@
+.sdic{display:grid;gap:14px;max-width:640px;background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:16px}
+.sdic label{display:block;font-weight:600;font-size:15px}
+.sdic select,.sdic input[type=number],.sdic input[type=date]{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;font-size:16px;font-weight:400;border:1px solid #b9c0c8;border-radius:6px;background:#fff;min-height:44px}
+.sdic .sd-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sdic .sd-chk{font-weight:400;display:flex;gap:8px;align-items:flex-start}
+.sdic .sd-chk input{margin-top:5px}
+.sdic .sd-hint{display:block;font-weight:400;font-size:13px;color:#5b6470;margin-top:2px}
+#sd-extra{display:grid;gap:14px}
+@media (max-width:560px){.sdic .sd-row{grid-template-columns:1fr}}
+.sd-out{max-width:640px;margin-top:14px}
+.sd-out>div{padding:12px 16px;border-radius:6px;border-left:4px solid #1f4e79;background:#f1f5f9;font-size:1.05rem}
+.sd-out .sd-amount{background:#eaf4ea;border-left-color:#2e7d32}
+.sd-out .sd-none{background:#f1f5f9}
+.sd-out .sd-error{background:#fff4dc;border-left-color:#e0a100}
+.sd-out ul{margin:.6rem 0;padding-left:1.2rem}
+.sd-out .sd-notes,.sd-out .sd-cites,.sd-out .sd-legal{font-size:14px;color:#333;margin:.6rem 0}
+.sd-out .sd-legal{background:#fff4dc;padding:8px 12px;border-radius:4px}
+.sd-out a{overflow-wrap:anywhere}
