@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
 const S = {
   ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=1161',
   cacourts: 'https://selfhelp.courts.ca.gov/eviction-landlord/notice-types',
@@ -47,6 +48,9 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li>Count the days correctly and don't file until the period has fully run.</li>
     <li>Don't lock the tenant out or cut utilities while you wait. That's a separate violation with its own penalties; see <a href="/landlord-lockout-utility-shutoff-self-help-eviction/">self-help eviction penalties</a>.</li>
   </ol>
+
+  <p>Need a statute-grounded pay-or-quit notice? <Aff id="evictflows" href="https://evictflows.com/?ref=AF-B4463E&utm_source=affiliate&utm_medium=referral&utm_campaign=landlord" text="EvictFlows" /> prepares eviction notices cited to the state's statute. EvictFlows states that it is not a law firm and does not provide legal advice. Check its own site for current pricing, state coverage and availability.</p>
+  <p class="meta">The EvictFlows link is an affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
 
   <h2>Related</h2>
   <ul>

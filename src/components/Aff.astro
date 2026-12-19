@@ -16,6 +16,7 @@ const approved = new Set([
   'keyring',
   'proprietio',
   'uslegalforms',
+  'evictflows',
 ]);
 // Rentec Direct asked for ?utm_source=screeningatlas on every Rentec link.
 const tracking = {
@@ -25,6 +26,7 @@ const tracking = {
   rentcaddie: 'https://www.rentcaddie.com/join/nhSJ8z7LXW7zbA88lLJs',
   keyring: 'https://www.keyringpm.com?via=michelle',
   proprietio: 'https://www.proprietio.com/api/partner-track/michelle-mccormack',
+  evictflows: 'https://evictflows.com/?ref=AF-B4463E&utm_source=affiliate&utm_medium=referral&utm_campaign=landlord',
 };
 const { id, href, text } = Astro.props;
 const isApproved = approved.has(id);
