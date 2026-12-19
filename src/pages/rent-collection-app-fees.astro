@@ -18,14 +18,14 @@ const S = {
   dlFees: 'https://support.doorloop.com/en/articles/17004247-understanding-additional-fees-on-doorloop-one-connect-and-multiply',
   dlPrice: 'https://www.doorloop.com/pricing',
 };
-const updated = '2026-12-12';
+const updated = '2026-12-19';
 const title = "Rent Collection App Fees 2026: ACH, Card and Payout Times";
 const description = "Rent collection fees per online payment (ACH and card) at TurboTenant, RentRedi, Rentec Direct, Avail, Innago and DoorLoop: who pays and days to payout.";
 const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
 ---
 <Base title={title} noSuffix description={description} updated={updated} schema={schema}>
   <h1>{title}</h1>
-  <AffCTA ids={["innago","rentec","doorloop"]}>Collecting rent online? See:</AffCTA>
+  <AffCTA ids={["innago","rentec","doorloop","hemlane"]}>Collecting rent online? See:</AffCTA>
   <p class="lede">The subscription price is the number on the pricing page. The number that hits every month is the per-payment fee, who it lands on, and how many days the rent sits in transit. Here are those three numbers for five landlord platforms, from their own pricing and help pages (Innago as of November 22, 2026; the others as of November 21, 2026).</p>
 
   <div class="note"><strong>The short version.</strong> Bank transfer (ACH): <strong>TurboTenant</strong> $2 per payment on Free and Essentials, typically waived on Pro <Src href={S.ttTiming} label="TT" />; <strong>RentRedi</strong> $1 <Src href={S.rrFees} label="RR" />; <strong>Rentec Direct</strong> $2 per payment on Starter, one free per property per month on Pro/PM <Src href={S.rentec} label="Rentec" />; <strong>Avail</strong> $2.50 on the free plan, no fee on Unlimited Plus <Src href={S.avail} label="Avail" />; <strong>Innago</strong> $2 per payment <Src href={S.innagoFaq} label="Innago" />. Card fees run 2.95% to 3.5% (Innago lists 2.99% <Src href={S.innagoFaq} label="Innago" />). Standard ACH payout ranges from about 1–2 business days (Innago) or 2 business days (RentRedi, Rentec) to 5–7 (TurboTenant without a paid plan).</div>

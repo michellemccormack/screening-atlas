@@ -16,11 +16,11 @@ const S = {
   dlScreen: 'https://www.doorloop.com/features/tenant-screening',
   dlFees: 'https://support.doorloop.com/en/articles/17004247-understanding-additional-fees-on-doorloop-one-connect-and-multiply',
 };
-const title = "Tenant Screening and Eviction Report Prices Compared (2026)";
+const title = "Compare Eviction & Tenant Screening Report Prices (2026): $14.95-$55";
 const description = "Compare prices for tenant screening and eviction reports before you buy: $14.95 to $55 in 2026 for SmartMove, TurboTenant, RentRedi, Rentec Direct, RentPrep and DoorLoop, with state coverage gaps.";
-const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":"2026-11-25"};
+const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":"2026-12-19"};
 ---
-<Base title={title} noSuffix description={description} updated="2026-11-25" schema={schema}>
+<Base title={title} noSuffix description={description} updated="2026-12-19" schema={schema}>
   <h1>{title}</h1>
   <div class="answer"><p><strong>Short answer:</strong> Published prices run from $14.95 (Rentec Direct Basic) to $55 (TurboTenant on its free plan). SmartMove costs $25 to $49 and the landlord or applicant can pay; RentRedi is $39.99, paid by the tenant. The bigger difference is coverage: SmartMove says its criminal records can be returned in only 30 states. <Src href={S.rentec} /><Src href={S.ttScreen} /><Src href={S.smPrice} /><Src href={S.rrPrice} /><Src href={S.smDisc} /></p></div>
   <AffCTA ids={["smartmove","rentec","doorloop"]}>Ready to screen an applicant? See:</AffCTA>
@@ -31,7 +31,7 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <thead><tr><th>Provider</th><th>Price (as published)</th><th>Who pays</th><th>What's included</th></tr></thead>
     <tbody>
       <tr>
-        <td><strong>TransUnion SmartMove</strong></td>
+        <td><Aff id="smartmove" href="https://smartmove.pxf.io/c/6593174/1515180/17713" text="TransUnion SmartMove" /></td>
         <td>Basic $25 · Plus $42 · Premium $49, plus tax where applicable; income verification add-on $11 <Src href={S.smPrice} /></td>
         <td>Landlord or applicant ("where permitted") <Src href={S.smPrice} /></td>
         <td>Basic: ResidentScore + criminal. Plus: adds credit report and eviction-related report. Premium: adds Income Estimator and Identity Check <Src href={S.smPrice} /></td>
@@ -49,7 +49,7 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
         <td>TransUnion credit (ResidentScore), criminal, eviction; Plaid income verification on the higher tier <Src href={S.rrScreen} /></td>
       </tr>
       <tr>
-        <td><strong>Rentec Direct</strong></td>
+        <td><Aff id="rentec" href="https://www.rentecdirect.com/" text="Rentec Direct" /></td>
         <td>Basic $14.95 / Enhanced $20.95 / Premium $29.45 on Starter; $10 / $13 / $18 on Pro &amp; PM plans <Src href={S.rentec} /></td>
         <td>Not stated on the pricing page </td>
         <td>Basic: nationwide criminal, sex offender, SSN validation. Enhanced: adds nationwide eviction search. Premium: adds TransUnion credit report and score <Src href={S.rentec} /></td>

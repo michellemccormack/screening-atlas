@@ -21,7 +21,7 @@ const S = {
   i: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm',
   c: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681c.htm',
 };
-const updated = '2026-12-14';
+const updated = '2026-12-19';
 const title = "Rental History Report: How to Get Your Free Copy (2026)";
 const description = "How to get your rental history report in 2026: request free copies from Experian RentBureau, LexisNexis, SafeRent, RealPage and AppFolio, check court records, and dispute errors.";
 const faq = [
@@ -48,7 +48,7 @@ const schema = [{ "@context": "https://schema.org", "@type": "Article", headline
     <li><strong>Ask which company the landlord uses.</strong> Experian recommends connecting with your prospective landlord to find out which reporting agency it uses if you want to see the exact report being accessed <Src href={S.expRh} label="Experian" />.</li>
     <li><strong>Request your Experian RentBureau profile</strong> by mailing in the request form or calling 1-877-704-4519 <Src href={S.expRh} label="Experian" />.</li>
     <li><strong>Request your files from the other rental history and screening companies</strong> in the table below, especially any company named by a landlord you applied with.</li>
-    <li><strong>Check eviction court records too,</strong> because evictions come from the courts, not from rent payment data. See <a href="/check-your-eviction-record-free/">how to check your own eviction record for free</a> and the <a href="/eviction-records-official-court-portals/">official court portals by state</a>.</li>
+    <li><strong>Check eviction court records too,</strong> because evictions come from the courts, not from rent payment data. You can <a href="/check-your-eviction-record-free/">check your eviction record free</a>, and the <a href="/eviction-records-official-court-portals/">official court portals by state</a> list the searches.</li>
     <li><strong>Review each report</strong> for leases, payments or balances that aren't yours or are wrong, and <a href="#dispute">dispute errors</a> in writing.</li>
   </ol>
 
@@ -85,12 +85,13 @@ const schema = [{ "@context": "https://schema.org", "@type": "Article", headline
   <h2 id="dispute">What if my rental history is wrong?</h2>
   <p>For RentBureau, fill out its dispute form and mail it with supporting documents to Experian, P.O. Box 26, Allen, TX 75013, or call 877-704-4519 <Src href={S.expArt} label="Experian" />. SafeRent takes disputes by phone at (888) 333-2413 or with its Dispute Request Form emailed with supporting documentation, and says a reinvestigation will be completed within 30 days <Src href={S.sr} label="SafeRent" />. RealPage uses its Consumer Dispute Form for disputes about rental history, among other items <Src href={S.rp} label="RealPage" />.</p>
   <p>The CFPB says to contact both the company that created the background check and the company that reported the incorrect information, describe the error in writing, and include copies of supporting documents, such as dated proof of payments you made <Src href={S.cfpbReview} label="CFPB" />. Any consumer reporting agency must reinvestigate a dispute free of charge and finish within 30 days of receiving it <Src href={S.i} label="15 U.S.C. 1681i(a)(1)" />. Information found inaccurate or incomplete, or that can't be verified, must be promptly deleted or modified <Src href={S.i} label="1681i(a)(5)" />. Useful evidence: your lease, a rent ledger from the landlord, and bank or app records of payments.</p>
+  <p>Landlords who want written screening criteria, a rental application, adverse-action notice templates, and a state cheat sheet on fee caps and notice rules can use the <a href="/kit/">Landlord Tenant Screening Kit</a> ($29).</p>
 
   <h2>How long does negative rental information stay on a report?</h2>
   <p>Under the FCRA, accounts placed for collection can't be reported once they antedate the report by more than seven years, and civil suits and civil judgments, which include eviction cases, have a seven-year limit from the date of entry, or until the governing statute of limitations has run, whichever is longer <Src href={S.c} label="15 U.S.C. 1681c(a)(2), (a)(4)" />. See <a href="/how-far-back-tenant-background-checks-go/">how far back tenant background checks go</a>.</p>
 
   <h2>How do landlords check rental history without a report?</h2>
-  <p>A landlord can also contact the applicant's previous landlord directly. When a third party does that for the landlord, the federal rules on investigative reports can apply; see <a href="/previous-landlord-references-and-the-fcra/">previous-landlord references and the FCRA</a>. Before trusting a reference, it's worth checking that the "landlord" actually owns the property; see <a href="/verify-previous-landlord-property-records/">verifying a previous landlord in property records</a>.</p>
+  <p>A landlord can also contact the applicant's previous landlord directly. When a third party does that for the landlord, the federal rules on investigative reports can apply; see <a href="/previous-landlord-references-and-the-fcra/">previous-landlord references and the FCRA</a>. Before trusting a reference, it's worth checking that the "landlord" actually owns the property; see <a href="/verify-previous-landlord-property-records/">verifying a previous landlord in property records</a>. For paid screening reports, price, who pays and coverage are on our <a href="/tenant-screening-report-comparison/">tenant screening report comparison</a>.</p>
 
   <h2>Frequently asked questions</h2>
   {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}

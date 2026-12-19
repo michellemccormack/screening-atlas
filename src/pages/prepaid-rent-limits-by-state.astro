@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
 const S = {
   ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5',
   ma: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B',
@@ -8,7 +9,7 @@ const S = {
   hi: 'https://www.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0044.htm',
   or: 'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html',
 };
-const updated = '2026-11-22';
+const updated = '2026-12-19';
 const title = 'Can a Landlord Take Rent Up Front? Prepaid Rent Limits in CA, MA, NY, HI and OR';
 const description = 'An applicant offers six months of rent in advance to make up for thin credit. Can you accept it? California allows it on a lease of six months or more; Massachusetts, New York and Hawaii cap what you can collect at move-in; Oregon treats a last month\'s rent deposit as a security deposit. Quoted from each statute or the state\'s official guide.';
 const schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"dateModified":updated};
@@ -66,5 +67,7 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
 
   <h2>Prepaid rent isn't a substitute for screening</h2>
   <p>Accepting money up front doesn't change your other obligations. If a screening report led you to require extra money (for example, a larger deposit or last month's rent) rather than approve on standard terms, that can be an adverse action that needs a notice; see <a href="/adverse-action-notice-tenant-screening/">adverse action notices</a> and <a href="/conditional-approval-higher-deposit-adverse-action/">conditional approvals after a credit check</a>. Related: <a href="/holding-deposits-and-admin-fees-by-state/">holding deposits and admin fees</a>, <a href="/application-fee-caps-by-state/">application fee caps by state</a> <a href="/oregon-tenant-screening-rules/">Oregon screening rules</a> and <a href="/rent-increase-notice-requirements-by-state/">rent increase notice periods</a>.</p>
+  <p>Need a lease or landlord notice form to go with that decision? <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> is an online library of legal forms that includes lease agreements and state-specific landlord notice forms. Check its own site for current pricing and availability.</p>
+  <p class="meta">The US Legal Forms link is an affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
   <p>Related: <a href="/security-deposit-limits-by-state/">Maximum Security Deposit by State</a> · <a href="/house-rules-for-tenants-when-enforceable/">House Rules for Tenants: When Quiet Hours, Laundry and Parking Rules Are Enforceable</a> · <a href="/late-fee-limits-by-state/">Late Fees on Rent: State Caps and Grace Periods</a> · <a href="/security-deposit-interest-by-state/">Do Landlords Have to Pay Interest on Security Deposits? Rules by State</a> · <a href="/deducting-unpaid-utilities-from-security-deposit/">Can a Landlord Deduct Unpaid Utilities From the Security Deposit?</a> · <a href="/billing-tenants-for-utilities-rubs-submeters/">Billing Tenants for Utilities: RUBS, Submeters and Markup Limits</a> · <a href="/smoking-policy-rentals-disclosure-rules/">No-Smoking Rules in Rentals: Smoking Policy Disclosures and Adding a Ban Mid-Lease</a> · <a href="/renting-a-room-in-your-own-home-landlord-rules/">Renting a Room in Your Own Home: Which Landlord Rules Still Apply</a></p>
 </Base>
