@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Aff from '../components/Aff.astro';
 import Src from '../components/Src.astro';
 const S = {
   fl505: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.505.html',
@@ -52,6 +53,8 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li>For eviction notices, follow the statute's delivery rules exactly: <a href="/nonpayment-of-rent-notice-periods-by-state/">pay-or-quit notice periods</a> lists them by state.</li>
     <li>Treat a texted repair request as notice in practice, and log it. Some deadlines, such as Washington's, run from written notice.</li>
   </ol>
+
+  <p>Sending a lease, addendum, or disclosure for electronic signature? <Aff id="signeasy" href="https://signeasy.com/?red=secret6f98d0" text="Signeasy" /> handles e-signatures for leases and rental forms, and <Aff id="dochub" href="https://dochub.sjv.io/c/8280160/1615320/18108" text="DocHub" /> lets you fill in, edit, and sign PDF forms in a browser. If you still need a state-specific lease or landlord form template, <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> carries state-specific rental forms. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
 
   <h2>Related</h2>
   <ul>

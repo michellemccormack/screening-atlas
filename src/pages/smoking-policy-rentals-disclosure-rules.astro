@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Aff from '../components/Aff.astro';
 import Src from '../components/Src.astro';
 const S = {
   ca: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.5',
@@ -57,6 +58,8 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li>In California, list the areas where smoking is prohibited, and check your city's smoking ordinance.</li>
     <li>For a tenant already in place, treat a new ban as a change of terms: it can't be imposed mid-term on a fixed-term Oregon lease, and needs written notice for a pre-2012 California lease.</li>
   </ol>
+
+  <p>Sending a lease, addendum, or disclosure for electronic signature? <Aff id="signeasy" href="https://signeasy.com/?red=secret6f98d0" text="Signeasy" /> handles e-signatures for leases and rental forms, and <Aff id="dochub" href="https://dochub.sjv.io/c/8280160/1615320/18108" text="DocHub" /> lets you fill in, edit, and sign PDF forms in a browser. If you still need a state-specific lease or landlord form template, <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> carries state-specific rental forms. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
 
   <h2>Related</h2>
   <ul>
