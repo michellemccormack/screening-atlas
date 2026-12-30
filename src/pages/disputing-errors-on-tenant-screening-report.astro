@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
+import Aff from '../components/Aff.astro';
+import Src from '../components/Src.astro';
+
+const S = {
+  fcraI: 'https://www.law.cornell.edu/uscode/text/15/1681i',
+  cfpbRev: 'https://www.consumerfinance.gov/rules-policy/tenant-background-checks/review-your-rental-background-check/',
+  cfpbDisp: 'https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/',
+  tuDisp: 'https://www.transunion.com/client-support/rental-screening-disputes',
+  srSupport: 'https://saferentsolutions.com/consumer-support/',
+  expFaq: 'https://www.experian.com/rental-property-solutions/rentbureau/frequently-asked-questions',
+};
+
+const title = 'How to Dispute Errors on a Tenant Screening or Eviction Report (FCRA 30-Day Rule)';
+const description = 'Step-by-step FCRA § 1681i dispute guide for tenant screening and eviction errors: 30-day reinvestigation deadline, official dispute channels for TransUnion, SafeRent, and Experian RentBureau.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  dateModified: '2026-12-30',
+};
+---
+<Base title={title} noSuffix description={description} updated="2026-12-30" schema={schema}>
+  <h1>How to dispute errors on a tenant screening or eviction report</h1>
+  <AffCTA ids={["smartmove", "doorloop", "hemlane"]}>Landlords: compare FCRA-compliant screening platforms:</AffCTA>
+  <p class="lede">Tenant screening reports frequently contain mixed files (another person with a similar name), dismissed or sealed eviction filings reported without an outcome, or outdated collection balances. Under federal Fair Credit Reporting Act <strong>15 U.S.C. § 1681i</strong>, you have the right to dispute inaccuracies for free—and the screening company must investigate within 30 days. Verified December 30, 2026.</p>
+
+  <h2>Step 1: Get your free copy of the exact screening report</h2>
+  <p>If a landlord denied your application, required a co-signer, or charged a higher deposit because of a screening report, the landlord's adverse action notice must give you the name, address, and phone number of the screening company <Src href={S.cfpbRev} label="CFPB" />. You have <strong>60 days</strong> from that notice to request a free copy of your report from that exact company <Src href={S.cfpbRev} label="CFPB" />. See <a href="/free-tenant-screening-report-copy/">getting a free copy of your screening report</a>.</p>
+
+  <h2>Step 2: Identify the exact error and gather proof</h2>
+  <p>The CFPB recommends checking every section of your rental background check for these common mistakes <Src href={S.cfpbRev} label="CFPB" />:</p>
+  <ul>
+    <li><strong>Eviction records:</strong> Filings that were dismissed, won by the tenant, sealed/expunged, duplicated, or older than 7 years.</li>
+    <li><strong>Criminal records:</strong> Arrests without conviction, expunged cases, or records belonging to someone else with the same name.</li>
+    <li><strong>Credit &amp; rental debt:</strong> Paid or settled collections still shown as open, medical debt subject to bureau removal, or incorrect move-out balances.</li>
+  </ul>
+  <p>Attach copies (never originals) of court dismissal orders, payoff letters, or government ID if disputing a mixed file. If you need to combine, annotate, or sign supporting PDF documents before uploading, tools like <a href="https://dochub.sjv.io/c/8280160/1615320/18108" rel="sponsored nofollow noopener" target="_blank">DocHub</a><span class="aff-tag" title="Affiliate link: we may earn a commission">affiliate link</span> or <a href="https://signeasy.com/?red=secret6f98d0" rel="sponsored nofollow noopener" target="_blank">Signeasy</a><span class="aff-tag" title="Affiliate link: we may earn a commission">affiliate link</span> can help, and <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> carries dispute-letter templates.</p>
+
+  <h2>Step 3: File with the specific screening agency</h2>
+  <div class="tablewrap"><table>
+    <thead>
+      <tr><th>Screening agency</th><th>Official consumer dispute channel</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>TransUnion Rental Screening Solutions</strong> (SmartMove &amp; partners)</td>
+        <td>Online &amp; support instructions at <a href={S.tuDisp} target="_blank" rel="noopener">TransUnion Rental Screening Disputes</a> <Src href={S.tuDisp} label="TransUnion" /></td>
+      </tr>
+      <tr>
+        <td><strong>SafeRent Solutions</strong> (formerly CoreLogic Rental Property Solutions)</td>
+        <td>Consumer disclosure &amp; dispute portal at <a href={S.srSupport} target="_blank" rel="noopener">SafeRent Consumer Support</a> <Src href={S.srSupport} label="SafeRent" /></td>
+      </tr>
+      <tr>
+        <td><strong>Experian RentBureau</strong></td>
+        <td>Phone <strong>1-877-704-4519</strong> or consumer portal linked from <a href={S.expFaq} target="_blank" rel="noopener">Experian RentBureau FAQ</a> <Src href={S.expFaq} label="Experian" /></td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2>Step 4: Know the 30-day FCRA reinvestigation rule</h2>
+  <p>Under <strong>15 U.S.C. § 1681i(a)(1)</strong>, the consumer reporting agency must generally complete its reinvestigation free of charge within <strong>30 days</strong> of receiving your dispute (extendable by up to 15 additional days—45 days total—if you submit relevant additional information during the 30-day period) <Src href={S.fcraI} label="15 U.S.C. § 1681i" /> <Src href={S.cfpbDisp} label="CFPB" />. Any item that is found inaccurate, incomplete, or cannot be verified must be promptly modified or deleted, and you must receive written notice of the results within 5 business days after completion <Src href={S.fcraI} label="§ 1681i(a)(6)" />.</p>
+  <p>Landlords who want a clean, compliant eviction and notice paper trail from the start can also review <Aff id="evictflows" href="https://evictflows.com/?ref=AF-B4463E&utm_source=affiliate&utm_medium=referral&utm_campaign=landlord" text="EvictFlows" /> (code <code>AF-B4463E</code>).</p>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="/check-your-eviction-record-free/">How to check your own eviction record free</a></li>
+    <li><a href="/saferent-on-credit-report-what-it-means/">SafeRent on your credit report: what it means</a></li>
+    <li><a href="/eviction-records-on-background-checks-how-long/">How long evictions stay on background checks</a></li>
+    <li><a href="/fcra-adverse-action-timing-and-delivery/">FCRA adverse action timing and delivery</a></li>
+  </ul>
+</Base>

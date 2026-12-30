@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
+import Aff from '../components/Aff.astro';
+import Src from '../components/Src.astro';
+
+const S = {
+  m: 'https://www.law.cornell.edu/uscode/text/15/1681m',
+  cfpbRev: 'https://www.consumerfinance.gov/rules-policy/tenant-background-checks/review-your-rental-background-check/',
+  ftcPdf: 'https://www.ftc.gov/system/files/documents/plain-language/bus49-using-consumer-reports-what-landlords-need-know.pdf',
+};
+
+const title = 'FCRA Adverse Action Timing, Delivery & Non-CRA Rules for Landlords (2026)';
+const description = 'Exact FCRA Section 615 landlord workflow: when adverse action applies, credit score disclosure under § 1681m(a)(2), third-party non-CRA references under § 1681m(b), and delivery proof.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  dateModified: '2026-12-30',
+};
+---
+<Base title={title} noSuffix description={description} updated="2026-12-30" schema={schema}>
+  <h1>FCRA adverse action timing, delivery, and non-CRA rules for landlords</h1>
+  <AffCTA ids={["hemlane", "doorloop", "smartmove"]}>Run screening and track applicant decisions in one place with:</AffCTA>
+  <p class="lede">Most landlords know they need to send an adverse action notice after denying an applicant based on a credit or background report. Where small landlords actually get tripped up is <em>what else</em> triggers Section 615 of the Fair Credit Reporting Act—including credit score disclosures, conditional approvals, and non-CRA third-party references. Rules verified from 15 U.S.C. § 1681m and CFPB/FTC guidance on December 30, 2026.</p>
+
+  <h2>What triggers FCRA adverse action (beyond outright denial)</h2>
+  <p>Under 15 U.S.C. § 1681m(a) and CFPB tenant screening guidance, adverse action is not limited to rejecting an application. You must send an adverse action notice whenever information in a consumer report contributed—even in part—to any of these outcomes <Src href={S.m} label="15 U.S.C. § 1681m(a)" /> <Src href={S.cfpbRev} label="CFPB" />:</p>
+  <ul>
+    <li>Denying the rental application</li>
+    <li>Approving the applicant only with a <strong>co-signer or guarantor</strong></li>
+    <li>Requiring a <strong>higher security deposit</strong> than your standard deposit for other applicants</li>
+    <li>Charging a <strong>higher monthly rent</strong> or stricter lease terms based on the report</li>
+  </ul>
+  <p>See our <a href="/conditional-approval-higher-deposit-adverse-action/">conditional approval &amp; higher deposit</a> guide for state deposit-cap interactions, and our <a href="/adverse-action-notice-tenant-screening/">adverse action notice</a> guide for the core required text.</p>
+
+  <h2>The two extra FCRA § 1681m rules landlords often miss</h2>
+  <div class="tablewrap"><table>
+    <thead>
+      <tr><th>Statute section</th><th>When it applies</th><th>What you must provide</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Credit score disclosure</strong><br />15 U.S.C. § 1681m(a)(2) <Src href={S.m} label="§ 1681m(a)(2)" /></td>
+        <td>Whenever a numerical credit score was used in taking the adverse action</td>
+        <td>The numerical credit score used, the range of possible scores under that model, the key factors (up to 4, or 5 if inquiries was a factor) that adversely affected the score, the date the score was created, and the name of the bureau or provider that furnished it <Src href={S.m} label="§ 1681m(a)(2)" /></td>
+      </tr>
+      <tr>
+        <td><strong>Third-party non-CRA info</strong><br />15 U.S.C. § 1681m(b)(1) <Src href={S.m} label="§ 1681m(b)(1)" /></td>
+        <td>When you take adverse action based on credit-related information obtained from a third party that is <em>not</em> a consumer reporting agency (such as an employer or prior landlord)</td>
+        <td>Tell the applicant they have the right to make a written request within <strong>60 days</strong> for the nature of that information, and disclose the nature of the information within a reasonable period after receiving their request <Src href={S.m} label="§ 1681m(b)(1)" /></td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2>Delivery format, timing, and keeping an audit trail</h2>
+  <p>Federal FCRA § 1681m(a) permits oral, written, or electronic notice, though FTC landlord guidance recommends written or electronic notice so you have proof you complied—and states like Washington and Oregon specifically require written notices (with Oregon imposing a 14-day deadline) <Src href={S.m} label="§ 1681m(a)" /> <Src href={S.ftcPdf} label="FTC" />. Send the notice promptly once you make the adverse decision so the applicant has the full <strong>60-day window</strong> to request their free report copy from the consumer reporting agency <Src href={S.cfpbRev} label="CFPB" />.</p>
+  <p>To keep your notice workflow clean and timestamped:</p>
+  <ul>
+    <li>Use a compliant state-aware template from <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> if your screening platform does not auto-generate notices.</li>
+    <li>Prepare, fill, and send PDF notices or lease addenda with <a href="https://dochub.sjv.io/c/8280160/1615320/18108" rel="sponsored nofollow noopener" target="_blank">DocHub</a><span class="aff-tag" title="Affiliate link: we may earn a commission">affiliate link</span> or capture signed conditional-approval acknowledgments with <a href="https://signeasy.com/?red=secret6f98d0" rel="sponsored nofollow noopener" target="_blank">Signeasy</a><span class="aff-tag" title="Affiliate link: we may earn a commission">affiliate link</span>.</li>
+    <li>Store screening reports and adverse action notices securely and dispose of them properly when your retention period ends; see <a href="/how-long-to-keep-tenant-screening-reports/">how long to keep tenant screening reports</a>.</li>
+  </ul>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="/adverse-action-notice-tenant-screening/">Adverse action notice elements &amp; state rules</a></li>
+    <li><a href="/conditional-approval-higher-deposit-adverse-action/">Conditional approval: higher deposit or co-signer</a></li>
+    <li><a href="/disputing-errors-on-tenant-screening-report/">How applicants dispute errors on a tenant screening report</a></li>
+    <li><a href="/written-tenant-screening-criteria-by-state/">Written tenant screening criteria by state</a></li>
+    <li><a href="/">All Screening Atlas guides</a></li>
+  </ul>
+</Base>

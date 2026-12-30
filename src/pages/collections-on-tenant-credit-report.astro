@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
+import Aff from '../components/Aff.astro';
+import Src from '../components/Src.astro';
+
+const S = {
+  fcraC: 'https://www.law.cornell.edu/uscode/text/15/1681c',
+  cfpb7: 'https://www.consumerfinance.gov/ask-cfpb/how-long-does-information-stay-on-my-credit-report-en-323/',
+  fico9: 'https://www.fico.com/en/newsroom/fico-score-9-introduces-refined-analysis-medical-collections',
+  vs4: 'https://cdn.vantagescore.com/uploads/2022/09/VantageScore-4.0-UserGuide_abr_Sep22.pdf',
+};
+
+const title = 'Collections & Charge-Offs on Tenant Credit Reports: Paid vs. Unpaid Rules (2026)';
+const description = 'How non-medical collections, broken-lease debts, and charge-offs appear on tenant credit reports: the 7-year FCRA limit, FICO vs. VantageScore treatment, and written criteria.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  dateModified: '2026-12-30',
+};
+---
+<Base title={title} noSuffix description={description} updated="2026-12-30" schema={schema}>
+  <h1>Collections and charge-offs on tenant credit reports</h1>
+  <AffCTA ids={["smartmove", "doorloop", "hemlane"]}>Compare tenant credit and screening reports from:</AffCTA>
+  <p class="lede">Medical debt follows special bureau-wide and state-level removal rules (covered on our <a href="/medical-debt-on-tenant-credit-reports/">medical debt</a> page). Non-medical collections—such as unpaid utility bills, broken leases, credit card charge-offs, and telecom balances—still appear on tenant credit reports and heavily affect screening scores. Rules verified from 15 U.S.C. § 1681c, CFPB, FICO, and VantageScore documentation on December 30, 2026.</p>
+
+  <h2>How long collections stay on a tenant credit report</h2>
+  <p>Under federal Fair Credit Reporting Act <strong>15 U.S.C. § 1681c(a)(4)</strong>, consumer reporting agencies generally cannot report accounts placed for collection or charged to profit and loss that antedate the report by more than <strong>7 years</strong> <Src href={S.fcraC} label="15 U.S.C. § 1681c(a)(4)" /> <Src href={S.cfpb7} label="CFPB" />. Paying off a collection account does not restart the 7-year clock, which runs from the original delinquency timeline defined in § 1681c(c) <Src href={S.fcraC} label="§ 1681c(c)" />.</p>
+
+  <h2>Paid vs. unpaid collections across scoring models</h2>
+  <p>Whether a <em>paid</em> collection still lowers an applicant's score depends on which scoring model the screening provider uses:</p>
+  <div class="tablewrap"><table>
+    <thead>
+      <tr><th>Scoring model</th><th>Paid third-party collections</th><th>Unpaid non-medical collections</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>FICO Score 9</strong> (and newer)</td>
+        <td>Ignored once paid or settled to a $0 balance</td>
+        <td>Factored into the score</td>
+        <td><Src href={S.fico9} label="FICO" /></td>
+      </tr>
+      <tr>
+        <td><strong>VantageScore 4.0</strong> (and 3.0)</td>
+        <td>Paid collections are ignored</td>
+        <td>Unpaid non-medical collections factored in</td>
+        <td><Src href={S.vs4} label="VantageScore 4.0" /></td>
+      </tr>
+      <tr>
+        <td><strong>Older FICO models (e.g., FICO 8)</strong></td>
+        <td>Paid collections can still affect the score (except nuisance collections under $100)</td>
+        <td>Factored into the score</td>
+        <td><Src href={S.fico9} label="FICO" /></td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p>Because screening services like <Aff id="smartmove" href="https://smartmove.pxf.io/c/6593174/1515180/17713" text="TransUnion SmartMove" /> use rental-specific scoring (ResidentScore) alongside credit tradelines, looking only at the headline score can hide the difference between a disputed $120 cable bill and a $4,500 unpaid prior-landlord balance.</p>
+
+  <h2>Setting fair, consistent criteria for collections</h2>
+  <ul>
+    <li><strong>Put your exact threshold in your written criteria</strong> before accepting applications (for example: "no unpaid housing-related or utility collections within the last 3 years; medical collections excluded"). See <a href="/written-tenant-screening-criteria-by-state/">written screening criteria by state</a>.</li>
+    <li><strong>Distinguish housing/utility collections from general credit debt:</strong> Prior-landlord or utility collections are directly tied to lease performance, whereas old retail or medical collections may not predict rent payment.</li>
+    <li><strong>Send an adverse action notice</strong> whenever a collection tradeline contributes to a denial or conditional approval—see <a href="/fcra-adverse-action-timing-and-delivery/">FCRA adverse action timing and delivery</a>.</li>
+    <li>If you are a landlord managing a delinquent tenancy or post-move-out documentation workflow, see <Aff id="evictflows" href="https://evictflows.com/?ref=AF-B4463E&utm_source=affiliate&utm_medium=referral&utm_campaign=landlord" text="EvictFlows" /> (code <code>AF-B4463E</code>) and our <a href="/reporting-unpaid-rent-to-credit-bureaus/">reporting unpaid rent to credit bureaus</a> guide.</li>
+  </ul>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="/medical-debt-on-tenant-credit-reports/">Medical debt on tenant credit reports</a></li>
+    <li><a href="/tenant-screening-report-comparison/">Tenant screening report comparison</a></li>
+    <li><a href="/disputing-errors-on-tenant-screening-report/">How to dispute errors on a tenant screening report</a></li>
+    <li><a href="/eviction-records-on-background-checks-how-long/">How long evictions stay on background checks</a></li>
+  </ul>
+</Base>

@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
+import Aff from '../components/Aff.astro';
+import Src from '../components/Src.astro';
+
+const S = {
+  expFaq: 'https://www.experian.com/rental-property-solutions/rentbureau/frequently-asked-questions',
+  cfpbRev: 'https://www.consumerfinance.gov/rules-policy/tenant-background-checks/review-your-rental-background-check/',
+  fcraI: 'https://www.law.cornell.edu/uscode/text/15/1681i',
+};
+
+const title = 'Experian RentBureau Rental History Report: What’s in It & How to Check Yours (2026)';
+const description = 'What Experian RentBureau collects from landlords and rent-reporting services, how rental history appears on Experian credit reports, and how to pull or dispute your file.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  dateModified: '2026-12-30',
+};
+---
+<Base title={title} noSuffix description={description} updated="2026-12-30" schema={schema}>
+  <h1>Experian RentBureau and tenant rental history reports</h1>
+  <AffCTA ids={["rentec", "doorloop", "hemlane"]}>Landlord platforms that support tenant screening and rent tracking:</AffCTA>
+  <p class="lede">Many renters are surprised to learn that rent payments do not automatically appear on a standard credit report—unless a property manager or rent-reporting platform submits them to a specialty database like <strong>Experian RentBureau</strong>. Here is what RentBureau collects, how it reaches landlords, and how renters can pull or dispute their file, checked December 30, 2026.</p>
+
+  <h2>What Experian RentBureau is and what it collects</h2>
+  <p>Experian RentBureau is a specialty consumer reporting bureau within Experian that receives monthly rental payment data from participating property management companies (PMCs), landlords, and third-party rent-reporting services <Src href={S.expFaq} label="Experian RentBureau" />:</p>
+  <ul>
+    <li><strong>No fee to data furnishers:</strong> Experian states that RentBureau does not charge property managers or landlords to submit rental payment data <Src href={S.expFaq} label="Experian FAQ" />.</li>
+    <li><strong>How landlords see it:</strong> RentBureau stores the submitted rental payment history and makes it available through participating resident-screening partners when a renter applies for a new apartment <Src href={S.expFaq} label="Experian FAQ" />.</li>
+    <li><strong>How it reaches your Experian credit file:</strong> Experian states that on-time positive rental payments are reported to Experian at the end of each month <Src href={S.expFaq} label="Experian FAQ" />.</li>
+  </ul>
+
+  <h2>Does rental history show on your standard credit report?</h2>
+  <p>Only if your landlord, property management software, or an opt-in rent-reporting service furnishes data to one or more bureaus. Most small independent landlords do not report monthly rent unless they use a property management tool (such as <Aff id="rentec" href="https://www.rentecdirect.com/?utm_source=screeningatlas" text="Rentec Direct" /> or <Aff id="doorloop" href="https://doorloop.pxf.io/c/8280160/2153293/27441" text="DoorLoop" />) or the tenant enrolls in a third-party service. Compare options and fees on our <a href="/rent-reporting-services-compared/">rent reporting services compared</a> page.</p>
+
+  <h2>How to request your Experian RentBureau report or file a dispute</h2>
+  <ol>
+    <li><strong>Request your free file disclosure:</strong> Call Experian RentBureau's consumer rental history assistance line at <strong>1-877-704-4519</strong> or use the consumer request link on Experian's RentBureau FAQ page <Src href={S.expFaq} label="Experian FAQ" />. If a landlord denied you or charged a higher deposit using a screening report, federal law also entitles you to a free copy within <strong>60 days</strong> <Src href={S.cfpbRev} label="CFPB" />.</li>
+    <li><strong>Check for common errors:</strong> Verify move-in/move-out dates, monthly rent amounts, late-payment flags during a disputed deposit or repair issue, and any roommate lease-break balances that were paid or settled.</li>
+    <li><strong>Dispute inaccuracies under FCRA § 1681i:</strong> When you dispute an item with the bureau, the consumer reporting agency generally has <strong>30 days</strong> (up to 45 days if you submit additional information during the investigation) to reinvestigate and correct or delete unverifiable data <Src href={S.fcraI} label="15 U.S.C. § 1681i" />.</li>
+  </ol>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="/rental-history-report-how-to-get-yours/">How to get your rental history report free</a> (Experian RentBureau, SafeRent, LexisNexis)</li>
+    <li><a href="/how-rent-reporting-affects-credit-scores/">How rent reporting affects FICO &amp; VantageScore credit scores</a></li>
+    <li><a href="/rent-reporting-services-compared/">Rent reporting services compared</a></li>
+    <li><a href="/disputing-errors-on-tenant-screening-report/">How to dispute errors on a tenant screening report</a></li>
+  </ul>
+</Base>

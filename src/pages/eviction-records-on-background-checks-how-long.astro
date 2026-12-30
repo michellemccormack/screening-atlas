@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
+import Aff from '../components/Aff.astro';
+import Src from '../components/Src.astro';
+
+const S = {
+  fcraC: 'https://www.law.cornell.edu/uscode/text/15/1681c',
+  cfpbEv: 'https://www.consumerfinance.gov/ask-cfpb/how-long-can-information-like-eviction-actions-and-lawsuits-stay-on-my-tenant-screening-record-en-2104/',
+  cfpbCr: 'https://www.consumerfinance.gov/ask-cfpb/how-long-does-information-stay-on-my-credit-report-en-323/',
+};
+
+const title = 'How Long Do Evictions Stay on Background Checks, Court Records & Credit Reports? (2026)';
+const description = 'The 3-layer timeline for eviction records: 7-year FCRA tenant screening limit (15 U.S.C. § 1681c), permanent public court dockets unless sealed, and credit report collections.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  dateModified: '2026-12-30',
+};
+---
+<Base title={title} noSuffix description={description} updated="2026-12-30" schema={schema}>
+  <h1>How long do evictions stay on background checks and credit reports?</h1>
+  <AffCTA ids={["smartmove", "doorloop", "hemlane"]}>Compare compliant eviction and tenant background screening tools:</AffCTA>
+  <p class="lede">There is no single "eviction record" database. An eviction can exist in three separate places—a tenant screening report, a public civil court docket, and a credit report collection tradeline—and each follows a different clock. Verified from 15 U.S.C. § 1681c and CFPB guidance on December 30, 2026.</p>
+
+  <h2>The three eviction timelines side by side</h2>
+  <div class="tablewrap"><table>
+    <thead>
+      <tr><th>Record type</th><th>How long it lasts</th><th>Legal basis / rule</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Tenant screening / background check report</strong></td>
+        <td>Up to <strong>7 years</strong> (or until the governing statute of limitations expires, whichever is longer)</td>
+        <td>Federal FCRA <strong>15 U.S.C. § 1681c(a)(2)</strong> limits civil suits, civil judgments, and adverse items on consumer reports to 7 years <Src href={S.fcraC} label="15 U.S.C. § 1681c(a)(2)" /> <Src href={S.cfpbEv} label="CFPB" /></td>
+      </tr>
+      <tr>
+        <td><strong>Unpaid rent / eviction debt sent to collections (credit report)</strong></td>
+        <td>Up to <strong>7 years</strong> (or up to <strong>10 years</strong> if discharged in bankruptcy)</td>
+        <td>15 U.S.C. § 1681c(a)(1) &amp; (a)(4); CFPB confirms eviction-related debt discharged in bankruptcy can remain up to 10 years <Src href={S.fcraC} label="§ 1681c" /> <Src href={S.cfpbEv} label="CFPB" /> <Src href={S.cfpbCr} label="CFPB" /></td>
+      </tr>
+      <tr>
+        <td><strong>Public civil court docket</strong></td>
+        <td>Indefinitely, unless sealed or expunged under state law</td>
+        <td>FCRA limits consumer reporting agencies—not the underlying court clerk's public index. Several states automatically seal dismissed or older eviction filings; see <a href="/sealed-eviction-records-what-landlords-can-use/">sealed eviction records by state</a>.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2>Eviction filings vs. eviction judgments</h2>
+  <p>The CFPB notes that many landlords reject applicants whenever a screening report shows an eviction <em>filing</em>—even if the case was dismissed or resolved in the tenant's favor <Src href={S.cfpbEv} label="CFPB" />. Best practice for landlords is to check the final disposition (judgment vs. dismissal) and confirm whether local or state law restricts using dismissed or sealed eviction filings in screening decisions.</p>
+
+  <h2>What landlords and tenants should do next</h2>
+  <ul>
+    <li><strong>Tenants:</strong> Pull your own reports before paying application fees using our <a href="/check-your-eviction-record-free/">free eviction record check</a> guide, and dispute any record older than 7 years or missing a dismissal outcome using our <a href="/disputing-errors-on-tenant-screening-report/">FCRA 30-day dispute guide</a>.</li>
+    <li><strong>Landlords:</strong> Use a screening provider that follows FCRA 7-year and state sealing filters (such as <Aff id="smartmove" href="https://smartmove.pxf.io/c/6593174/1515180/17713" text="TransUnion SmartMove" />, <Aff id="doorloop" href="https://doorloop.pxf.io/c/8280160/2153293/27441" text="DoorLoop" />, or <Aff id="hemlane" href="https://www.hemlane.com/property-management-software?utm_source=screeningatlas&utm_medium=affiliates" text="Hemlane" />). If you are managing an active nonpayment or lease-violation case, <Aff id="evictflows" href="https://evictflows.com/?ref=AF-B4463E&utm_source=affiliate&utm_medium=referral&utm_campaign=landlord" text="EvictFlows" /> (code <code>AF-B4463E</code>) tracks notice timelines and court documentation.</li>
+  </ul>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="/check-your-eviction-record-free/">Check your own eviction record free</a></li>
+    <li><a href="/sealed-eviction-records-what-landlords-can-use/">Sealed eviction records: what landlords can use</a></li>
+    <li><a href="/how-far-back-tenant-background-checks-go/">How far back tenant background checks go</a></li>
+    <li><a href="/collections-on-tenant-credit-report/">Collections &amp; charge-offs on tenant credit reports</a></li>
+  </ul>
+</Base>

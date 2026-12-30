@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import AffCTA from '../components/AffCTA.astro';
+import Aff from '../components/Aff.astro';
+import Src from '../components/Src.astro';
+
+const S = {
+  expFaq: 'https://www.experian.com/rental-property-solutions/rentbureau/frequently-asked-questions',
+  vs4: 'https://cdn.vantagescore.com/uploads/2022/09/VantageScore-4.0-UserGuide_abr_Sep22.pdf',
+  fannie: 'https://singlefamily.fanniemae.com/originating-underwriting/faqs-positive-rent-payment-history-desktop-underwriter',
+  fico9: 'https://www.fico.com/en/newsroom/fico-score-9-introduces-refined-analysis-medical-collections',
+};
+
+const title = 'How Rent Reporting Affects FICO, VantageScore & Mortgage Underwriting (2026)';
+const description = 'Which credit scoring models actually count rent payments (FICO 9/10T vs. FICO 8, VantageScore 3.0 & 4.0) and how Fannie Mae Desktop Underwriter uses positive rent history.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  dateModified: '2026-12-30',
+};
+---
+<Base title={title} noSuffix description={description} updated="2026-12-30" schema={schema}>
+  <h1>How rent reporting affects FICO, VantageScore, and mortgage underwriting</h1>
+  <AffCTA ids={["rentec", "doorloop", "hemlane"]}>Compare landlord software with online rent collection and screening:</AffCTA>
+  <p class="lede">Paying for a rent-reporting service only moves the needle if the credit score or lender checking your file actually incorporates rental tradelines. Older scoring models ignore rent completely, while newer models and automated mortgage underwriting actively reward on-time rent. Verified from FICO, VantageScore, Experian, and Fannie Mae documentation on December 30, 2026.</p>
+
+  <h2>Which scoring models count rent payments?</h2>
+  <div class="tablewrap"><table>
+    <thead>
+      <tr><th>Model / system</th><th>Counts reported rent tradelines?</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>VantageScore 3.0 &amp; 4.0</strong></td>
+        <td><strong>Yes</strong> (when present in the bureau file)</td>
+        <td>VantageScore incorporates rental and utility payment history reported to Equifax, Experian, or TransUnion <Src href={S.vs4} label="VantageScore 4.0" /></td>
+      </tr>
+      <tr>
+        <td><strong>FICO Score 9 &amp; 10T</strong></td>
+        <td><strong>Yes</strong> (when reported to the bureau)</td>
+        <td>FICO Score 9 introduced inclusion of reported rental history when furnished to the credit bureau <Src href={S.fico9} label="FICO" /></td>
+      </tr>
+      <tr>
+        <td><strong>FICO Score 8 &amp; Classic Mortgage FICO (2, 4, 5)</strong></td>
+        <td><strong>No</strong></td>
+        <td>Older FICO versions do not factor in standard rent tradelines, even if they appear on your credit report</td>
+      </tr>
+      <tr>
+        <td><strong>Fannie Mae Desktop Underwriter (DU)</strong></td>
+        <td><strong>Yes</strong> (via bank-statement / cashflow verification)</td>
+        <td>Fannie Mae's DU Positive Rent Payment History feature can factor in 12 months of consistent on-time rent payments from borrower bank data—benefiting applicants only positively (never negatively) <Src href={S.fannie} label="Fannie Mae DU" /></td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2>Positive-only vs. full-file rent reporting</h2>
+  <p>Before enrolling—or before a landlord enables rent reporting through a property management platform—check whether the service reports <strong>positive-only</strong> payments or both on-time and late payments:</p>
+  <ul>
+    <li><strong>Positive-only reporting:</strong> For example, Experian states that on-time positive rental payments submitted through RentBureau are reported to Experian at the end of each month <Src href={S.expFaq} label="Experian FAQ" />. A missed payment isn't pushed as a 30-day credit delinquency, though an unpaid balance sent to collections can still appear separately.</li>
+    <li><strong>Full-file reporting:</strong> Some landlord-initiated platforms report both on-time and late rent (30+ days past due). Under California law (and similar state-level rules covered on our <a href="/rent-reporting-services-compared/">rent reporting compared</a> page), tenants have specific opt-in rights when landlords offer rent reporting.</li>
+  </ul>
+
+  <h2>Why this matters for tenant screening</h2>
+  <p>Landlords screening thin-file applicants (recent graduates, immigrants, or renters who avoid credit cards) get a clearer picture when they combine a credit/background report from <Aff id="smartmove" href="https://smartmove.pxf.io/c/6593174/1515180/17713" text="TransUnion SmartMove" />, <Aff id="hemlane" href="https://www.hemlane.com/property-management-software?utm_source=screeningatlas&utm_medium=affiliates" text="Hemlane" />, or <Aff id="doorloop" href="https://doorloop.pxf.io/c/8280160/2153293/27441" text="DoorLoop" /> with verified rent payment history or prior landlord references.</p>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="/rent-reporting-services-compared/">Rent reporting services compared</a>: bureaus, pricing, and California's offer rule</li>
+    <li><a href="/experian-rentbureau-rental-history-report/">Experian RentBureau rental history report</a></li>
+    <li><a href="/collections-on-tenant-credit-report/">Collections &amp; charge-offs on tenant credit reports</a></li>
+    <li><a href="/reporting-unpaid-rent-to-credit-bureaus/">Reporting unpaid rent to credit bureaus</a></li>
+  </ul>
+</Base>
