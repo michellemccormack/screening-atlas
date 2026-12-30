@@ -1,4 +1,5 @@
 ---
+import Aff from '../components/Aff.astro';
 import Base from '../layouts/Base.astro';
 import Src from '../components/Src.astro';
 import AffCTA from '../components/AffCTA.astro';
@@ -55,6 +56,9 @@ const schema = {"@context":"https://schema.org","@type":"Article","headline":tit
     <li>Don't charge a fee for paying by check in California <Src href={S.ca} label="1947.3(b)" />. Other fee rules are on <a href="/mandatory-monthly-fees-rent-advertising-rules/">mandatory monthly fees</a>.</li>
   </ol>
   <AffCTA ids={["innago","rentec"]}>Collecting rent online?</AffCTA>
+
+  <h2>Collecting rent with an online payment form: MoonClerk</h2>
+  <p>If you only need a way to accept rent online, <Aff id="moonclerk" href="https://www.moonclerk.com?via=michelle-mccormack" text="MoonClerk" /> lets you create a branded online payment form and share its link. Payments can be recurring or one-time and run through Stripe, and MoonClerk lists rent and dues among the uses for its checkout forms <Src href="https://www.moonclerk.com/" label="MoonClerk" /> (checked December 30, 2026). People who sign up through our link get 10% off. Keep offering any other payment method your state requires.</p>
 
   <h2>Related</h2>
   <ul>
