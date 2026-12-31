@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Src from '../components/Src.astro';
 import Aff from '../components/Aff.astro';
+import AffCTA from '../components/AffCTA.astro';
 const S = {
   cic: 'https://www.cicreports.com/consumer-assistance/',
   cicCfpb: 'https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/consumer-reporting-companies/companies-list/contemporary-information-corp-cic/',
@@ -30,7 +31,7 @@ const S = {
   ca1161: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=1161.2',
   wi758: 'https://docs.legis.wisconsin.gov/statutes/statutes/758/20',
 };
-const updated = '2026-12-19';
+const updated = '2026-12-31';
 const title = "Check Eviction Records Free: How to Get Your Own Report (2026)";
 const description = "Check eviction records free in 2026: search your state court's case portal and request your free file from screening companies like CIC, SafeRent, SmartMove, RealPage and AppFolio. Dispute errors and see how long evictions stay.";
 const faq = [
@@ -42,6 +43,9 @@ const faq = [
   { q: "How long does an eviction stay on a screening report?", a: "Under federal law, civil suits and civil judgments, which include eviction cases and judgments, can't be reported once they are more than seven years old, counted from the date of entry, or until the governing statute of limitations has run, whichever is longer. Some states limit eviction records further, for example by expunging or limiting dissemination of certain cases." },
   { q: "What should I do if my eviction report has an error?", a: "Dispute it with the screening company that reported it, and you can also dispute it with the company that supplied the information; for eviction errors you can contact the court. Describe the error in writing and include copies of supporting documents, such as the court record showing the outcome. The company must reinvestigate free of charge, generally within 30 days." },
   { q: "Does an eviction show up if it was dismissed?", a: "It can. The CFPB tells renters to check that an eviction report includes the final disposition, for example that a dismissed filing says \"dismissed,\" and that one eviction isn't listed several times as different stages of the same case. If a dismissed case is shown without its outcome, that should be corrected." },
+  { q: "Is there a free national eviction database I can search?", a: "No. There is no single free federal or national eviction database. Eviction cases are civil lawsuits filed in county or state courts, and private tenant screening companies compile their own databases from court dockets. To check your full eviction history for free, search the official court portal where you lived and request your free annual file disclosures from the major screening companies." },
+  { q: "Are eviction records public record, and how do I check my eviction status online?", a: "In most states, eviction filings (often called unlawful detainer, forcible entry and detainer, or summary ejectment cases) are public civil court records unless a court has sealed or expunged them under state law. You can check the status of an open or past case online through the clerk of court or statewide case-search portal for the county where the property is located." },
+  { q: "Can I run a free eviction check on myself without hurting my credit?", a: "Yes. Searching public court portals and requesting your own annual consumer file disclosures from tenant screening companies under the FCRA does not affect your credit score." },
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 const schema = [{ "@context": "https://schema.org", "@type": "Article", headline: title, description: description, dateModified: updated }, faqSchema];
@@ -126,6 +130,14 @@ const schema = [{ "@context": "https://schema.org", "@type": "Article", headline
   <h2>Do I have to pay a "free eviction check" website?</h2>
   <p>No. The free routes above are the court portal and the screening companies' own disclosures under federal law <Src href={S.j} label="15 U.S.C. 1681j" />. Never pay an unknown listing or "screening" link that a stranger sends you; see <a href="/rental-listing-scams-no-credit-check/">rental listing scams</a>.</p>
 
+  <h2>Is there a single national eviction database — and are evictions public record?</h2>
+  <p>There is no single free national eviction database. Eviction lawsuits (listed in court systems under names like unlawful detainer, summary ejectment, or forcible entry and detainer) are civil cases handled at the county or state court level. In most jurisdictions, those case filings are public record unless sealed or expunged under state law. Private tenant screening companies build their own eviction databases by collecting docket data from courts nationwide—which means an outdated, dismissed, or sealed filing can sometimes appear on a commercial screening report even after the court docket changes. Checking both your local <a href="/eviction-records-official-court-portals/">official court portal</a> and your free annual specialty screening files is the only way to see everything a landlord might see. For timing rules, see <a href="/eviction-records-on-background-checks-how-long/">how long eviction records stay on background checks</a>.</p>
+
+  <h2>Forms, dispute packets, and landlord screening tools</h2>
+  <p>When you submit a written FCRA dispute or request a certified disposition or sealing form from a court clerk, <Aff id="dochub" href="https://dochub.sjv.io/c/8280160/1615320/18108" text="DocHub" /> lets you fill in, annotate, and sign PDF dispute or court request forms in a browser, and <Aff id="signeasy" href="https://signeasy.com/?red=secret6f98d0" text="Signeasy" /> handles electronic signatures on housing releases and forms. For state-specific landlord-tenant forms, notices, and templates, see <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" />. For a full walkthrough of fixing inaccurate items, see <a href="/disputing-errors-on-tenant-screening-report/">disputing errors on a tenant screening report</a>.</p>
+
+  <AffCTA ids={["smartmove","rentec","doorloop"]}>Landlords running FCRA-compliant eviction, credit, and background checks can compare:</AffCTA>
+
   <h2>Frequently asked questions</h2>
   {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
 
@@ -136,6 +148,9 @@ const schema = [{ "@context": "https://schema.org", "@type": "Article", headline
     <li><a href="/rental-history-report-how-to-get-yours/">Rental history reports: what's in them and how to get yours</a></li>
     <li><a href="/smartmove-criminal-eviction-coverage-by-state/">SmartMove criminal and eviction coverage by state</a></li>
     <li><a href="/adverse-action-notice-tenant-screening/">Adverse action notices</a></li>
+    <li><a href="/eviction-records-on-background-checks-how-long/">How long eviction records stay on background checks</a></li>
+    <li><a href="/disputing-errors-on-tenant-screening-report/">How to dispute errors on a tenant screening report</a></li>
+    <li><a href="/experian-rentbureau-rental-history-report/">Experian RentBureau rental history report guide</a></li>
     <li><a href="/">All Screening Atlas guides</a></li>
   </ul>
 </Base>

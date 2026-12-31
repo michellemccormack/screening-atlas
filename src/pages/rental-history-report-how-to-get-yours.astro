@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Src from '../components/Src.astro';
+import Aff from '../components/Aff.astro';
+import AffCTA from '../components/AffCTA.astro';
 const S = {
   expArt: 'https://www.experian.com/rentbureau/rental-payment.html',
   exp: 'https://www.experian.com/rental-property-solutions/rentbureau',
@@ -21,7 +23,7 @@ const S = {
   i: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm',
   c: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681c.htm',
 };
-const updated = '2026-12-19';
+const updated = '2026-12-31';
 const title = "Rental History Report: How to Get Your Free Copy (2026)";
 const description = "How to get your rental history report in 2026: request free copies from Experian RentBureau, LexisNexis, SafeRent, RealPage and AppFolio, check court records, and dispute errors.";
 const faq = [
@@ -33,6 +35,9 @@ const faq = [
   { q: "Is a rental history report the same as an eviction record?", a: "No. A rental history report is built mainly from rent payment data reported by landlords, property managers and rent reporting services, such as leases, late payments and rental debts. Evictions come from court records. SafeRent, for example, keeps reportable housing court data in its own database. Check both." },
   { q: "Can landlords check rental history?", a: "Yes. Experian says property managers and landlords use RentBureau profiles to screen rental applicants, and a landlord can also contact your previous landlord directly. If a landlord turns you down or charges you more because of a report, it must tell you and give you the reporting company's contact details." },
   { q: "What if my rental history report is wrong?", a: "Dispute it with the company that reported it, in writing, with copies of supporting documents such as your lease, rent ledger or proof of payment. The company must reinvestigate free of charge, generally within 30 days, and must delete or correct information that is inaccurate, incomplete or can't be verified." },
+  { q: "How is rental history verified by apartments and landlords?", a: "Landlords verify rental history in two ways: by pulling a specialty consumer report from a tenant screening company (such as Experian RentBureau, LexisNexis, SafeRent, RealPage, or AppFolio) and by contacting your previous landlord directly to confirm lease dates, monthly rent, on-time payments, and whether you gave proper notice." },
+  { q: "How do I show rental history if my previous landlord didn't report to RentBureau?", a: "Most small landlords do not report monthly rent payments to Experian RentBureau. You can show rental history with signed copies of past leases, bank statements or canceled checks showing monthly rent payments, rent receipts, and a written rental verification form or reference letter from your prior landlord." },
+  { q: "Can I get a free rental score or rental history report online?", a: "You can request your free annual file disclosure from nationwide specialty consumer reporting agencies under federal law. Some companies, such as LexisNexis, accept online requests while others like Experian RentBureau use mail or phone. Consumer file disclosures show the underlying records in your file; numeric tenant scores used by landlords are typically generated when a property screens your application, and if a score leads to a denial or higher deposit, the landlord must send an adverse action notice." },
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 const schema = [{ "@context": "https://schema.org", "@type": "Article", headline: title, description: description, dateModified: updated }, faqSchema];
@@ -93,6 +98,20 @@ const schema = [{ "@context": "https://schema.org", "@type": "Article", headline
   <h2>How do landlords check rental history without a report?</h2>
   <p>A landlord can also contact the applicant's previous landlord directly. When a third party does that for the landlord, the federal rules on investigative reports can apply; see <a href="/previous-landlord-references-and-the-fcra/">previous-landlord references and the FCRA</a>. Before trusting a reference, it's worth checking that the "landlord" actually owns the property; see <a href="/verify-previous-landlord-property-records/">verifying a previous landlord in property records</a>. For paid screening reports, price, who pays and coverage are on our <a href="/tenant-screening-report-comparison/">tenant screening report comparison</a>.</p>
 
+  <h2>How is rental history verified — and how to show rental history without a report</h2>
+  <p>Many renters pull their <a href="/experian-rentbureau-rental-history-report/">Experian RentBureau report</a> and find little or nothing on file, because smaller independent landlords rarely furnish monthly payment data to a credit or rental bureau. When a specialty report is empty, apartments and landlords verify your apartment or property rental history directly by asking for:</p>
+  <ul>
+    <li><strong>Prior landlord contact details:</strong> a phone call or written rental verification form confirming your lease dates, monthly rent, payment timeliness, lease violations, and whether you gave proper move-out notice.</li>
+    <li><strong>Proof of rent payments:</strong> 6 to 12 months of bank statements, canceled checks, money order stubs, or rent portal receipts (see <a href="/bank-linked-income-verification-what-landlords-see/">bank-linked verification</a> for what landlords can see if they use automated verification).</li>
+    <li><strong>Signed prior leases and reference letters:</strong> especially helpful for first-time apartment applicants, roommates, or renters moving from a private owner. In states that recognize them, you may also be able to share a <a href="/reusable-tenant-screening-reports-by-state/">reusable tenant screening report</a>.</li>
+  </ul>
+  <p>If you need to fill in, sign, or send a rental verification form, consumer file disclosure request, or written dispute packet, <Aff id="dochub" href="https://dochub.sjv.io/c/8280160/1615320/18108" text="DocHub" /> lets you edit and sign PDF forms in a browser, and <Aff id="signeasy" href="https://signeasy.com/?red=secret6f98d0" text="Signeasy" /> handles electronic signatures for authorization and verification forms. For state-specific rental applications, verification templates, and landlord-tenant forms, <Aff id="uslegalforms" href="https://uslegalforms.sjv.io/c/8280160/1340582/15965" text="US Legal Forms" /> maintains a library of downloadable legal forms.</p>
+
+  <h2>What is a rental score or tenant score — and can you get a free rental score?</h2>
+  <p>Some tenant screening companies (including <a href="/saferent-on-credit-report-what-it-means/">SafeRent Solutions</a>) combine rental history, eviction court records, and credit bureau data into a numeric tenant or rental score for the landlord. That score is different from a standard FICO credit score, and there is no single universal "free rental score" website. Instead, requesting your free annual file disclosures lets you inspect the underlying records that feed those scores before you apply. If a landlord denies your application, requires a co-signer, or charges a higher deposit based on a rental report or score, federal law requires an <a href="/adverse-action-notice-tenant-screening/">adverse action notice</a> naming the reporting company so you can request a free copy and <a href="/disputing-errors-on-tenant-screening-report/">dispute errors on your tenant screening report</a> <Src href={S.cfpbDenied} label="CFPB" />.</p>
+
+  <AffCTA ids={["smartmove","rentec","doorloop"]}>Landlords comparing credit, eviction, and rental history screening platforms can see:</AffCTA>
+
   <h2>Frequently asked questions</h2>
   {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
 
@@ -102,6 +121,11 @@ const schema = [{ "@context": "https://schema.org", "@type": "Article", headline
     <li><a href="/free-tenant-screening-report-copy/">Free copies of your tenant screening report</a>: all the screening companies on the CFPB list.</li>
     <li><a href="/tenant-screening-report-comparison/">What each screening report includes</a></li>
     <li><a href="/rent-reporting-services-compared/">Rent reporting services compared</a></li>
+    <li><a href="/experian-rentbureau-rental-history-report/">Experian RentBureau rental history report guide</a></li>
+    <li><a href="/disputing-errors-on-tenant-screening-report/">How to dispute errors on a tenant screening report</a></li>
+    <li><a href="/adverse-action-notice-tenant-screening/">Adverse action notices in tenant screening</a></li>
+    <li><a href="/saferent-on-credit-report-what-it-means/">SafeRent on your credit or screening report: what it means</a></li>
+    <li><a href="/reusable-tenant-screening-reports-by-state/">Reusable tenant screening reports by state</a></li>
     <li><a href="/">All Screening Atlas guides</a></li>
   </ul>
 </Base>
